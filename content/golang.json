@@ -1,0 +1,93 @@
+{
+  "slug": "golang",
+  "title": [
+    "Go 语言",
+    "Go"
+  ],
+  "groups": [
+    {
+      "title": [
+        "数据与方法",
+        "Data & methods"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "找出切片共享的元素",
+            "Identify shared slice elements"
+          ],
+          "body": [
+            "用三个整数初始化切片 `a`，再取 `b := a[1:]`。修改 `b[0]` 后预测 `a` 的内容，画出两者指向的底层数组。需要独立副本时，分配新切片并复制元素。",
+            "Give slice `a` three integers and take `b := a[1:]`. Predict the contents of `a` after changing `b[0]` and sketch their shared backing array. When an independent copy is needed, allocate a new slice and copy the elements."
+          ]
+        },
+        {
+          "title": [
+            "选择方法接收者",
+            "Choose a method receiver"
+          ],
+          "body": [
+            "给只含整数的计数器写一个递增方法。值接收者改动的是副本，指针接收者才能直接修改原计数器。分别调用两次，比较方法内部和调用者读到的数值。",
+            "Write an increment method for a counter holding one integer. A value receiver changes a copy, while a pointer receiver can change the original counter directly. Call each version twice and compare the values seen inside the method and by its caller."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "错误与接口",
+        "Errors & interfaces"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "给错误保留上下文",
+            "Keep error context"
+          ],
+          "body": [
+            "读取配置失败时，用 `fmt.Errorf` 的 `%w` 包装原错误，加上正在读取的配置名。测试中通过 `errors.Is` 核对底层错误是否匹配预期的哨兵错误，避免依赖可变的提示文字。",
+            "When a configuration read fails, use `%w` in `fmt.Errorf` to wrap the original error and include the configuration name. In a test, use `errors.Is` to check the underlying sentinel error without depending on changeable message text."
+          ]
+        },
+        {
+          "title": [
+            "为调用方定义小接口",
+            "Define a small consumer interface"
+          ],
+          "body": [
+            "报表只需要读取字节，就让它接受 `io.Reader`。先传入字符串读取器核对正常输出，再传入一个会中途返回错误的实现，检查已读字节和错误是否都得到处理。",
+            "If a report only reads bytes, let it accept an `io.Reader`. Pass a string reader to verify normal output, then use an implementation that fails partway through. Check that the code handles both the bytes already read and the error."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "并发收尾",
+        "Concurrency cleanup"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "明确谁关闭通道",
+            "Assign channel ownership"
+          ],
+          "body": [
+            "两个工作协程向同一通道发送结果时，任何一方提前关闭都可能让另一方发送失败并触发恐慌。用等待组跟踪两者，由协调协程在全部发送完毕后关闭通道。",
+            "If two workers send results to one channel, either worker closing it early can cause the other sender to panic. Track both workers with a wait group. Have a coordinator close the channel once all sends have finished."
+          ]
+        },
+        {
+          "title": [
+            "让等待响应取消",
+            "Make waiting cancellable"
+          ],
+          "body": [
+            "下游停止读取后，上游可能一直阻塞在发送操作。把通道发送与 `ctx.Done()` 同时放进 `select`，在无接收者的测试中取消上下文，检查工作协程能够退出。",
+            "When a consumer stops reading, the producer can remain blocked on a send. Put the send and `ctx.Done()` in the same `select`. Cancel the context in a test without a receiver and verify that the worker exits."
+          ]
+        }
+      ]
+    }
+  ]
+}

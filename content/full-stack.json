@@ -1,0 +1,93 @@
+{
+  "slug": "full-stack",
+  "title": [
+    "全栈开发",
+    "Full-Stack Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "跨层契约",
+        "Cross-layer contracts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "约定金额的单位",
+            "Agree on money units"
+          ],
+          "body": [
+            "购物车显示十二元三角，接口传递整数 `1230` 和人民币币种，数据库按分保存。写出从输入到显示的每次转换，再试一次退款，检查小数点和负号是否只处理一次。",
+            "A cart displays 12.30 yuan, the API sends integer `1230` with currency CNY and the database stores fen. Write down each conversion from entry to display. Repeat with a refund and check that scaling and sign changes happen only once."
+          ]
+        },
+        {
+          "title": [
+            "定义可恢复的校验错误",
+            "Design actionable validation errors"
+          ],
+          "body": [
+            "地址保存失败时，服务端返回稳定的字段标识和错误代码，界面再选择本地化文案。用两个同名收件人测试，确认错误按记录编号与字段定位，用户未提交的输入仍保留。",
+            "If an address fails validation, return a stable field identifier and error code so the UI can choose localized wording. Test two recipients with identical names. Verify that errors target the correct record ID and field while preserving unsaved input."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "写入一致性",
+        "Write consistency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "避免重试创建两笔订单",
+            "Prevent duplicate orders on retry"
+          ],
+          "body": [
+            "订单已写入但响应丢失时，客户端无法从超时判断结果。给同一次下单的重试沿用请求标识，服务端用唯一约束和已存结果识别重复，并核对相同标识的请求内容。",
+            "A timeout cannot tell the client whether an order was saved before the response disappeared. Reuse a request ID for retries of the same purchase. Enforce uniqueness on the server, retain the result and compare payloads when an ID recurs."
+          ]
+        },
+        {
+          "title": [
+            "识别旧页面的覆盖写入",
+            "Detect stale edits"
+          ],
+          "body": [
+            "两个窗口都读到地址的第三版，先保存的窗口将版本改为四。另一个窗口提交时附带原版本，服务端仅在版本仍为三时更新。画出冲突时如何让用户保留自己的修改。",
+            "Two windows read version three of an address. The first save advances it to four. The second sends its original version and the server updates only if the version is still three. Sketch how to preserve local edits when a conflict occurs."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "端到端验证",
+        "End-to-end checks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "串联一次请求的记录",
+            "Correlate request records"
+          ],
+          "body": [
+            "给模拟结账请求分配一个追踪标识，依次在网关、订单服务和后台任务记录它。用三条耗时记录还原调用关系，将并行耗时画成重叠区间，避免把嵌套耗时重复相加。",
+            "Assign a trace ID to a simulated checkout and carry it through gateway, order service and background job records. Reconstruct the calls from three duration entries. Draw parallel intervals overlapping so nested durations are not counted twice."
+          ]
+        },
+        {
+          "title": [
+            "从新会话核对保存结果",
+            "Verify persistence in a fresh session"
+          ],
+          "body": [
+            "页面出现成功提示只能说明界面走到了成功分支。用本地测试数据完成下单，再开启独立会话读取订单，核对金额、明细条数和状态，排除只更新页面缓存的情况。",
+            "A success banner confirms only that the UI reached its success branch. Place an order using local test data, then read it in a separate session. Compare the amount, line count and status to rule out a change confined to the UI cache."
+          ]
+        }
+      ]
+    }
+  ]
+}

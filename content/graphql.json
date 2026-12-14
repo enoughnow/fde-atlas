@@ -1,0 +1,93 @@
+{
+  "slug": "graphql",
+  "title": [
+    "GraphQL 接口设计",
+    "GraphQL"
+  ],
+  "groups": [
+    {
+      "title": [
+        "类型契约",
+        "Type contracts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "读懂列表里的空值",
+            "Read list nullability"
+          ],
+          "body": [
+            "把 `[Book!]` 和 `[Book]!` 分别写在纸上，代入空列表、空值和含空元素的列表。感叹号约束紧邻的类型，列表本身和列表元素的非空要求需要分别判断。",
+            "Write down `[Book!]` and `[Book]!`. Try an empty list, a null value and a list containing a null element. An exclamation mark constrains the type immediately before it. Evaluate list and element nullability separately."
+          ]
+        },
+        {
+          "title": [
+            "用别名比较两组数据",
+            "Compare results with aliases"
+          ],
+          "body": [
+            "在同一次查询中分别读取本周和上周的销量，给带不同参数的同名字段取两个别名。先画出响应对象的键，再检查前端能否在没有额外字段重命名的情况下计算差值。",
+            "Request this week’s and last week’s sales in one query, using two aliases for the same field with different arguments. Sketch the response keys and check whether the client can compute the difference without another renaming step."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "解析执行",
+        "Resolver execution"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "合并重复的作者查询",
+            "Batch repeated author loads"
+          ],
+          "body": [
+            "十本书只来自三位作者，逐本查作者会产生多余访问。把一次请求内的作者编号去重后批量读取，再按原始编号顺序还原结果，检查同一作者的两本书是否都能匹配。",
+            "Ten books have only three authors, so a separate lookup per book wastes work. Deduplicate author IDs within the request, fetch them in a batch and restore the original ID order. Check that both books by a repeated author are matched."
+          ]
+        },
+        {
+          "title": [
+            "追踪非空字段错误",
+            "Trace non-null error propagation"
+          ],
+          "body": [
+            "假设价格字段不可为空，而它所属的商品可以为空。价格解析失败时，空值会向上冒泡到商品。写出包含另一个正常商品的响应，检查错误路径是否仍能定位失败字段。",
+            "Suppose price is non-null but its containing product is nullable. When the price resolver fails, null propagates to the product. Sketch a response containing another healthy product and check that the error path still identifies the failed field."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "接口演进",
+        "API evolution"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让游标确定唯一位置",
+            "Give cursors a unique position"
+          ],
+          "body": [
+            "按发布时间倒序读取文章时，两篇可能拥有同一时间戳。在排序条件和游标中同时保留时间与唯一编号，手算跨页边界，确保同秒发布的文章没有重复或遗漏。",
+            "Two articles can share a timestamp when ordered by publication time descending. Include both time and a unique ID in the ordering and cursor. Work through a page boundary to check for missing or repeated articles published in the same second."
+          ]
+        },
+        {
+          "title": [
+            "迁移正在使用的字段",
+            "Migrate a field in use"
+          ],
+          "body": [
+            "将单一收货地址替换为地址列表时，先保留旧字段并解释它如何选取默认地址。为新旧客户端各写一条查询，比较多地址与无地址时的响应，再规划旧字段的停用条件。",
+            "When replacing a single delivery address with a list, retain the old field and document how it chooses a default. Write a query for each client generation. Compare responses with multiple addresses and none, then define when to retire the old field."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "leetcode",
+  "title": [
+    "算法解题练习",
+    "Algorithm Practice for LeetCode"
+  ],
+  "groups": [
+    {
+      "title": [
+        "从约束选方法",
+        "Choosing a method"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "估算枚举工作量",
+            "Estimate pair enumeration"
+          ],
+          "body": [
+            "给五万条配送记录找时间差最小的一对，直接枚举需要比较约十二亿五千万次。先按时间排序，再只比较相邻记录，证明隔着另一条记录的两点不可能有更小的时间差。",
+            "Finding the closest pair among 50,000 delivery times by enumeration takes about 1.25 billion comparisons. Sort by time and compare only neighbors. Prove that two times separated by another record cannot yield a smaller gap than both intervening gaps."
+          ]
+        },
+        {
+          "title": [
+            "用频次表处理重复值",
+            "Count repeated values"
+          ],
+          "body": [
+            "两批货箱编号可能重复，要统计可一一配对的箱数。先记录第一批每个编号的剩余数量，遍历第二批时仅在数量为正时配对并减一，用三个相同编号试出边界。",
+            "Two box shipments may contain duplicate IDs. Count one-to-one matches by recording remaining quantities from the first shipment. For each box in the second, match and decrement only a positive count. Try three repeated IDs to test the boundary."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "维护不变量",
+        "Maintaining invariants"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "移动窗口的左边界",
+            "Advance a window boundary"
+          ],
+          "body": [
+            "在一串设备读数中找总和不超过预算的最长连续区间。读数非负时，右端扩展后可以不断缩短左端直到合规。加入一个负数，构造反例说明这个策略的前提。",
+            "Find the longest contiguous run of sensor readings whose sum stays within budget. With nonnegative readings, extend the right edge and shrink from the left until valid. Add one negative value and construct a counterexample to reveal the assumption."
+          ]
+        },
+        {
+          "title": [
+            "二分查找第一个达标值",
+            "Find the first qualifying value"
+          ],
+          "body": [
+            "在递增的测试容量表中寻找第一个满足需求的位置。用半开区间表示待查范围，中点达标时保留它作为右边界候选，分别演练全部达标、全部不足和重复容量。",
+            "Find the first adequate entry in an ordered table of tested capacities. Maintain a half-open search interval. When the midpoint qualifies, keep it as the candidate right boundary. Trace cases where all qualify, none qualify and capacities repeat."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "验证与复盘",
+        "Testing & review"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用小规模枚举作参照",
+            "Build a small exhaustive oracle"
+          ],
+          "body": [
+            "优化最短处理时间算法后，先保留一个能枚举所有顺序的慢实现。生成三至五项任务，逐组比较两者结果。遇到差异时逐个删去无关任务，直到再删一项就无法复现问题。",
+            "After optimizing a minimum processing time algorithm, keep a slow reference that enumerates all orders. Generate sets of three to five tasks and compare both results. When they differ, remove unrelated tasks until removing any remaining task stops reproducing the failure."
+          ]
+        },
+        {
+          "title": [
+            "核算递归占用的空间",
+            "Account for recursion space"
+          ],
+          "body": [
+            "遍历含一千个节点的树时，递归栈深度取决于树高。分别画出接近平衡和退化成单链的形状，比较同时保留的调用帧数量，再解释显式栈能改变什么。",
+            "When traversing a tree of 1,000 nodes, recursive stack depth depends on tree height. Sketch a nearly balanced tree and one reduced to a chain. Compare the number of live call frames and explain what switching to an explicit stack changes."
+          ]
+        }
+      ]
+    }
+  ]
+}

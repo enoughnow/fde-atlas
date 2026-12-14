@@ -1,0 +1,93 @@
+{
+  "slug": "flutter",
+  "title": [
+    "Flutter 应用开发",
+    "Flutter"
+  ],
+  "groups": [
+    {
+      "title": [
+        "布局约束",
+        "Layout constraints"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "沿组件树传递尺寸",
+            "Trace layout constraints"
+          ],
+          "body": [
+            "父组件向下传递允许的尺寸范围，子组件在范围内选定大小，父组件负责定位。画一个宽三百的盒子，左右各留十六的内边距，算出内容最多还能占多少宽度。",
+            "Parents pass size constraints down, children choose sizes within them and parents decide positions. Draw a box 300 logical pixels wide with 16 pixels of padding on each side. Calculate the maximum width left for its content."
+          ]
+        },
+        {
+          "title": [
+            "处理长文本溢出",
+            "Handle long text in a row"
+          ],
+          "body": [
+            "在 `Row` 中并排放置图标、标题和操作按钮，用 `Expanded` 让标题占用剩余宽度。换成三倍长度的标题，再试放大字体，检查换行或省略是否挤走操作按钮。",
+            "Put an icon, title and action button in a `Row`. Wrap the title in `Expanded` to give it the remaining width. Triple the title length and enlarge the font. Check whether wrapping or truncation keeps the button accessible."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "状态与身份",
+        "State & identity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把选择状态交给共同父级",
+            "Lift a shared selection"
+          ],
+          "body": [
+            "列表和页脚都需要知道已选条数，让共同父组件持有选中编号集合。子组件只报告切换事件，画出一次取消选择后的数据流，确认页脚没有另一份容易失步的计数。",
+            "A list and footer both need the selection count. Keep selected IDs in their common parent and let children report toggle events. Trace a deselection and confirm the footer does not maintain a second count that could drift."
+          ]
+        },
+        {
+          "title": [
+            "重排时保留输入",
+            "Preserve edits across reordering"
+          ],
+          "body": [
+            "两行可编辑条目交换位置后，输入框里的草稿可能仍跟着旧位置。给同级条目使用以业务编号构造的 `ValueKey`，在首行输入文字后交换顺序，检查草稿跟随的对象。",
+            "When two editable rows swap places, a draft may stay at the old position. Give sibling rows a `ValueKey` based on each record’s ID. Type into the first row, swap the rows and check which record keeps the draft."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "异步界面",
+        "Asynchronous UI"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "避免重建时重复取数",
+            "Keep requests out of rebuilds"
+          ],
+          "body": [
+            "若在 `build` 里反复创建请求，父级重建也可能引发重新加载。把首次请求保存在状态中，仅在查询条件变化时替换，并记录连续三次重建实际发起的请求数。",
+            "Creating a request inside `build` can trigger new loads whenever a parent rebuilds. Store the initial request in state and replace it only when query inputs change. Count the requests issued across three consecutive rebuilds."
+          ]
+        },
+        {
+          "title": [
+            "离开页面后处理回调",
+            "Handle callbacks after navigation"
+          ],
+          "body": [
+            "保存尚未结束时用户可能已返回上一页。等待异步结果后，先检查相关上下文是否仍然挂载，再显示提示。用可手动完成的测试任务分别模拟停留与离开两种情况。",
+            "A user can navigate back while a save is still pending. After awaiting the result, check that the relevant context remains mounted before showing a message. Use a manually completed test task to exercise staying and leaving."
+          ]
+        }
+      ]
+    }
+  ]
+}

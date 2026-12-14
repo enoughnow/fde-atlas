@@ -1,0 +1,93 @@
+{
+  "slug": "backend-performance",
+  "title": [
+    "后端性能",
+    "Backend Performance"
+  ],
+  "groups": [
+    {
+      "title": [
+        "测量方法",
+        "Measurement methods"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "计算尾部延迟",
+            "Calculate tail latency"
+          ],
+          "body": [
+            "把一百次请求耗时从小到大排列，采用向上取整的秩定义时，第九十五个值就是 `P95`。若其中九十四次只需十毫秒，另六次要一秒，平均延迟不到七十毫秒，`P95` 却达到一秒。",
+            "Sort 100 request durations. With the nearest-rank convention, the 95th value is `P95`. If the first 94 take 10 milliseconds each and the other six take one second, the mean is under 70 milliseconds while `P95` is one second."
+          ]
+        },
+        {
+          "title": [
+            "从时间线找关键路径",
+            "Find the critical path on a timeline"
+          ],
+          "body": [
+            "订单页先查用户，耗时十毫秒，然后并行查询订单和优惠，分别用四十和二十毫秒。忽略其他开销，页面等两项完成后共花五十毫秒。把优惠查询再缩短一半，结束时刻并不会提前。",
+            "An order page spends 10 milliseconds loading the user, then fetches orders and discounts in parallel in 40 and 20 milliseconds. Ignoring overhead, both are ready after 50 milliseconds. Halving the discount query time would leave the completion time unchanged."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据库访问",
+        "Database access"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "统计每页查询次数",
+            "Count queries per page"
+          ],
+          "body": [
+            "先查二十张订单，再逐张查询明细，会产生二十一次数据库往返。改成按订单编号批量读取明细，在内存中分组，往返可降到两次。给其中一张订单留空明细，检查分组后仍显示这张订单。",
+            "Loading 20 orders and then fetching each order's lines separately takes 21 database round trips. Fetch the lines in a single batch by order ID and group them in memory to reduce that to two. Include an order with no lines and verify that it remains visible."
+          ]
+        },
+        {
+          "title": [
+            "对照索引与查询条件",
+            "Match indexes to query predicates"
+          ],
+          "body": [
+            "索引按门店编号、交易时间依次排序时，同一门店的连续时间段会聚在一起。把三家门店各两笔交易按这个顺序排列，再圈出跨门店的同一天，观察为什么后者可能需要扫描多个区段。",
+            "With an index ordered by store and then time, a continuous time range within one store is clustered together. Sort two transactions for each of three stores in that order. Circle one date across all stores and observe why it may require scanning multiple ranges."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "缓存与排队",
+        "Caching and queues"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "估算缓存命中收益",
+            "Estimate the benefit of cache hits"
+          ],
+          "body": [
+            "查缓存固定耗时两毫秒，未命中还需访问数据库四十毫秒。命中率为九成时，平均总耗时为两毫秒加十分之一乘四十毫秒，得到六毫秒。再把命中率改为一半，结果变成二十二毫秒。",
+            "Each cache lookup costs 2 milliseconds. A miss adds 40 milliseconds of database work. At a 90% hit rate, mean latency is 2 plus one tenth of 40, or 6 milliseconds. Change the hit rate to 50% and the mean rises to 22 milliseconds."
+          ]
+        },
+        {
+          "title": [
+            "算出队列积压速度",
+            "Calculate backlog growth"
+          ],
+          "body": [
+            "每秒到达一百二十个任务，所有工作进程合计每秒完成一百个，队列每秒净增二十个。若高峰持续三十秒，随后完全停止接单，积压的六百个任务还需要约六秒才能处理完。",
+            "With 120 tasks arriving per second and workers completing 100 per second in total, the queue grows by 20 each second. After a 30-second burst followed by no arrivals, clearing the 600 pending tasks takes about six more seconds."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "java",
+  "title": [
+    "Java 编程",
+    "Java"
+  ],
+  "groups": [
+    {
+      "title": [
+        "对象与集合",
+        "Objects & collections"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "判断两个值是否相等",
+            "Compare object values"
+          ],
+          "body": [
+            "用相同文字分别构造两个字符串对象，比较 `==` 和 `equals` 的结果。前者比较引用是否指向同一对象，后者在字符串中比较内容。再换成两个字面量，检查结果为何可能不同。",
+            "Construct two string objects separately from identical text and compare `==` with `equals`. The first checks reference identity and the second checks string content. Repeat with two literals and explain why the first result may change."
+          ]
+        },
+        {
+          "title": [
+            "保持映射键稳定",
+            "Keep map keys stable"
+          ],
+          "body": [
+            "假设商品键的哈希值取决于可修改的名称。放入 `HashMap` 后改名，再按新名称查找，可能找不到原条目。改用不可变商品编号做键，重新推演插入和读取过程。",
+            "Suppose a product key’s hash depends on a mutable name. Renaming it after insertion into a `HashMap` can make the entry unreachable by the new name. Use an immutable product ID as the key and trace insertion and lookup again."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "资源与异常",
+        "Resources & exceptions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "推演资源关闭顺序",
+            "Trace resource closing order"
+          ],
+          "body": [
+            "在同一个 `try` 资源声明中依次创建输入流和包装读取器，退出时资源按声明的逆序关闭。给两个模拟资源记录关闭事件，再让第二个初始化失败，检查第一个是否仍被释放。",
+            "Declare an input stream and then a wrapping reader in one resource-managing `try` statement. Resources close in reverse declaration order. Log close events in two mock resources, then fail the second initialization and check that the first resource is released."
+          ]
+        },
+        {
+          "title": [
+            "在边界转换异常",
+            "Translate exceptions at boundaries"
+          ],
+          "body": [
+            "读取订单文件时，底层抛出的输入输出异常缺少业务背景。给导入失败异常附上批次编号并保留原始原因，用一份虚构失败记录同时核对用户提示和诊断信息。",
+            "An I/O exception while reading an order file lacks business context. Attach the batch ID to an import failure exception and preserve the original cause. Use a fictional failure record to check both the user message and diagnostic detail."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "并发协作",
+        "Concurrency coordination"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "拆解计数器丢失更新",
+            "Trace a lost counter update"
+          ],
+          "body": [
+            "两个线程都先读到五，各自加一再写回，结果可能仍是六。把读、改、写交错画成时间线，再用 `AtomicInteger` 的原子递增替换整个操作，比较最终计数。",
+            "Two threads both read five, add one separately and write back six. Draw the interleaving of reads, changes and writes. Replace the whole operation with an atomic increment on `AtomicInteger` and compare the final count."
+          ]
+        },
+        {
+          "title": [
+            "给任务积压设上限",
+            "Bound pending work"
+          ],
+          "body": [
+            "工作线程每秒处理十项，生产者每秒送入十五项，持续一分钟会多出三百项。为线程池配置有限队列并明确队满后的处理方式，分别推演拒绝和调用方执行对延迟的影响。",
+            "Workers process ten jobs per second while producers submit fifteen. After one minute the excess is 300 jobs. Specify a bounded executor queue and a saturation policy. Trace how rejection and caller-side execution affect latency differently."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "mlops",
+  "title": [
+    "机器学习运维",
+    "MLOps"
+  ],
+  "groups": [
+    {
+      "title": [
+        "可复现实验",
+        "Reproducible experiments"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "给训练数据留快照",
+            "Snapshot training inputs"
+          ],
+          "body": [
+            "同一条查询在月底重跑时可能包含补录的数据。为一次训练记录数据快照标识、筛选条件和样本总数，给两份总数相同的样本清单计算摘要，检查内容是否真的相同。",
+            "The same query rerun at month-end can include late entries. Record the snapshot ID, filters and sample count for a training run. Compute digests for two equally sized sample lists and check whether their contents actually match."
+          ]
+        },
+        {
+          "title": [
+            "追踪一次实验的差异",
+            "Trace an experiment difference"
+          ],
+          "body": [
+            "两个实验得分相差一个百分点，先对照代码提交、特征定义、随机种子与划分清单。固定其余设置后仅替换一个参数，重复多次，比较平均差异与运行间波动。",
+            "Two experiments differ by one percentage point. Compare commits, feature definitions, random seeds and split manifests. Hold other settings constant and change one parameter. Repeat the runs and compare the average difference with run-to-run variation."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "模型交付",
+        "Model delivery"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "验证训练与服务的输入",
+            "Check training and serving inputs"
+          ],
+          "body": [
+            "训练时把缺失温度填成均值，服务端却填成零，同一条记录就会得到不同特征。准备含空值和边界日期的固定样例，分别经过两条预处理路径，逐项比较输出。",
+            "If training fills missing temperature with the mean and serving uses zero, one record yields different features. Prepare fixed examples containing missing values and boundary dates. Run them through both preprocessing paths and compare outputs field by field."
+          ]
+        },
+        {
+          "title": [
+            "把模型和转换规则一起回滚",
+            "Roll back model and transforms together"
+          ],
+          "body": [
+            "新版模型调整了类别编码，旧模型仍按原顺序解释向量。把模型、编码表与输入契约登记为同一发布单元，模拟只回滚权重时会怎样，再验证完整回滚后的预测。",
+            "A new model changes category encoding while the old model still expects the previous vector order. Register model, encoding table and input contract as one release unit. Simulate reverting only weights, then verify predictions after a complete rollback."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "生产监测",
+        "Production monitoring"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分分布变化与质量下降",
+            "Separate drift from quality loss"
+          ],
+          "body": [
+            "节假日订单金额分布变化，不一定代表预测变差。先用固定分箱比较本周和基准期的样本占比，待真实标签到齐后再计算各箱误差，查看变化集中在哪些人群。",
+            "Holiday order amounts can shift without hurting predictions. Compare this week’s and the reference period’s shares using fixed bins. Once labels arrive, compute error within each bin to locate the affected groups."
+          ]
+        },
+        {
+          "title": [
+            "处理迟到的标签",
+            "Handle delayed labels"
+          ],
+          "body": [
+            "退款预测需要等待完整观察期才能确定结果。用预测编号关联后续退款事件，按预测日期分批计算，排除观察期尚未结束的批次，避免把暂未退款误当成最终未退款。",
+            "Refund predictions require a complete observation window to establish outcomes. Join later refund events by prediction ID and evaluate cohorts by prediction date. Exclude immature cohorts so refunds that have not happened yet are not counted as final negatives."
+          ]
+        }
+      ]
+    }
+  ]
+}

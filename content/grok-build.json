@@ -1,0 +1,93 @@
+{
+  "slug": "grok-build",
+  "title": [
+    "Grok Build 编程协作",
+    "Grok Build"
+  ],
+  "groups": [
+    {
+      "title": [
+        "任务界定",
+        "Task definition"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把模糊故障写成样例",
+            "Turn a vague bug into an example"
+          ],
+          "body": [
+            "准备交给 Grok Build 的任务时，将“报表偶尔错行”细化为三行虚构输入和期望顺序。加上两个时间相同的记录，明确用编号打破平局，让修复有可核对的目标。",
+            "When preparing a task for Grok Build, turn an occasional report ordering bug into three fictional input rows and their expected order. Include two equal timestamps and specify the ID tie-breaker so the fix has a checkable target."
+          ]
+        },
+        {
+          "title": [
+            "限定可修改的边界",
+            "Bound the requested change"
+          ],
+          "body": [
+            "为排序修复列出允许修改的比较函数和测试文件，把数据库格式与接口字段列为保持不变的约束。先写出需要哪些证据才能扩大修改范围，再检查一份模拟改动清单。",
+            "For the sorting fix, list the comparator and test files open to changes. Keep database formats and API fields fixed. Write down what evidence would justify expanding the scope, then review a sample list of proposed edits."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "上下文与计划",
+        "Context & planning"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "提供最小复现材料",
+            "Supply a minimal reproduction"
+          ],
+          "body": [
+            "从一份模拟工程中摘出排序入口、时间字段定义和失败断言。让另一位读者只凭这三项手算结果，若仍无法判断顺序，就补充缺失的时区约定，避免加入整份运行日志。",
+            "Extract the sort entry point, timestamp definition and failing assertion from a sample project. Have another reader work out the result using those alone. If ordering is still ambiguous, add the missing time zone convention and omit the full runtime log."
+          ]
+        },
+        {
+          "title": [
+            "逐条核对修改计划",
+            "Review proposed steps"
+          ],
+          "body": [
+            "把候选方案分成复现、修改和回归验证三步，给每一步写下可观察的结果。若计划先重写整个报表模块，要求说明局部比较函数为何不足，并对照现有约束判断。",
+            "Divide a proposal into reproduction, change and regression checks. Specify an observable outcome for each step. If the proposal starts by rewriting the reporting module, ask why a local comparator change is insufficient and compare that reasoning with the constraints."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "验收证据",
+        "Acceptance evidence"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用反例检查生成的补丁",
+            "Check a patch with counterexamples"
+          ],
+          "body": [
+            "假设补丁把编号当作文本比较，拿数字二和十构造时间戳相同的两条记录。分别按字典序和数值顺序排列，检查候选补丁遵守的是哪一种业务规则。",
+            "Suppose a patch compares IDs as text. Create two records at the same instant with numeric IDs 2 and 10. Sort them lexicographically and numerically, then identify which business rule the candidate patch actually follows."
+          ]
+        },
+        {
+          "title": [
+            "区分已验证与待验证",
+            "Separate verified and pending claims"
+          ],
+          "body": [
+            "给出一份只包含排序单元测试输出的模拟报告。将“同一时间排序正确”和“导出文件顺序正确”分别关联到证据，未运行的导出流程应保留为待验证项。",
+            "Start with a sample report that contains only comparator unit test output. Match evidence to two claims, correct tie ordering and correct order in exported files. Leave the export behavior unverified until that path has actually run."
+          ]
+        }
+      ]
+    }
+  ]
+}

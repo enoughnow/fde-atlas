@@ -1,0 +1,93 @@
+{
+  "slug": "cloud-computing",
+  "title": [
+    "云计算",
+    "Cloud Computing"
+  ],
+  "groups": [
+    {
+      "title": [
+        "服务边界",
+        "Service boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "划清运行维护职责",
+            "Assign operating responsibilities"
+          ],
+          "body": [
+            "自己管理虚拟机时，团队通常要维护客体操作系统。采用托管数据库后，部分维护工作交由服务商承担。把系统更新、表结构变更和数据恢复分别列一行，为两种方案写出负责人和验收方式。",
+            "Teams managing virtual machines typically maintain the guest operating system. Managed databases shift some work to the provider. List system updates, schema changes and data restoration, then assign an owner and a verification method for each deployment option."
+          ]
+        },
+        {
+          "title": [
+            "找出不能随实例丢失的状态",
+            "Identify state that must survive replacement"
+          ],
+          "body": [
+            "应用实例可以随负载变化而被替换。把购物车、临时缩略图和运行日志分成必须保留、可重新生成和需要集中收集三类。划掉一台实例，检查另一台能否恢复用户正在进行的购物流程。",
+            "Application instances may be replaced as demand changes. Classify carts, temporary thumbnails and logs as state to retain, data to regenerate or records to collect centrally. Remove one instance from the diagram and check whether another can resume a customer's shopping session."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "弹性与流量",
+        "Elasticity and traffic"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "估算扩容前的积压",
+            "Estimate backlog during scale-out"
+          ],
+          "body": [
+            "当前容量为每秒五十次请求，流量突然升到八十次，新实例需两分钟才能接单。若多余请求全部排队，这段时间会积压三千六百次请求。扩容后还要留出额外容量消化队列。",
+            "Current capacity is 50 requests per second. Demand jumps to 80 and new instances take two minutes to become ready. If all excess requests queue, 3,600 accumulate. Reserve capacity above incoming demand after scaling to drain that queue."
+          ]
+        },
+        {
+          "title": [
+            "让流量只进入就绪实例",
+            "Route traffic to ready instances"
+          ],
+          "body": [
+            "进程开始运行时，应用可能仍在加载配置。分别记录启动、配置加载完成、可接收流量三个时刻。若负载均衡器在第一个时刻就分派请求，圈出用户可能遇到初始化错误的时间段。",
+            "A process may be running while its application still loads configuration. Record startup, configuration completion and readiness to serve traffic. If a load balancer routes requests at startup, mark the interval in which users could encounter initialization errors."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "恢复规划",
+        "Recovery planning"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "分别估算停机和数据损失",
+            "Estimate downtime and data loss separately"
+          ],
+          "body": [
+            "系统在十点中断，十点二十分恢复，恢复后的最新记录停在九点五十五分。画出时间轴，得到二十分钟停机和五分钟数据缺口。把这两个数分别与恢复时间目标和恢复点目标对比。",
+            "A system stops at 10:00 and returns at 10:20 with records current through 09:55. Plot the timeline to find 20 minutes of downtime and a five-minute data gap. Compare them with the recovery time objective and recovery point objective respectively."
+          ]
+        },
+        {
+          "title": [
+            "用恢复演练验收备份",
+            "Validate backups with restore drills"
+          ],
+          "body": [
+            "备份文件存在只说明产生了副本。给一次模拟恢复列出三项验收条件，包括关键表行数、最近一笔交易时间和关联记录能否对上。即使总行数相同，也要检查关键记录是否完整。",
+            "A backup file establishes that a copy exists. Define three checks for a simulated restore, including critical table counts, latest transaction time and matching related records. Even if row counts agree, check that essential records are complete."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "system-design",
+  "title": [
+    "系统设计",
+    "System Design"
+  ],
+  "groups": [
+    {
+      "title": [
+        "流量与容量",
+        "Traffic and capacity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从日总量推导峰值",
+            "Estimating peaks from daily volume"
+          ],
+          "body": [
+            "每天 86400 次请求平均每秒一次，若十分之一集中在一分钟内，忙时平均将达每秒 144 次。按两个速率分别估算一分钟内产生的日志量，说明只看日均值会漏掉什么。",
+            "A daily total of 86,400 requests averages one per second. If one tenth arrives in a single minute, that minute averages 144 per second. Estimate one minute of log volume at both rates and explain what the daily average hides."
+          ]
+        },
+        {
+          "title": [
+            "用在途请求估算并发",
+            "Estimating concurrency from in-flight work"
+          ],
+          "body": [
+            "稳定流量下，平均在途请求数等于吞吐量乘以平均停留时间。每秒完成 80 次、平均耗时 0.25 秒时，在途约 20 个。保持吞吐量不变，让耗时加倍，重新计算所需并发。",
+            "Under steady flow, average in-flight work equals throughput times mean time in the system. At 80 completions per second and 0.25 seconds each, expect about 20 in flight. Double the time at constant throughput and recalculate concurrency."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据一致性",
+        "Data consistency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "复现写后读到旧值",
+            "Reproducing a stale read after a write"
+          ],
+          "body": [
+            "画两条时间线，主库在第 1 秒写入新地址，副本在第 4 秒才收到更新。第 2 秒从副本查询会显示旧地址。设计一次写入后读取主库的流程，再标出何时可以恢复副本读取。",
+            "Draw timelines for a primary updating an address at second 1 and a replica receiving it at second 4. A replica read at second 2 shows the old address. Design a read from the primary after writing and identify when replica reads may safely resume."
+          ]
+        },
+        {
+          "title": [
+            "区分重试和第二次购买",
+            "Separating retries from second purchases"
+          ],
+          "body": [
+            "给一次下单意图分配请求编号，第一次写入成功但响应丢失。重试沿用编号，新的购买则使用新编号。用表格模拟同时到达的两次重试，检查唯一约束与结果保存能否避免重复建单。",
+            "Assign a request ID to a purchase whose write succeeds but response is lost. Reuse the ID on retries and issue a new one for a separate purchase. Simulate two simultaneous retries in a table and check whether uniqueness and stored results prevent duplicate orders."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "队列与恢复",
+        "Queues and recovery"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "计算积压的消退时间",
+            "Calculating backlog drain time"
+          ],
+          "body": [
+            "队列每秒进入 30 条任务，消费者每秒完成 20 条，持续一分钟将积压 600 条。把处理速度提升到每秒 40 条，入口速率不变。按净消化速度推算恢复时间并画出队列长度。",
+            "A queue receives 30 tasks per second and completes 20 per second for a minute, accumulating 600. Increase processing to 40 per second without changing arrivals. Use the net drain rate to estimate recovery time and plot queue length."
+          ]
+        },
+        {
+          "title": [
+            "决定何时确认消息",
+            "Choosing when to acknowledge a message"
+          ],
+          "body": [
+            "按“收到、写入、确认”画出三个步骤，在每两个步骤之间模拟一次宕机。先确认可能丢工作，后确认可能重复处理。为写入增加稳定的事件编号，重放同一事件并核对最终行数。",
+            "Draw receipt, persistence and acknowledgment as three steps. Simulate a crash in each gap. Early acknowledgment risks lost work and late acknowledgment permits duplicates. Add a stable event ID to the write, replay an event and verify the final row count."
+          ]
+        }
+      ]
+    }
+  ]
+}

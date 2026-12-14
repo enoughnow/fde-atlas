@@ -1,0 +1,93 @@
+{
+  "slug": "python",
+  "title": [
+    "Python 编程",
+    "Python Programming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "对象与函数",
+        "Objects and functions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "避开共享默认列表",
+            "Avoiding shared default lists"
+          ],
+          "body": [
+            "函数定义时就会求出默认参数的值。让一个函数向默认列表追加商品，连续调用两次查看第二次结果。改为默认 `None`，在函数内新建列表，再验证两份清单互不干扰。",
+            "Default arguments are evaluated when a function is defined. Append a product to a default list and inspect the second of two calls. Switch the default to `None`, create a list inside the function and check that the lists are independent."
+          ]
+        },
+        {
+          "title": [
+            "给库存变化建立计数器",
+            "Counting inventory changes"
+          ],
+          "body": [
+            "用两个 `collections.Counter` 分别记录入库量 `a` 和出库量 `b`。让一种商品只有出库记录。每次从原始数据重新开始，分别试 `a - b`、`a -= b` 和 `a.subtract(b)`。前两种会去除非正计数，只有最后一种保留负库存。",
+            "Use two `collections.Counter` objects for arrivals `a` and departures `b`. Include one item that never arrived. On fresh copies, try `a - b`, `a -= b` and `a.subtract(b)`. The first two discard nonpositive counts. Only the last retains negative inventory."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据读取",
+        "Reading data"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让生成器按需产生记录",
+            "Producing records on demand"
+          ],
+          "body": [
+            "写一个用 `yield` 逐行返回非空文本的生成器，在每次读取前打印行号。只取前两条有效记录，观察空行会被读取但后面的数据仍未处理。再次迭代，检查从哪一行继续。",
+            "Write a generator that uses `yield` to return nonempty lines and logs each line number before reading it. Request two valid records. Blank lines are read but later data remains untouched. Iterate again and check where reading resumes."
+          ]
+        },
+        {
+          "title": [
+            "按字段解析带引号的逗号",
+            "Parsing quoted commas"
+          ],
+          "body": [
+            "在内存文本里写入 `1,\"tea, green\",3`。用字符串分割会把商品名拆开，换用 `csv.reader` 后应得到三个字段。再添加一个带引号的跨行备注，核对记录数和物理行数。",
+            "Put `1,\"tea, green\",3` in an in-memory text stream. Splitting on commas breaks the product name. Use `csv.reader` to get three fields. Add a quoted note spanning two lines and compare record count with physical line count."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "异常与测试",
+        "Exceptions and tests"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把错误限制在转换步骤",
+            "Keeping errors local to conversion"
+          ],
+          "body": [
+            "将输入数量转成整数时只捕获 `ValueError`，在异常信息中保留源行号。分别传入“十”、空串和合法的零，验证无效记录可定位，零仍参与统计，其他程序错误不会被掩盖。",
+            "Catch only `ValueError` around integer conversion and retain the source line number in the error message. Try “ten”, an empty string and a valid zero. Check that invalid entries are traceable, zero still counts and unrelated programming errors surface."
+          ]
+        },
+        {
+          "title": [
+            "用边界样本验证分批逻辑",
+            "Testing batch boundaries"
+          ],
+          "body": [
+            "写一个把列表每三项分成一批的函数，分别输入零、二、三、四项。除了检查批次数量，还要把各批按顺序拼回原列表，防止最后一项被遗漏或在相邻两批中重复出现。",
+            "Write a function that groups a list into batches of three. Try zero, two, three and four items. Check batch counts and concatenate all batches in order to recover the original list, catching dropped or duplicated boundary items."
+          ]
+        }
+      ]
+    }
+  ]
+}

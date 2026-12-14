@@ -1,0 +1,93 @@
+{
+  "slug": "ai-agents",
+  "title": [
+    "AI 智能体",
+    "AI Agents"
+  ],
+  "groups": [
+    {
+      "title": [
+        "决策循环",
+        "Decision loop"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把目标写成结束条件",
+            "Define a stopping condition"
+          ],
+          "body": [
+            "让智能体核对三张发票时，先列出待核对的编号。每次读取后，只把已取得金额和币种的编号移出清单。试着重复返回第一张发票的读取结果，清单里应仍有两个编号，直到有新的有效结果。",
+            "To reconcile three invoices, start with a list of pending IDs. After each read, remove an ID only if the amount and currency are available. Replay the first invoice twice. Two IDs should remain pending until another valid result arrives."
+          ]
+        },
+        {
+          "title": [
+            "给循环分配预算",
+            "Budget the loop"
+          ],
+          "body": [
+            "模型可能在缺少数据时反复请求同一个工具。设定最多四次调用，并在连续两次没有进展时提前停下。把结果按“新增、重复、重复、新增”排开，第三步就应交回未完成清单。",
+            "A model may request the same tool repeatedly when data is missing. Allow four calls, stopping early after two consecutive calls without progress. Trace the sequence “new, duplicate, duplicate, new.” The agent should return the unfinished list after the third call."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "工具契约",
+        "Tool contracts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分空结果与读取失败",
+            "Separate empty results from read errors"
+          ],
+          "body": [
+            "库存工具返回空数组，可能表示查询成功但没有匹配商品。把执行状态与记录列表分成两个字段，分别模拟空结果和超时。只有成功查询才能支持“未找到该商品”的判断。",
+            "An empty inventory list may mean the query succeeded but no product matched. Store execution status separately from the records. Simulate an empty result and a timeout. Only a successful lookup supports the conclusion “product not found.”"
+          ]
+        },
+        {
+          "title": [
+            "为写入保留请求编号",
+            "Keep an identifier for each write"
+          ],
+          "body": [
+            "创建工单后，确认消息可能丢失。把一次提交的请求编号与生成的工单编号一起保存，重试时先查这对编号。画出两次相同提交，检查最终只有一张工单，两次回复指向同一编号。",
+            "An acknowledgment can disappear after a ticket is created. Save the submission ID alongside the resulting ticket ID and check that pair on retry. Draw two attempts for one submission. There should be one ticket, and both replies should refer to it."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "运行记录",
+        "Run records"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从证据重建答案",
+            "Reconstruct answers from evidence"
+          ],
+          "body": [
+            "把一次运费报价拆成目的地、重量、价目表版本和计算结果，逐项记录来源。试着把价目表换成新版，保留旧报价的版本号，检查同事能否仍按当时的费率复算出原金额。",
+            "Break a shipping quote into destination, weight, rate table version and result. Record the source of each value. Replace the rate table while retaining the version stored with the old quote. Check whether a colleague can still reproduce the original amount using the earlier rates."
+          ]
+        },
+        {
+          "title": [
+            "回放中断点",
+            "Replay an interruption"
+          ],
+          "body": [
+            "把任务记录保存到最近一次已确认的步骤。假设流程先读订单，再写备注，最后生成摘要，在写备注成功后中断。恢复时先核对备注的回执，跳过已完成的写入，再继续生成摘要。",
+            "Save the last confirmed step of a task. Suppose a workflow reads an order, adds a note and produces a summary, then stops just after adding the note. On recovery, check the receipt for the note, skip the completed write and continue with the summary."
+          ]
+        }
+      ]
+    }
+  ]
+}

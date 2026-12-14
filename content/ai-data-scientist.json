@@ -1,0 +1,93 @@
+{
+  "slug": "ai-data-scientist",
+  "title": [
+    "AI 与数据科学",
+    "AI and Data Science"
+  ],
+  "groups": [
+    {
+      "title": [
+        "样本设计",
+        "Sample design"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "确定一行代表什么",
+            "Choose the unit of observation"
+          ],
+          "body": [
+            "预测客户下月是否续约时，一行可以代表一位客户在月末的状态。客户有五张订单时，先汇总订单再关联续约结果。若直接展开五行，这位客户在损失计算中可能获得五倍权重。",
+            "To predict next month's renewals, let one row represent a customer's state at month end. Aggregate the customer's five orders before joining the renewal outcome. Expanding them into five rows could give this customer five times the weight in the loss calculation."
+          ]
+        },
+        {
+          "title": [
+            "沿时间线截取特征",
+            "Cut off features at prediction time"
+          ],
+          "body": [
+            "假设每周一预测本周退货量。把下单、发货、退款三种事件按实际可见时间排好，圈出周一早晨已知的信息。周二补录的周日退款也应排除，否则历史评估会高估现场表现。",
+            "Suppose you forecast weekly returns on Monday mornings. Order purchases, shipments and refunds by when each became visible. Circle what was known on Monday morning. Even a Sunday refund entered on Tuesday must be excluded, or historical evaluation can overstate live performance."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "模型评估",
+        "Model evaluation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用朴素预测建立基线",
+            "Build a naive forecast baseline"
+          ],
+          "body": [
+            "日销量有明显的星期规律时，可以直接用上周同一天的销量作预测。三天预测分别为十、六、九，实际为八、六、十，平均绝对误差为一。让新模型在相同三天上接受比较。",
+            "For daily sales with a weekly pattern, use sales from the same day last week as a forecast. Predictions of 10, 6 and 9 against actuals of 8, 6 and 10 give a mean absolute error of 1. Compare the new model on those same three days."
+          ]
+        },
+        {
+          "title": [
+            "按错误成本选择阈值",
+            "Choose a threshold by error cost"
+          ],
+          "body": [
+            "错过一个缺货预警损失二十元，误报一次花费两元。阈值甲漏报一次、误报八次，阈值乙漏报两次、误报一次。算得总成本分别为三十六元和四十二元，甲更合算。",
+            "Missing a stockout costs 20 yuan and a false alarm costs 2. Threshold A misses one event and raises eight false alarms. Threshold B misses two events and raises one false alarm. Total costs are 36 and 42 yuan respectively, so A costs less."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "结果诊断",
+        "Diagnostics"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "检查分组残差",
+            "Inspect residuals by group"
+          ],
+          "body": [
+            "约定残差等于实际值减预测值。两家门店的平均残差分别为正五和负五，样本量相同时整体均值为零。把两组残差画在零线两侧，就能看出模型在哪家门店持续低估销量。",
+            "Define the residual as actual minus predicted. Two stores have mean residuals of +5 and −5. With equal sample sizes, the combined mean is zero. Plot each group against a zero line to see which store's sales the model consistently underestimates."
+          ]
+        },
+        {
+          "title": [
+            "区分数据变化与误差变化",
+            "Distinguish input shifts from error changes"
+          ],
+          "body": [
+            "新店占比从一成升到四成，整体误差可能随之变化。把新店与老店各自的平均绝对误差固定为五和一，按两期占比加权，结果从一点四升至二点六，单组表现却保持不变。",
+            "When the share of new stores rises from 10% to 40%, overall error can change. Hold mean absolute error at 5 for new stores and 1 for established stores. Weighting by each period's shares raises the overall result from 1.4 to 2.6 while both groups stay constant."
+          ]
+        }
+      ]
+    }
+  ]
+}

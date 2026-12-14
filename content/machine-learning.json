@@ -1,0 +1,93 @@
+{
+  "slug": "machine-learning",
+  "title": [
+    "机器学习",
+    "Machine Learning"
+  ],
+  "groups": [
+    {
+      "title": [
+        "样本与标签",
+        "Examples & labels"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "固定预测时刻",
+            "Fix the prediction time"
+          ],
+          "body": [
+            "要在发货时预测包裹是否迟到，先把特征列按产生时间排列。签收扫描只能用于确定最终标签，不能参与发货时的预测。用一条虚构运单逐列检查数据可用性。",
+            "To predict lateness at dispatch, order features by when they become available. A delivery scan can establish the final label but cannot inform a prediction at dispatch. Check each column against one fictional shipment timeline."
+          ]
+        },
+        {
+          "title": [
+            "按业务单位切分数据",
+            "Split by the business unit"
+          ],
+          "body": [
+            "若目标是预测新门店销量，同一门店的不同日期分散在训练与验证集中会高估泛化能力。先按门店编号分组再切分，列出两边的编号集合，确认交集为空。",
+            "If the goal is sales prediction for new stores, splitting different days of one store across training and validation can inflate apparent generalization. Group by store ID before splitting. List both ID sets and verify their intersection is empty."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "基线与损失",
+        "Baselines & loss"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "先算简单预测的误差",
+            "Measure a simple baseline"
+          ],
+          "body": [
+            "预测每日订单量时，先用上周同一天的数量当作基线。给七天实际值和两组预测逐日计算绝对误差，比较平均值，并找出复杂模型反而输给基线的日期。",
+            "Use the previous week’s count for the same weekday as a baseline for daily orders. Compute absolute errors across seven actual values and two prediction series. Compare their means and identify the dates when the complex model loses to the baseline."
+          ]
+        },
+        {
+          "title": [
+            "看清异常值的权重",
+            "Inspect the weight of outliers"
+          ],
+          "body": [
+            "两组预测误差分别为零、零、六和二、二、二。算出两组平均绝对误差相同，再比较均方误差，解释为什么严重低估单日需求时，平方损失会给出更强的惩罚。",
+            "Consider two error sequences, zero, zero, six and two, two, two. Verify their mean absolute errors are equal, then compare mean squared errors. Explain why a severe one-day demand underestimate receives a stronger penalty under squared loss."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "阈值与评估",
+        "Thresholds & evaluation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把概率转成决策",
+            "Turn probabilities into decisions"
+          ],
+          "body": [
+            "给五个包裹写下迟到概率和真实结果，分别在两个阈值下统计误报和漏报。若一次漏报成本相当于四次误报，按成本加权后再选择验证集上的决策阈值。",
+            "Assign predicted lateness probabilities and outcomes to five packages. Count false alarms and missed delays at two thresholds. If a miss costs four times as much as a false alarm, weight those counts before choosing a threshold on validation data."
+          ]
+        },
+        {
+          "title": [
+            "拆开总体得分",
+            "Break down aggregate scores"
+          ],
+          "body": [
+            "大门店占九成样本时，总体准确率可能掩盖小门店的错误。分别计算两组准确率、按样本量加权的平均值和等权平均值，说明哪一个更符合门店均等服务的目标。",
+            "When large stores supply 90% of samples, overall accuracy can obscure mistakes at smaller stores. Compute accuracy per group, a sample-weighted mean and an equally weighted mean. Explain which measure better reflects a goal of equal service across store groups."
+          ]
+        }
+      ]
+    }
+  ]
+}

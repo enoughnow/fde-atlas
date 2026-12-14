@@ -1,0 +1,93 @@
+{
+  "slug": "angular",
+  "title": [
+    "Angular 应用开发",
+    "Angular Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "组件数据流",
+        "Component data flow"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让父组件管理选择状态",
+            "Let the parent own selection"
+          ],
+          "body": [
+            "商品列表可以把当前选中编号传给各行，行组件只向上报告点击的编号。画出从甲行切到乙行的数据流，检查父组件更新后甲行取消高亮，乙行高亮，两个组件无需彼此调用。",
+            "A product list can pass the selected ID down to its rows. Each row emits the clicked ID. Trace selection moving from A to B. After the parent updates, A loses its highlight and B gains one without either row calling the other."
+          ]
+        },
+        {
+          "title": [
+            "从信号推导合计",
+            "Derive totals with signals"
+          ],
+          "body": [
+            "用信号保存数量和单价，用 `computed` 读取这两个信号并计算总价。当数量从二变三、单价为五时，下次读取合计应从十变为十五。若另存一份合计，容易漏掉某次同步。",
+            "Keep quantity and price in signals and read both inside a `computed` total. With a price of 5, changing quantity from 2 to 3 should change the next total read from 10 to 15. A separately stored total is easy to leave out of sync."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "模板与表单",
+        "Templates and forms"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按业务编号跟踪列表项",
+            "Track items by business ID"
+          ],
+          "body": [
+            "用 `@for` 呈现可重排的订单列表时，按唯一的订单编号跟踪每行。把第一行移到末尾，检查输入框的草稿是否仍跟着原订单。按位置跟踪时，复用的视图可能关联到另一张订单。",
+            "When rendering reorderable orders with `@for`, track rows by unique order ID. Move the first row to the end and check that its draft input follows the order. Tracking by position can associate a reused view with a different order."
+          ]
+        },
+        {
+          "title": [
+            "把跨字段校验放在表单组",
+            "Validate related fields as a group"
+          ],
+          "body": [
+            "预约结束时间必须晚于开始时间。将两项放进同一个 `FormGroup`，由组级校验器比较两个值。分别测试结束时间更早、相等和更晚三种情况。空值另交给必填规则判断。",
+            "A booking must end after it starts. Put both fields in a `FormGroup` and compare them in a group validator. Test an earlier, equal and later end time. Handle missing values separately with required-field validation."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "服务与订阅",
+        "Services and subscriptions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "辨认服务实例的作用域",
+            "Identify service instance scope"
+          ],
+          "body": [
+            "两个编辑器都在自己的组件上提供草稿服务时，各自的注入器可以创建独立实例。让左侧编辑器写入一个标题，检查右侧是否保持空白。若需要共享草稿，可把提供者移到共同父组件。",
+            "When two editors each provide a draft service at component level, their injectors can create separate instances. Write a title on the left and check that the right stays blank. To share the draft, move the provider to their common parent."
+          ]
+        },
+        {
+          "title": [
+            "让搜索只显示最新结果",
+            "Show the latest search result"
+          ],
+          "body": [
+            "搜索框先后产生两个关键词，较早的请求可能更晚返回。用 `switchMap` 在新关键词到来时取消对旧结果流的订阅。画一条时间线，先返回第二次结果，再返回第一次，确认列表保持最新。",
+            "An earlier search request may finish after a later one. Use `switchMap` to unsubscribe from the old result stream when a new term arrives. Draw a timeline with the second result arriving first, then the first result, and check that the list stays current."
+          ]
+        }
+      ]
+    }
+  ]
+}

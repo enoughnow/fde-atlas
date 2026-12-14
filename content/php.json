@@ -1,0 +1,93 @@
+{
+  "slug": "php",
+  "title": [
+    "PHP 服务端开发",
+    "Server-side PHP"
+  ],
+  "groups": [
+    {
+      "title": [
+        "请求与类型",
+        "Requests and types"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "验证表单中的零",
+            "Validating zero in a form"
+          ],
+          "body": [
+            "表单提交的数量一般是字符串，`empty('0')` 会把合法的零判为空。用 `FILTER_VALIDATE_INT` 校验，再用 `=== false` 判断失败。试填零、空串和负数，把格式检查与库存规则分开。",
+            "A quantity submitted through a form usually arrives as a string. `empty('0')` treats a valid zero as empty. Validate with `FILTER_VALIDATE_INT` and test failure with `=== false`. Try zero, an empty string and a negative value to separate format checks from inventory rules."
+          ]
+        },
+        {
+          "title": [
+            "缺少键与显式空值",
+            "Missing keys and explicit nulls"
+          ],
+          "body": [
+            "更新备注时，省略字段表示保持原样，传入 `null` 表示清空。`isset` 对这两种情况都返回假。用 `array_key_exists` 判断键是否出现，再用三组数组验证保留、清空和替换。",
+            "For a note update, omitting the field keeps the current value and passing `null` clears it. `isset` returns false in both cases. Test presence with `array_key_exists`, then use three arrays to verify keeping, clearing and replacing a note."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数组与对象",
+        "Arrays and objects"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "筛选后重建列表索引",
+            "Reindexing a filtered list"
+          ],
+          "body": [
+            "`array_filter` 保留原键。把三个商品中的第二个过滤掉，观察 `json_encode` 是否仍输出数组。接口若要求连续列表，就先调用 `array_values`，再对照两份结果。",
+            "`array_filter` preserves original keys. Remove the second of three products and inspect whether `json_encode` still emits an array. If the API promises a contiguous list, call `array_values` first and compare the two outputs."
+          ]
+        },
+        {
+          "title": [
+            "理解对象赋值",
+            "Understanding object assignment"
+          ],
+          "body": [
+            "把购物车对象赋给另一个变量，两者仍指向同一个对象。修改其中一方的数量并检查另一方。接着尝试 `clone`，再把数量移入嵌套对象，观察浅复制对内部对象的影响。",
+            "Assign a cart object to another variable. Both still refer to the same object. Change a quantity through one variable and inspect the other. Try `clone`, then move the quantity into a nested object to see how a shallow copy treats inner objects."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "存储与输出",
+        "Storage and output"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用事务守住两笔写入",
+            "Keeping two writes together"
+          ],
+          "body": [
+            "在内存 SQLite 中用 PDO 先插订单，再插明细，给明细数量加正数约束。用零触发失败，在异常处理中回滚事务。查询两张表，确认没有遗留只有表头的订单。",
+            "With PDO and an in-memory SQLite database, insert an order followed by its lines. Require positive line quantities. Trigger failure with zero and roll back in the exception handler. Query both tables to verify that no order header was left behind."
+          ]
+        },
+        {
+          "title": [
+            "按输出位置处理文本",
+            "Encoding text for its destination"
+          ],
+          "body": [
+            "把商品名“茶 & 咖啡”分别放进 HTML 文本和 JSON 响应。前者使用 `htmlspecialchars`，后者使用 `json_encode`。分别读取显示值与解码值，核对是否都还原为原名。",
+            "Place the product name “茶 & 咖啡” in HTML text and a JSON response. Use `htmlspecialchars` for the first and `json_encode` for the second. Compare the displayed text and the decoded value with the original name."
+          ]
+        }
+      ]
+    }
+  ]
+}

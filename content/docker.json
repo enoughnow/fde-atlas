@@ -1,0 +1,93 @@
+{
+  "slug": "docker",
+  "title": [
+    "Docker 容器",
+    "Docker"
+  ],
+  "groups": [
+    {
+      "title": [
+        "构建缓存",
+        "Build cache"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让稳定输入排在前面",
+            "Put stable inputs first"
+          ],
+          "body": [
+            "先复制依赖清单和锁文件并安装依赖，再复制频繁变动的业务代码。画出修改一行页面文字后需要重建的步骤，比较把整个项目提前复制时多出的工作。",
+            "Copy dependency manifests and the lockfile, install dependencies, then copy application code that changes frequently. Mark which steps rebuild after a one-line text edit and compare the work with copying the entire project first."
+          ]
+        },
+        {
+          "title": [
+            "分离编译与运行环境",
+            "Separate build and runtime"
+          ],
+          "body": [
+            "在一个构建阶段编译程序，在最终阶段只复制可执行文件和必要的运行库。列出程序需要的动态库与证书，逐项核对，避免镜像缩小后程序反而无法启动。",
+            "Compile in one build stage and copy only the executable and required runtime libraries into the final stage. List dynamic libraries and certificates the program needs. Check each item so a smaller image can still start and run."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "状态与连接",
+        "State & connectivity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "判断文件能否保留",
+            "Predict file lifetime"
+          ],
+          "body": [
+            "将一份日志写到容器可写层，另一份写到命名卷。比较停止再启动同一个容器与删除后重建容器的结果，重建时明确挂载原卷，解释哪份日志仍可见。",
+            "Put one log in the container’s writable layer and another in a named volume. Compare stopping and starting the same container with removing and recreating it. Reattach the original volume and explain which log remains visible."
+          ]
+        },
+        {
+          "title": [
+            "辨认端口的两端",
+            "Read both ends of a port mapping"
+          ],
+          "body": [
+            "端口映射 `127.0.0.1:8080:80` 把主机本地端口转给容器的八十端口。分别画出主机浏览器和同一自定义网络上另一容器的访问路径，标明各自使用的地址。",
+            "The mapping `127.0.0.1:8080:80` forwards a host loopback port to container port 80. Draw separate paths for a host browser and another container on the same user-defined network. Label the address each client would use."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "进程生命周期",
+        "Process lifecycle"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让停止信号到达应用",
+            "Deliver shutdown signals"
+          ],
+          "body": [
+            "用执行形式的 `ENTRYPOINT` 直接启动服务，减少中间命令解释器转发信号的不确定性。画出停止接单、完成在途请求和退出的顺序，检查总时间是否小于停止宽限期。",
+            "Use the exec form of `ENTRYPOINT` to start the service directly and avoid relying on an intermediate shell to relay signals. Diagram the sequence of stopping intake, draining requests and exiting. Check that it fits the shutdown grace period."
+          ]
+        },
+        {
+          "title": [
+            "分辨存活与可用",
+            "Distinguish running from usable"
+          ],
+          "body": [
+            "容器主进程仍在运行时，应用也可能尚未完成初始化。为本地示例设计一个只读健康检查，分别记录启动中、可接收请求和依赖暂不可用时应观察到的结果。",
+            "The main process may be running while the application is still initializing. Design a read-only health check for a local example. Record the expected observations during startup, normal service and temporary dependency unavailability."
+          ]
+        }
+      ]
+    }
+  ]
+}

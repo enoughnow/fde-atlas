@@ -1,0 +1,93 @@
+{
+  "slug": "seo",
+  "title": [
+    "搜索引擎优化",
+    "Search Engine Optimization"
+  ],
+  "groups": [
+    {
+      "title": [
+        "信息与意图",
+        "Information and intent"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用查询反推页面任务",
+            "Inferring the page task from a query"
+          ],
+          "body": [
+            "把“磨豆机怎么调粗细”和“磨豆机尺寸”分别配给操作指南与参数页。只读页面标题和第一段，写下能否完成查询任务。若读者还要猜入口，给标题补上具体动作或参数。",
+            "Match “adjust grinder coarseness” and “grinder dimensions” to a guide and a specification page. Read only each title and opening paragraph and assess whether the task is clear. Add the specific action or parameter if readers must guess where to begin."
+          ]
+        },
+        {
+          "title": [
+            "让相近页面各有用途",
+            "Giving similar pages distinct purposes"
+          ],
+          "body": [
+            "给三页本地文档各写一句摘要，列出它们回答的问题。两页若只更换产品名称但步骤完全一致，试合并为通用步骤加差异表。复核原先每个问题能否在新结构中找到答案。",
+            "Write a one-sentence summary of three local documents and list the questions they answer. If two share every step apart from product names, try common instructions with a differences table. Verify that every original question remains answerable."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "链接与发现",
+        "Links and discovery"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从入口排查孤立页",
+            "Finding orphan pages from an entry point"
+          ],
+          "body": [
+            "把本地站点文件当作节点，把可跟随的内部链接画成箭头。从首页沿箭头逐层标记访问过的页面，与文件清单求差集。给孤立指南补一条上下文相关的入口，再走一遍。",
+            "Treat local site files as nodes and followable internal links as arrows. Mark reachable pages from the home page layer by layer and compare them with the file inventory. Add a relevant contextual link to an orphaned guide and repeat."
+          ]
+        },
+        {
+          "title": [
+            "核对重复地址的首选页",
+            "Reviewing canonical URLs"
+          ],
+          "body": [
+            "为同一篇指南准备带打印参数和不带参数的地址。检查两份 HTML 中 `rel=\"canonical\"` 声明及目录链接是否指向同一个首选地址。首选声明只是提示，离线核查只能验证配置一致性。",
+            "Prepare URLs for one guide with and without a print parameter. Check that `rel=\"canonical\"` in both HTML files and links in the directory agree on the preferred URL. A canonical declaration is a hint. Offline inspection checks configuration consistency only."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "展示与衡量",
+        "Presentation and measurement"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "检查标题和摘要的互补性",
+            "Checking titles against descriptions"
+          ],
+          "body": [
+            "把本地 HTML 的 `title` 与描述元数据并排抄到表格里。标题标识主题，描述补充读者能完成的任务。删掉重复前缀后再比较各行，评估是否还能区分相近页面。",
+            "Copy the `title` and description metadata from local HTML into a table. Use the title to identify the subject and the description to add the reader's task. Remove repeated prefixes and check whether similar pages remain distinguishable."
+          ]
+        },
+        {
+          "title": [
+            "按曝光量汇总点击率",
+            "Weighting click-through rates by impressions"
+          ],
+          "body": [
+            "两个页面分别获得 10 次展示、2 次点击和 90 次展示、9 次点击。把总点击数除以总展示数得到 11%。对比两个单页点击率的简单平均值 15%，说明后者给低流量页面的权重过大。",
+            "Two pages get 2 clicks from 10 impressions and 9 clicks from 90 impressions. Total clicks divided by total impressions gives 11%. Compare that with the simple average of 15% and explain why this overweights the lower-traffic page."
+          ]
+        }
+      ]
+    }
+  ]
+}

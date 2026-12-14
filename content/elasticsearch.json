@@ -1,0 +1,93 @@
+{
+  "slug": "elasticsearch",
+  "title": [
+    "Elasticsearch 检索",
+    "Elasticsearch"
+  ],
+  "groups": [
+    {
+      "title": [
+        "索引设计",
+        "Index design"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "同一标题保留两种表示",
+            "Index a title two ways"
+          ],
+          "body": [
+            "商品标题既要支持按词搜索，也要按完整名称分组。让 `text` 字段负责分词检索，用 `keyword` 子字段保留整串值。给三件同品牌商品列出两种表示各自应有的词项。",
+            "A product title needs word search and grouping by full name. Use a `text` field for analyzed search and a `keyword` subfield for the entire value. For three products from one brand, list the terms each representation should contain."
+          ]
+        },
+        {
+          "title": [
+            "手画倒排索引",
+            "Draw an inverted index"
+          ],
+          "body": [
+            "把三条短句转成小写并按空格切词，为每个词写下出现过的文档编号。取两个词的编号集合求交集，再求并集，比较要求同时命中和任意命中的结果。",
+            "Lowercase three short sentences and split them on spaces. For each word, record the document IDs containing it. Intersect the ID sets of two words, then take their union. Compare requiring both words with accepting either."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "查询意图",
+        "Query intent"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把筛选和评分分开",
+            "Separate filtering from scoring"
+          ],
+          "body": [
+            "检索在售的蓝色背包时，把在售状态放进 `filter`，把描述匹配放进 `must`。手工划去停售商品，再按描述相关性排列剩余结果，观察硬性条件为什么不需要加分。",
+            "For blue backpacks on sale, put availability in `filter` and description matching in `must`. Cross out unavailable products by hand and rank the remaining descriptions by relevance. Observe why a mandatory availability check needs no score."
+          ]
+        },
+        {
+          "title": [
+            "识别精确查询的输入",
+            "Choose exact query inputs"
+          ],
+          "body": [
+            "假设分析器把 `Blue Bag` 变成两个小写词项，直接查完整原串的 `term` 就无法命中这个分词字段。比较对标题使用 `match` 与对商品编号使用 `term` 时的输入处理。",
+            "Suppose the analyzer turns `Blue Bag` into two lowercase terms. A `term` query for the original phrase will miss that analyzed field. Compare how `match` handles a title with how `term` handles an exact product code."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "结果一致性",
+        "Result consistency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "解释写后短暂搜不到",
+            "Explain the search visibility gap"
+          ],
+          "body": [
+            "写入确认和搜索可见之间可能隔着一次刷新。画出写入、按编号实时读取、刷新、搜索的时间线，说明为何前一次读取成功而同时发起的搜索仍可能没有结果。",
+            "A refresh can separate write acknowledgment from search visibility. Draw a timeline showing indexing, a real-time read by ID, a refresh and a search. Explain why a successful direct read can coincide with a search that finds nothing."
+          ]
+        },
+        {
+          "title": [
+            "给翻页加稳定顺序",
+            "Stabilize pagination"
+          ],
+          "body": [
+            "按价格排序时，同价商品需要额外的唯一排序键。用价格与商品编号做一对游标值，手算下一页的起点。若翻页期间索引会更新，再考虑用时间点视图固定结果范围。",
+            "Sorting by price needs a unique tie-breaker for equally priced items. Use price and product ID as cursor values and work out where the next page starts. If the index may change during paging, consider a point-in-time view."
+          ]
+        }
+      ]
+    }
+  ]
+}

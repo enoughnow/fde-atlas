@@ -1,0 +1,93 @@
+{
+  "slug": "mongodb",
+  "title": [
+    "MongoDB 文档数据库",
+    "MongoDB"
+  ],
+  "groups": [
+    {
+      "title": [
+        "文档边界",
+        "Document boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把订单地址保留为快照",
+            "Preserve the order address"
+          ],
+          "body": [
+            "客户修改常用地址后，历史订单仍要显示当时的配送地点。将下单地址嵌入订单，将客户编号保留为引用，手算一次改址后客户资料页与旧订单页分别应该显示什么。",
+            "An old order must retain its delivery destination after a customer changes a saved address. Embed the checkout address in the order and keep a reference to the customer ID. Work out what the profile and historical order should each show after an edit."
+          ]
+        },
+        {
+          "title": [
+            "识别会不断增长的数组",
+            "Spot unbounded arrays"
+          ],
+          "body": [
+            "把传感器每分钟的读数追加到同一设备文档，数组会一直增长。先算一台设备每天产生的读数条数，再按时间段分桶，比较读取最近一小时需要访问的文档范围。",
+            "Appending minute-by-minute readings to a single device document creates an unbounded array. Calculate the daily reading count per device. Bucket readings by time period and compare the document range required to retrieve the latest hour."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "查询与索引",
+        "Queries & indexes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "保证条件命中同一元素",
+            "Match one array element"
+          ],
+          "body": [
+            "库存数组里，甲仓有两件，乙仓有十件。查询甲仓至少五件时，分开的点路径条件可能分别命中两行。使用 `$elemMatch` 把仓库和数量条件限定在同一元素。",
+            "A stock array lists two units in warehouse A and ten in B. Separate dotted conditions for warehouse A and at least five units can match different entries. Use `$elemMatch` to require both conditions on one element."
+          ]
+        },
+        {
+          "title": [
+            "按访问路径安排复合索引",
+            "Order a compound index by access"
+          ],
+          "body": [
+            "常用查询先限定门店，再按下单时间倒序读取最近十笔。把门店编号放在复合索引前部，时间按目标顺序排列，画出索引片段并检查跨门店排序能否同样利用它。",
+            "A frequent query filters by store and reads the ten latest orders. Put the store ID first in a compound index and order time as required. Sketch part of the index and check whether sorting across stores can exploit it equally well."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "更新与聚合",
+        "Updates & aggregation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用条件更新扣减库存",
+            "Decrement stock conditionally"
+          ],
+          "body": [
+            "剩余三件商品时，两笔订单各买两件。让单文档更新同时要求余量至少为二，并用 `$inc` 减二。顺序推演两次更新的匹配数量，检查第二笔是否被正确拒绝。",
+            "Three units remain and two orders each need two. Require at least two available units in the single-document update filter and subtract two with `$inc`. Trace the matched counts of the two updates and check that the second order is rejected."
+          ]
+        },
+        {
+          "title": [
+            "跟踪展开后的记录数",
+            "Count rows after unwinding"
+          ],
+          "body": [
+            "两张订单各含两行明细，经过 `$unwind` 后会得到四条记录。若直接累加订单总额就会重复计数，分别计算明细销售额和去重后的订单数，写出各自的分组键。",
+            "Two orders with two lines each yield four records after `$unwind`. Summing order totals now would double-count them. Compute line revenue and distinct order count separately and identify the grouping keys needed for each."
+          ]
+        }
+      ]
+    }
+  ]
+}

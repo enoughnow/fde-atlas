@@ -1,0 +1,93 @@
+{
+  "slug": "html",
+  "title": [
+    "HTML 文档结构",
+    "HTML"
+  ],
+  "groups": [
+    {
+      "title": [
+        "语义与导航",
+        "Semantics & navigation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从标题还原文章结构",
+            "Reconstruct an article outline"
+          ],
+          "body": [
+            "为一份设备说明书写下总标题、安装章节和两个安装步骤。只读标题及其层级，检查能否判断步骤属于哪一章。若只是想缩小字号，把视觉调整交给样式表。",
+            "Write a manual title, an installation section and two installation steps. Read only the headings and their levels to check whether each step’s parent is clear. Use the stylesheet for visual changes such as making a heading smaller."
+          ]
+        },
+        {
+          "title": [
+            "按行为选择控件",
+            "Choose controls by behavior"
+          ],
+          "body": [
+            "下载说明页的地址适合用链接，展开当前页的参数区适合用按钮。为两者分别写出标签并用键盘测试，确认链接可以复制目标地址，按钮状态能反映内容是否展开。",
+            "Use a link for the address of an instructions page and a button to expand settings on the current page. Write both elements and test them by keyboard. Verify the link destination can be copied and the button state reflects expansion."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "表单提交",
+        "Form submission"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "追踪真正提交的字段",
+            "Trace submitted controls"
+          ],
+          "body": [
+            "给三个输入框分别设置只有 `id`、带 `name` 和带名称但已禁用三种情况。提交前手写预期键值对，再构造表单数据核对，区分标签关联用途和提交字段名。",
+            "Create three inputs, one with only an `id`, one with a `name` and one named but disabled. Predict the submitted key-value pairs and inspect the form data. Distinguish the identifier used for labels from the submitted field name."
+          ]
+        },
+        {
+          "title": [
+            "把相关选项放在一起",
+            "Group related choices"
+          ],
+          "body": [
+            "将自提和配送做成同名的单选按钮，放入 `fieldset`，再用 `legend` 提出配送方式问题。逐个点击选项文字，检查是否选中了对应输入且两项不会同时选中。",
+            "Create pickup and delivery radio buttons with the same name in a `fieldset`. Ask the delivery question in its `legend`. Click each option’s label and check that the corresponding control is selected and both choices cannot be active together."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "内容可读性",
+        "Readable content"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "为数据单元格找表头",
+            "Connect cells to headers"
+          ],
+          "body": [
+            "制作按月份和地区交叉排列的销量表，用 `th` 和 `scope` 区分行头与列头。任意挑一个金额，沿行列找到地区和月份，确认脱离配色也能还原数值含义。",
+            "Build a sales table by month and region. Use `th` and `scope` to distinguish row and column headers. Pick any amount and trace its region and month to verify the value remains understandable without relying on color."
+          ]
+        },
+        {
+          "title": [
+            "根据图片用途写替代文字",
+            "Write purpose-specific alt text"
+          ],
+          "body": [
+            "同一张货车图放在配送说明旁可能只是装饰，单独作为查看物流的链接时却要表达操作目的。暂时隐藏图片，检查剩余文字能否说明去向，又不会重复朗读相邻说明。",
+            "A truck image beside delivery instructions may be decorative. As the only content of a tracking link, it needs to convey the action. Temporarily hide images and check that the remaining text explains the destination without repeating adjacent instructions."
+          ]
+        }
+      ]
+    }
+  ]
+}

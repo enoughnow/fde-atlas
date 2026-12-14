@@ -1,0 +1,93 @@
+{
+  "slug": "shell-bash",
+  "title": [
+    "Shell 与 Bash 脚本",
+    "Shell and Bash Scripting"
+  ],
+  "groups": [
+    {
+      "title": [
+        "参数边界",
+        "Argument boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "保留文件名中的空格",
+            "Preserving spaces in filenames"
+          ],
+          "body": [
+            "把 `name='spring report.txt'` 赋给变量，用 `printf '<%s>\\n'` 分别打印带双引号与不带引号的变量展开结果。观察输出行数，解释未经引用的展开如何把一个参数拆开。",
+            "Assign `name='spring report.txt'` and use `printf '<%s>\\n'` to print quoted and unquoted expansions. Compare output line counts and explain how an unquoted expansion splits one argument into multiple words."
+          ]
+        },
+        {
+          "title": [
+            "让包装函数原样转交参数",
+            "Forwarding arguments through a wrapper"
+          ],
+          "body": [
+            "写一个打印参数个数的函数，再通过包装函数传入一个空串和一个带空格的短语。比较 `\"$@\"` 和 `\"$*\"`，前者逐个保留参数，后者在引号内把它们合为一个。",
+            "Write a function that prints its argument count. Pass an empty string and a phrase containing spaces through a wrapper. Compare `\"$@\"` and `\"$*\"`. The first preserves each argument while the second joins them into one quoted word."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "流与管道",
+        "Streams and pipelines"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把数据和诊断分开",
+            "Separating data from diagnostics"
+          ],
+          "body": [
+            "让脚本把三条记录写到标准输出，另把处理进度写入标准错误。只将标准输出接给 `wc -l`，核对计数为三。再合并两路输出，观察诊断信息怎样改变统计结果。",
+            "Write three records to standard output and progress messages to standard error. Pipe only standard output to `wc -l` and verify a count of three. Merge the two streams and observe how diagnostics alter the result."
+          ]
+        },
+        {
+          "title": [
+            "检查中间步骤的退出状态",
+            "Checking intermediate exit statuses"
+          ],
+          "body": [
+            "在独立的 Bash 子 shell 中关闭自动退出，分别在关闭和开启 `pipefail` 时运行 `false | true`。每次紧接着执行 `printf '%s\\n' \"$?\" \"${PIPESTATUS[@]}\"`。第一行总状态从 0 变为 1，后两行始终是 1 和 0。",
+            "In a Bash subshell with automatic exit disabled, run `false | true` with `pipefail` off and then on. Immediately after each pipeline, run `printf '%s\\n' \"$?\" \"${PIPESTATUS[@]}\"`. The first line, the overall status, changes from 0 to 1. The next two lines remain 1 and 0."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "逐行处理",
+        "Line-by-line processing"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "读取文本时保留原样",
+            "Reading lines without altering text"
+          ],
+          "body": [
+            "准备含前导空格和反斜杠的两行样本，用 `IFS= read -r line` 读取并用固定格式打印。分别移除空的 `IFS` 赋值和 `-r`，比较空白与反斜杠如何变化。",
+            "Prepare two lines containing leading spaces and backslashes. Read with `IFS= read -r line` and print using a fixed format. Remove the empty `IFS` assignment and `-r` separately to compare how whitespace and backslashes change."
+          ]
+        },
+        {
+          "title": [
+            "让循环结束后计数仍可用",
+            "Keeping a count after a loop"
+          ],
+          "body": [
+            "在循环内增加行数变量，先通过管道把文本交给循环，再改用输入重定向。在 Bash 默认管道行为下，子 shell 中的变量修改无法带回父进程，比较两次循环外读到的数值。",
+            "Increment a line count inside a loop. First feed the loop through a pipeline and then through input redirection. Under default Bash pipeline behavior, changes inside a subshell do not propagate to the parent. Compare the counts read after each loop."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "linux",
+  "title": [
+    "Linux 系统",
+    "Linux"
+  ],
+  "groups": [
+    {
+      "title": [
+        "路径与文件",
+        "Paths & files"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分文件名和文件对象",
+            "Distinguish names from file objects"
+          ],
+          "body": [
+            "同一文件可以有两个硬链接，它们指向同一索引节点。给两个名称画出指向关系，划掉其中一个后检查另一个是否仍可访问内容，再与保存目标路径的符号链接比较。",
+            "Two hard links to a file refer to the same inode. Draw the references and cross out one name. Check whether the other still reaches the contents, then compare this with a symbolic link that stores a target path."
+          ]
+        },
+        {
+          "title": [
+            "解释删除后空间未释放",
+            "Explain delayed space recovery"
+          ],
+          "body": [
+            "日志文件的最后一个目录项被移除后，进程仍可能持有打开的文件描述符。按打开、移除名称、继续写入和关闭的顺序画时间线，标出文件空间何时才可能回收。",
+            "After a log’s last directory entry disappears, a process may still hold an open file descriptor. Draw a timeline of opening, unlinking, writing and closing. Mark the earliest point at which the file’s storage can be reclaimed."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "管道与进程",
+        "Pipes & processes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分标准输出和诊断信息",
+            "Separate output from diagnostics"
+          ],
+          "body": [
+            "让一个模拟命令把三行数据写入标准输出，把一行警告写入标准错误。用管道交给计行程序时，先预测计数，再比较把两种输出合并后为何会多出一行。",
+            "Have a mock command write three data lines to standard output and one warning to standard error. Predict the count when piping into a line counter. Explain why merging the two streams before the pipe adds a line."
+          ]
+        },
+        {
+          "title": [
+            "找出管道为何一直等待",
+            "Explain a pipe that keeps waiting"
+          ],
+          "body": [
+            "读端只有在已缓冲数据耗尽且所有写端都关闭后才会读到文件结束。画出父进程和子进程各自持有的描述符，检查某个没有写入任务的进程是否仍保留着写端。",
+            "A pipe reader sees end-of-file only after buffered data is consumed and every write end closes. Draw the file descriptors held by parent and child. Check whether a process with nothing to write still retains a write end."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "运行诊断",
+        "Runtime diagnosis"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "判断负载来自哪里",
+            "Interpret load and CPU together"
+          ],
+          "body": [
+            "系统负载升高而处理器仍有空闲时，还要检查处于不可中断睡眠的任务。将两组模拟的运行队列长度、磁盘等待与处理器利用率并排，区分计算拥塞和存储等待。",
+            "When system load rises while CPU time remains idle, examine tasks in uninterruptible sleep as well. Compare two sample sets of runnable queue length, disk waits and CPU utilization. Distinguish compute contention from waiting on storage."
+          ]
+        },
+        {
+          "title": [
+            "读懂可用内存估计",
+            "Interpret available memory"
+          ],
+          "body": [
+            "文件缓存会占用空闲内存，但其中一部分可以回收。对照 `/proc/meminfo` 的 `MemFree` 和 `MemAvailable`，结合一段时间的换页活动，判断低空闲值是否真的意味着内存紧张。",
+            "File caches consume free memory, but some of it is reclaimable. Compare `MemFree` and `MemAvailable` in `/proc/meminfo` with paging activity over time. Decide whether a low free-memory figure really indicates memory pressure."
+          ]
+        }
+      ]
+    }
+  ]
+}

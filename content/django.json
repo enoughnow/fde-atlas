@@ -1,0 +1,93 @@
+{
+  "slug": "django",
+  "title": [
+    "Django 开发",
+    "Django"
+  ],
+  "groups": [
+    {
+      "title": [
+        "请求与表单",
+        "Requests & forms"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从地址找到视图",
+            "Resolve a URL to a view"
+          ],
+          "body": [
+            "把订单详情路径写成 `orders/<int:pk>/`，视图会收到转换后的整数。分别代入 `42` 和 `abc`，区分路径未匹配与路径已匹配但数据库中没有该订单两种情况。",
+            "Define an order detail route as `orders/<int:pk>/`. The view receives a converted integer. Try `42` and `abc`, and distinguish a route that fails to match from a matched route for an order missing from the database."
+          ]
+        },
+        {
+          "title": [
+            "校验跨字段约束",
+            "Validate related fields"
+          ],
+          "body": [
+            "预订表单里，开始日和结束日各自合法，组合起来仍可能倒置。在表单的 `clean()` 中读取通过单项校验的字段，仅在两者都有值时比较，保留原有字段错误。",
+            "A booking form can contain two valid dates in reverse order. In the form’s `clean()` method, read fields that passed individual validation. Compare the dates only when both are present so the original field errors remain visible."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "查询与事务",
+        "Queries & transactions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "数清列表页查询次数",
+            "Count list queries"
+          ],
+          "body": [
+            "订单列表逐行访问客户名称时，延迟加载外键可能为每行多发一次查询。对十笔订单先预测查询总数，再用 `select_related` 联表读取客户，并比较查询日志。",
+            "Accessing the customer name on each order can issue one extra query per row when the foreign key is loaded lazily. Predict the count for ten orders, then fetch customers with a `select_related` join and compare the query logs."
+          ]
+        },
+        {
+          "title": [
+            "提交后再通知",
+            "Notify after commit"
+          ],
+          "body": [
+            "若订单事务回滚，提前发出的通知就会指向不存在的记录。用 `transaction.on_commit` 登记发送动作，在测试事务中分别模拟成功提交和回滚，检查通知次数。",
+            "A notification sent before a rollback can point to a nonexistent order. Register the send operation with `transaction.on_commit`. Simulate a successful commit and a rollback in separate test transactions and count the notifications."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "模板与测试",
+        "Templates & tests"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "分清缺失值与零",
+            "Distinguish missing values from zero"
+          ],
+          "body": [
+            "库存为零和库存未知需要不同的展示。对 `None`、零和正数分别渲染数量，使用 `default_if_none` 仅替换空值，避免把有效的零误显示成待确认。",
+            "Zero stock and unknown stock need different displays. Render `None`, zero and a positive quantity separately. Use `default_if_none` to replace only the missing value so a valid zero does not appear as pending confirmation."
+          ]
+        },
+        {
+          "title": [
+            "验证订单访问范围",
+            "Test order visibility"
+          ],
+          "body": [
+            "用测试客户端创建两个虚构账户，各有一笔订单。先验证自己的详情页能打开，再验证另一个账户无法读取同一订单，还要检查列表结果里没有混入对方的数据。",
+            "Create two fictional accounts with one order each in a test client scenario. Confirm the owner can open the detail page and the other account cannot read it. Also check the list results for records belonging to the wrong account."
+          ]
+        }
+      ]
+    }
+  ]
+}

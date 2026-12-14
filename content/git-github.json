@@ -1,0 +1,93 @@
+{
+  "slug": "git-github",
+  "title": [
+    "Git 与 GitHub",
+    "Git & GitHub"
+  ],
+  "groups": [
+    {
+      "title": [
+        "提交快照",
+        "Commit snapshots"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分两次差异比较",
+            "Read two different diffs"
+          ],
+          "body": [
+            "在练习仓库中改一行并暂存，再改同一文件的另一行。`git diff` 显示工作区相对暂存区的变化，`git diff --staged` 则显示准备进入下次提交的改动。",
+            "In a practice repository, stage a one-line edit and then change a second line in the same file. `git diff` compares the working tree with the index. `git diff --staged` shows what is ready for the next commit."
+          ]
+        },
+        {
+          "title": [
+            "跟踪分支指针",
+            "Trace a branch pointer"
+          ],
+          "body": [
+            "从提交甲创建功能分支，在新分支上依次提交乙和丙。画出每个提交指向的父提交，再标出两个分支的尖端，解释为什么切回原分支后看不到乙和丙的文件变化。",
+            "Create a feature branch at commit A and make commits B and C on it. Draw each commit’s parent and label the two branch tips. Explain why switching back to the original branch hides the file changes from B and C."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "合并决策",
+        "Merge decisions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "找出三方合并的基准",
+            "Find a three-way merge base"
+          ],
+          "body": [
+            "两位开发者从同一版配置出发，一人改超时，一人改重试次数。列出共同祖先和两个分支版本，先手算合并结果，再尝试两人都修改超时值的情况。",
+            "Two developers start from the same configuration. One changes a timeout and the other changes the retry count. Write down the common ancestor and both branch versions. Work out the merge, then repeat with both developers changing the timeout."
+          ]
+        },
+        {
+          "title": [
+            "检查语义冲突",
+            "Catch semantic conflicts"
+          ],
+          "body": [
+            "一个分支把时间单位从秒改成毫秒，另一个在新文件中添加以秒填写的默认值。文本合并可能顺利完成，用一条断言检查合并后五秒是否仍等于五千毫秒。",
+            "One branch switches a time unit from seconds to milliseconds. Another adds a default in seconds in a new file. The text may merge cleanly. Use an assertion to check that a five-second delay still becomes 5,000 milliseconds after merging."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "协作审查",
+        "Collaborative review"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "写一份可复核的变更说明",
+            "Write a verifiable pull request"
+          ],
+          "body": [
+            "为修复分页漏项的提交起草拉取请求，写明复现数据、预期顺序和已运行的检查。让审阅者只看这段说明就能构造两页同价商品，验证边界处没有漏项。",
+            "Draft a pull request for a pagination fix with sample data, expected order and checks run. A reviewer using the description alone should be able to construct two pages of equally priced products and verify that the boundary drops none."
+          ]
+        },
+        {
+          "title": [
+            "在共享历史中撤销改动",
+            "Undo a change in shared history"
+          ],
+          "body": [
+            "在纸上给已共享的提交乙追加一个撤销提交，保留后来提交丙的历史。检查丙是否依赖乙引入的函数，即使反向补丁可以干净应用，也要重新运行相关测试。",
+            "On paper, append a revert for shared commit B while preserving the history of later commit C. Check whether C depends on a function introduced by B. Rerun the relevant tests even when the reverse patch applies cleanly."
+          ]
+        }
+      ]
+    }
+  ]
+}

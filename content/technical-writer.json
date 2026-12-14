@@ -1,0 +1,93 @@
+{
+  "slug": "technical-writer",
+  "title": [
+    "技术写作",
+    "Technical Writing"
+  ],
+  "groups": [
+    {
+      "title": [
+        "读者与任务",
+        "Readers and tasks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用可观察的结果界定任务",
+            "Defining a task by observable results"
+          ],
+          "body": [
+            "把“了解导出功能”改写为“导出本月订单，并确认文件只包含本月记录”。列出读者已具备的权限和需要准备的样本，逐项删除与这个结果无关的前置说明。",
+            "Replace “understand export” with “export this month's orders and verify that the file contains only this month's records.” List assumed permissions and required sample data. Remove setup details unrelated to that outcome."
+          ]
+        },
+        {
+          "title": [
+            "区分操作步骤与参考信息",
+            "Separating instructions from reference"
+          ],
+          "body": [
+            "读者首次导出需要知道选择哪里，排查字段时则需要完整字典。把一段混合说明拆成短操作序列和字段表，让每一步只保留当前决策所需的信息，再检查两部分能否互相定位。",
+            "A first-time exporter needs to know what to select. Someone checking fields needs a complete dictionary. Split mixed prose into a short procedure and a field table. Keep each decision local to its step and check that both parts point to each other."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "示例与复现",
+        "Examples and reproducibility"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让样本暴露边界行为",
+            "Exposing boundaries with sample data"
+          ],
+          "body": [
+            "为日期筛选准备三行订单，分别落在起点之前、起点当时和终点当时。先在文档中写明哪些行应保留，再照步骤操作。用编号比较实际结果，避免只比较总条数而漏掉错误替换。",
+            "Prepare orders just before the start, exactly at the start and exactly at the end of a date filter. Document which rows should remain before running the steps. Compare IDs rather than counts alone to catch a wrong row replacing a correct one."
+          ]
+        },
+        {
+          "title": [
+            "给容易失败的步骤加检查点",
+            "Adding checkpoints to fragile steps"
+          ],
+          "body": [
+            "把“保存后继续”改为写出保存后的文件名、所在目录和可见状态。故意使用一个空的样例目录走一遍流程，记录最先出现的偏差，在对应步骤旁补上原因与恢复办法。",
+            "Expand “save and continue” with the expected filename, directory and visible status. Run the procedure with an empty sample directory and note the first discrepancy. Put its likely cause and recovery action beside the relevant step."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "校对与维护",
+        "Review and maintenance"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "建立双语术语表",
+            "Building a bilingual glossary"
+          ],
+          "body": [
+            "从同一篇说明中找出 `order` 在订单、排序和顺序三种语境下的用法。为每一项记录例句和对应译法，再检查按钮名是否与界面一致，避免把多义词机械替换为同一个中文词。",
+            "Find uses of `order` as a purchase, a sorting action and a sequence in one guide. Record an example and a Chinese equivalent for each. Check button names against the interface to avoid forcing one translation into every context."
+          ]
+        },
+        {
+          "title": [
+            "按变更范围复核文档",
+            "Reviewing documentation by change scope"
+          ],
+          "body": [
+            "假设导出字段从 `total` 更名为 `amount`。列出受影响的说明、示例文件、截图和错误排查步骤。逐项检查新旧字段的适用条件，最后从空白目录重新执行完整示例。",
+            "Suppose an export field changes from `total` to `amount`. Inventory affected instructions, sample files, screenshots and troubleshooting steps. Check when each field applies and rerun the entire example from an empty directory."
+          ]
+        }
+      ]
+    }
+  ]
+}

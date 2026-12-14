@@ -1,0 +1,93 @@
+{
+  "slug": "javascript",
+  "title": [
+    "JavaScript 编程",
+    "JavaScript"
+  ],
+  "groups": [
+    {
+      "title": [
+        "引用与作用域",
+        "References & scope"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "辨认浅复制的边界",
+            "Locate a shallow copy boundary"
+          ],
+          "body": [
+            "用展开语法复制含地址对象的订单，随后修改副本中的城市。检查原订单为何也发生变化，画出两份顶层对象共享的地址引用。若要独立编辑，连同地址对象一起复制。",
+            "Copy an order containing an address object with spread syntax and edit the city on the copy. Explain why the original also changes. Draw the address reference shared by the two top-level objects and copy the address too for independent edits."
+          ]
+        },
+        {
+          "title": [
+            "让回调记住各自的值",
+            "Preserve a value per callback"
+          ],
+          "body": [
+            "用循环创建三个稍后执行的回调，各自读取循环变量。比较 `var` 共享同一绑定与 `let` 为每轮建立绑定的情况，等循环结束后再依次调用，先预测输出再核对。",
+            "Use a loop to create three callbacks that read the loop variable later. Compare the shared binding of `var` with the per-iteration bindings of `let`. Predict the output and invoke the callbacks in order after the loop ends."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "异步执行",
+        "Asynchronous execution"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "排列任务与微任务",
+            "Order tasks and microtasks"
+          ],
+          "body": [
+            "在一次同步执行中先登记零延迟定时器，再给已兑现的 Promise 对象登记回调，最后打印一行文字。同步代码结束后会先处理微任务，写出三条日志的预期顺序。",
+            "In one synchronous task, schedule a zero-delay timer, register a callback on a fulfilled promise and print a final message. Microtasks run after the synchronous code before the next task. Write down the expected order of all three log entries."
+          ]
+        },
+        {
+          "title": [
+            "选择并行失败策略",
+            "Choose how parallel failures behave"
+          ],
+          "body": [
+            "侧栏推荐与订单详情独立加载，其中推荐失败仍应显示订单。用一成功一失败的两个模拟请求比较 `Promise.all` 和 `Promise.allSettled`，注意前者拒绝后不会自动取消其他工作。",
+            "Recommendations and order details load independently, and failed recommendations should not hide an order. Compare `Promise.all` and `Promise.allSettled` with one success and one failure. A rejection from the former does not automatically cancel other work."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "浏览器事件",
+        "Browser events"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从嵌套图标定位操作",
+            "Resolve clicks on nested icons"
+          ],
+          "body": [
+            "把列表点击监听器放到父元素上，点击按钮里的图标时，事件目标可能是图标本身。用 `closest` 寻找对应按钮，并核对它属于当前列表，再读取业务编号。",
+            "Attach a click listener to a list’s parent. A click on a button icon may target the icon itself. Use `closest` to locate the button and verify that it belongs to the current list before reading the record ID."
+          ]
+        },
+        {
+          "title": [
+            "清理重复注册的监听器",
+            "Clean up repeated listeners"
+          ],
+          "body": [
+            "反复打开面板时若每次都创建新的匿名回调，关闭后旧监听器可能仍在运行。保存同一个函数引用并按原捕获设置移除，连续开关三次，检查一次点击只记录一次。",
+            "Opening a panel repeatedly with a fresh anonymous callback can leave old listeners active. Retain the same function reference and remove it with the original capture setting. Toggle the panel three times and verify that one click produces one record."
+          ]
+        }
+      ]
+    }
+  ]
+}

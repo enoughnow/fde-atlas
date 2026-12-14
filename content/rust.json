@@ -1,0 +1,93 @@
+{
+  "slug": "rust",
+  "title": [
+    "Rust 编程",
+    "Rust Programming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "所有权与借用",
+        "Ownership and borrowing"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "跟踪字符串移动",
+            "Tracing a string move"
+          ],
+          "body": [
+            "将一个 `String` 赋给另一个变量，尝试再次打印原变量，阅读编译器指出的移动位置。让只读函数接收 `&str`，传入字符串借用，再验证调用方仍能使用原值。",
+            "Assign a `String` to a second variable and try to print the original. Find the move in the compiler diagnostic. Change a read-only function to accept `&str`, pass a borrow and verify the caller can still use the string."
+          ]
+        },
+        {
+          "title": [
+            "缩短只读借用的范围",
+            "Shortening an immutable borrow"
+          ],
+          "body": [
+            "先借用向量的第一项，再追加元素，最后读取先前的引用。追加可能重新分配内存，所以这段代码无法通过借用检查。把最后一次读取移到追加之前，比较编译结果。",
+            "Borrow the first vector element, append another and then read the original reference. Appending could reallocate memory, so the borrow checker rejects this code. Move the last read before the append and compare compiler results."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "可失败的操作",
+        "Fallible operations"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用枚举表达查找结果",
+            "Representing lookup results"
+          ],
+          "body": [
+            "用切片的 `get` 读取某个位置，通过 `match` 分别处理 `Some(0)`、其他数值和 `None`。拿一份首项为零的列表试验，确认有效零值与越界访问不会产生相同提示。",
+            "Use slice `get` to read a position and `match` on `Some(0)`, other values and `None`. Try a list starting with zero. Check that a valid zero and an out-of-bounds access produce distinct messages."
+          ]
+        },
+        {
+          "title": [
+            "保留解析错误的上下文",
+            "Preserving parse error context"
+          ],
+          "body": [
+            "逐行把文本解析为 `u32`，使用 `enumerate` 获取下标，借助 `map_err` 为错误补上行号。用 `?` 提前返回首个错误，输入一行负数，确认报告的行号从一开始。",
+            "Parse lines as `u32`, use `enumerate` for indices and add a line number with `map_err`. Propagate the first error with `?`. Include a negative number and verify that reporting uses one-based line numbers."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "迭代与并发",
+        "Iteration and concurrency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "选择借用还是消费集合",
+            "Borrowing or consuming a collection"
+          ],
+          "body": [
+            "用字符串向量比较 `iter()` 和 `into_iter()`，前者遍历引用，后者按值消费向量。分别计算长度总和，再尝试读取原向量。根据后续是否需要原数据选择写法。",
+            "Compare `iter()` and `into_iter()` on a vector of strings. The former visits references and the latter consumes the vector by value. Sum lengths both ways and then try reading the original vector. Choose based on whether later code needs it."
+          ]
+        },
+        {
+          "title": [
+            "找出通道迟迟不结束的原因",
+            "Finding why a channel stays open"
+          ],
+          "body": [
+            "让两个线程各发送一个数字，主线程用接收器迭代求和。若主线程还留着原始发送端，迭代器可能一直等待。派发克隆后显式 `drop` 原发送端，核对两个线程结束后能输出总和。",
+            "Have two threads send one number each while the main thread sums the receiver iterator. Keeping the original sender alive can leave iteration waiting. After distributing clones, explicitly `drop` the original sender and verify the sum appears once both workers finish."
+          ]
+        }
+      ]
+    }
+  ]
+}

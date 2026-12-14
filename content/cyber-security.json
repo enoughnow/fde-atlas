@@ -1,0 +1,93 @@
+{
+  "slug": "cyber-security",
+  "title": [
+    "网络安全基础",
+    "Cybersecurity Fundamentals"
+  ],
+  "groups": [
+    {
+      "title": [
+        "资产与权限",
+        "Assets and permissions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按业务影响整理资产",
+            "Inventory assets by business impact"
+          ],
+          "body": [
+            "给模拟仓库列出库存数据库、打印模板和培训资料，分别评估内容泄露、数据出错和暂时不可用的影响。库存数量错误可能直接影响发货，把这种后果写入清单，有助于确定核对优先级。",
+            "List a fictional warehouse's stock database, print templates and training materials. Assess the effects of disclosure, incorrect data and temporary unavailability for each. A wrong stock count can affect shipping directly. Record that consequence to prioritize integrity checks."
+          ]
+        },
+        {
+          "title": [
+            "在岗位变动时回收旧权限",
+            "Review access during role changes"
+          ],
+          "body": [
+            "一位员工从采购调往财务时，原来的下单权限可能随账号保留。画出调岗前权限、目标岗位所需权限和当前实际权限三列，逐项标记需撤销和需新增的项目，再安排负责人复核。",
+            "When an employee moves from purchasing to finance, ordering privileges may remain on the account. Draw columns for previous access, new role requirements and actual access. Flag permissions to revoke or add, then assign an owner to review the changes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据保护",
+        "Data protection"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分加密与完整性校验",
+            "Separate encryption from integrity checks"
+          ],
+          "body": [
+            "把一份模拟报表交给指定接收方时，加密用于限制谁能读到内容。要确认文件来自预期发布者且内容完整，可验证其数字签名。分别列出阅读文件和验证签名所需的信息，说明两项检查回答的问题。",
+            "Encrypting a sample report limits who can read it. Verifying a digital signature against a trusted publisher key can confirm origin and integrity. List the information needed to read the file and to verify the signature, then describe the question each operation answers."
+          ]
+        },
+        {
+          "title": [
+            "给备份保留独立副本",
+            "Keep an independent backup copy"
+          ],
+          "body": [
+            "同步目录会传播文件修改，也可能同步误删除。给一份模拟文档画出原件、同步副本和独立历史备份三条时间线。假设周三误删文件，检查周二的版本是否仍可从独立备份恢复。",
+            "A synchronized folder propagates edits and may also propagate accidental deletion. Draw timelines for an original document, its synchronized copy and an independent versioned backup. Simulate deletion on Wednesday and check whether Tuesday's version remains recoverable."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "事件处理",
+        "Incident handling"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用时间线区分事实与推测",
+            "Separate facts from hypotheses on a timeline"
+          ],
+          "body": [
+            "服务在九点停止响应，值班员九点零五分收到反馈，九点十分恢复。把实际中断、首次报告和恢复时刻分别记下。即使此前刚做过更新，也应把更新与中断的因果关系留作待验证假设。",
+            "A service stops responding at 09:00, the operator hears about it at 09:05 and service returns at 09:10. Record interruption, first report and recovery separately. Even if an update preceded the outage, keep the proposed causal link as a hypothesis until verified."
+          ]
+        },
+        {
+          "title": [
+            "用业务结果确认恢复",
+            "Confirm recovery with business outcomes"
+          ],
+          "body": [
+            "系统恢复后，登录页能打开只说明入口可访问。为模拟订单设计一次只读核对，比较订单头金额、明细合计和最近处理时间。若三者不一致，保留差异记录并交由数据负责人复查。",
+            "A working sign-in page after recovery establishes that the entry point is reachable. Design a read-only check for a fictional order covering the header amount, line total and last processing time. Record any discrepancies and refer them to the data owner for review."
+          ]
+        }
+      ]
+    }
+  ]
+}

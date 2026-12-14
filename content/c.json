@@ -1,0 +1,93 @@
+{
+  "slug": "c",
+  "title": [
+    "C 语言",
+    "C Programming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "对象与内存",
+        "Objects and memory"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "计算字符数组的容量",
+            "Count character array capacity"
+          ],
+          "body": [
+            "用字符串字面量初始化 `char s[] = \"cat\"` 时，编译器还会存入末尾的空字符。画出四个字节，标出最后的零值。此处 `sizeof s` 得到四，`strlen(s)` 只统计结束标记之前的三个字符。",
+            "Initializing `char s[] = \"cat\"` with a string literal also stores a terminating null character. Draw four bytes and mark the final zero. Here `sizeof s` gives four and `strlen(s)` counts the three characters before the terminator."
+          ]
+        },
+        {
+          "title": [
+            "跟踪对象的存续期",
+            "Trace an object's lifetime"
+          ],
+          "body": [
+            "函数中的普通局部数组通常具有自动存储期，离开所属代码块后其存续期结束。若调用者还要使用结果，可由调用者提供缓冲区和容量。画出调用前后两个作用域，标出缓冲区何时仍有效。",
+            "An ordinary local array typically has automatic storage duration. Its lifetime ends when execution leaves its block. A caller that needs the result can supply a buffer and its capacity. Draw the two scopes and mark when the buffer remains valid."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "参数与运算",
+        "Arguments and arithmetic"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "数组形参为何需要长度",
+            "Why array parameters need a length"
+          ],
+          "body": [
+            "函数参数中的 `int a[]` 会调整为指针类型，因此函数内部的 `sizeof a` 取得指针大小。分别传入含三项和十项的数组，给函数再传一个元素个数参数，让同一段循环能正确处理两者。",
+            "An `int a[]` function parameter is adjusted to a pointer type, so `sizeof a` inside the function reports the pointer size. Pass arrays of three and ten elements along with an explicit element count so the same loop can process both correctly."
+          ]
+        },
+        {
+          "title": [
+            "在除法之前转换类型",
+            "Convert before dividing"
+          ],
+          "body": [
+            "两个整数相除时，商的小数部分会向零截断。把 `7 / 2` 的结果赋给浮点变量只能得到三点零。分别手算 `(double)7 / 2` 和 `(double)(7 / 2)`，观察转换发生的时机会怎样影响结果。",
+            "Integer division truncates the quotient toward zero. Assigning `7 / 2` to a floating-point variable gives only 3.0. Evaluate `(double)7 / 2` and `(double)(7 / 2)` by hand to see how conversion timing changes the result."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "输入与构建",
+        "Input and builds"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按读取结果驱动循环",
+            "Drive loops from the read result"
+          ],
+          "body": [
+            "用 `fgets` 逐行读取文件时，每次成功取得数据后才处理缓冲区。准备一个末行没有换行符的短文件，跟踪最后两次调用。循环结束后用 `ferror` 区分读取错误和正常结束。",
+            "When using `fgets`, process the buffer only after a successful read. Prepare a short file whose final line has no newline and trace the last two calls. After the loop, use `ferror` to distinguish an input error from normal completion."
+          ]
+        },
+        {
+          "title": [
+            "把声明和定义放对位置",
+            "Place declarations and definitions"
+          ],
+          "body": [
+            "把求和函数的原型写进头文件，将函数体放进一个源文件。让两个调用方都包含这个头文件，分别画出编译生成目标文件和链接生成程序的过程。核对最终只提供一份外部函数定义。",
+            "Put a sum function's prototype in a header and its body in one source file. Include the header from two callers. Sketch compilation into object files and linking into a program. Check that exactly one external definition of the function is provided."
+          ]
+        }
+      ]
+    }
+  ]
+}

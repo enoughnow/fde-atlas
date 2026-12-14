@@ -1,0 +1,93 @@
+{
+  "slug": "cpp",
+  "title": [
+    "C++ 开发",
+    "C++ Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "对象与所有权",
+        "Objects and ownership"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用作用域管理资源",
+            "Manage resources with scope"
+          ],
+          "body": [
+            "局部文件流对象在正常离开作用域时会执行析构函数，释放持有的文件资源。画出读取成功和验证失败提前返回两条路径，检查两条路径都经过同一对象的销毁点，这就是资源获取即初始化的用法。",
+            "A local file stream runs its destructor and releases file resources on normal scope exit. Trace a successful read and an early return after validation failure. Both paths destroy the same local object, illustrating resource acquisition is initialization."
+          ]
+        },
+        {
+          "title": [
+            "跟踪独占所有权转移",
+            "Trace transfer of exclusive ownership"
+          ],
+          "body": [
+            "使用 `std::unique_ptr` 管理动态对象时，移动构造可把所有权交给另一个指针。画出 `auto b = std::move(a)` 前后的指向关系，确认原指针变空，最终只由新拥有者负责释放对象。",
+            "With `std::unique_ptr`, move construction can transfer ownership of a dynamic object. Draw the pointers before and after `auto b = std::move(a)`. Verify that the original pointer becomes empty and the new owner is responsible for releasing the object."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "容器与迭代器",
+        "Containers and iterators"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "判断扩容后引用是否有效",
+            "Check references after reallocation"
+          ],
+          "body": [
+            "向 `std::vector` 追加元素时，若触发重新分配，指向原元素的引用和迭代器都会失效。假定容量和大小都为三，追加第四项。先保存元素下标，再从重新分配的存储区按下标取得元素。",
+            "Appending to a `std::vector` invalidates references and iterators to its elements if storage is reallocated. Suppose size and capacity are both three and a fourth item is added. Keep the index beforehand and use it to access the element again in the new storage."
+          ]
+        },
+        {
+          "title": [
+            "读懂半开迭代器区间",
+            "Read half-open iterator ranges"
+          ],
+          "body": [
+            "标准算法常用首迭代器和尾后迭代器表示区间。给数组五、八、二、九标上四个下标，取 `begin()+1` 到 `begin()+3` 之间的半开区间，参与计算的是八和二，末端位置的九被排除。",
+            "Standard algorithms often describe a range with a first iterator and a past-the-end iterator. Label the four indices of 5, 8, 2, 9. The half-open range from `begin()+1` to `begin()+3` includes 8 and 2 and excludes the 9 at the end position."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "类型与接口",
+        "Types and interfaces"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较传值和常量引用",
+            "Compare values and const references"
+          ],
+          "body": [
+            "函数接收字符串左值时，按值传入通常会复制字符串，而常量引用可以直接读取原对象。给只读长度统计和需要保留独立副本的任务各画一个接口，标明调用结束后谁继续持有数据。",
+            "Passing an existing string lvalue by value normally copies it, while a const reference can read the original directly. Sketch interfaces for a length check and for retaining an independent copy. Mark who owns the data after each call."
+          ]
+        },
+        {
+          "title": [
+            "让排序比较满足严格性",
+            "Make ordering comparisons strict"
+          ],
+          "body": [
+            "用价格给商品排序时，比较函数应在左侧价格严格更低时返回真。把同价商品分别代入两个参数，确认两种方向都返回假。若误用小于等于，同一对象与自己比较也会返回真，违反严格弱序要求。",
+            "To sort products by price, return true when the left price is strictly lower. Test two equal prices in both directions and verify that both comparisons return false. Using less than or equal makes an object compare before itself and violates strict weak ordering."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "software-design-architecture",
+  "title": [
+    "软件设计与架构",
+    "Software Design and Architecture"
+  ],
+  "groups": [
+    {
+      "title": [
+        "模块边界",
+        "Module boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把变化频率不同的逻辑分开",
+            "Separating reasons for change"
+          ],
+          "body": [
+            "把一个同时读文件、算折扣和排版收据的函数拆开，让折扣计算只接收商品和规则。改变收据的列宽后重跑折扣测试，再替换输入格式，核对两次修改都没有触动计算逻辑。",
+            "Split a function that reads a file, calculates discounts and formats a receipt. Pass only items and rules to the calculation. Change the receipt width and rerun discount tests, then change the input format. Check that neither change touches the calculation."
+          ]
+        },
+        {
+          "title": [
+            "沿依赖方向追踪替换成本",
+            "Tracing replacement costs through dependencies"
+          ],
+          "body": [
+            "画出订单服务、存储接口和文件存储实现之间的引用箭头。让服务只依赖读写订单所需的接口，再写一个内存实现运行同一组用例。检查业务模块是否仍引用文件路径或序列化细节。",
+            "Draw dependency arrows between an order service, storage interface and file implementation. Depend only on the operations required to read and write orders. Run the same cases with an in-memory implementation and check the service for path or serialization details."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "领域约束",
+        "Domain constraints"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让金额带上币种",
+            "Keeping currency with amounts"
+          ],
+          "body": [
+            "设计一个由最小货币单位整数和币种组成的金额对象。只允许同币种金额直接相加。给两组相同数字分别配上相同和不同的币种，验证第二组会在计算入口报告不兼容。",
+            "Define a money object holding an integer in minor units and a currency. Allow direct addition only within a currency. Pair the same numbers with matching and different currencies and check that the second case fails at the operation boundary."
+          ]
+        },
+        {
+          "title": [
+            "用状态转换表约束订单",
+            "Constraining orders with a transition table"
+          ],
+          "body": [
+            "把草稿、已确认和已取消写成表格的行，把确认与取消写成列。逐格填写新状态或拒绝原因，尤其标清重复取消的行为。根据表格生成测试，检查每次转换后的状态和附带操作。",
+            "Use draft, confirmed and canceled as rows and confirm and cancel as columns. Fill each cell with a resulting state or rejection reason, including repeated cancellation. Generate cases from the table and check state and side effects after each transition."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "接口演进",
+        "Interface evolution"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "为旧调用方保留契约样本",
+            "Preserving examples for older callers"
+          ],
+          "body": [
+            "保存一个旧客户端实际需要的最小订单响应。增加可选的配送说明，再用旧解析逻辑读取。随后把金额从整数改成字符串，比较两次测试结果，指出哪项变化需要新的兼容处理。",
+            "Save the smallest order response an older client needs. Add optional shipping notes and read it with the old parser. Then change the amount from integer to string. Compare the tests and identify which change needs compatibility handling."
+          ]
+        },
+        {
+          "title": [
+            "把外部编码挡在适配层",
+            "Containing external codes in an adapter"
+          ],
+          "body": [
+            "假设两家配送服务分别用 `D` 和 `3` 表示签收。为它们各写一个映射到统一状态的适配器。加入一个未知编码，验证它会留下可追踪的原值，且不会被错误标记为已签收。",
+            "Suppose delivery providers encode delivery as `D` and `3` respectively. Give each an adapter that maps its code to a common state. Introduce an unknown code and check that its original value remains traceable without incorrectly marking the delivery complete."
+          ]
+        }
+      ]
+    }
+  ]
+}

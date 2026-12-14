@@ -1,0 +1,93 @@
+{
+  "slug": "typescript",
+  "title": [
+    "TypeScript 类型设计",
+    "TypeScript Type Design"
+  ],
+  "groups": [
+    {
+      "title": [
+        "输入边界",
+        "Input boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "在使用未知值前缩小类型",
+            "Narrowing unknown values before use"
+          ],
+          "body": [
+            "给读取数量的函数传入 `unknown`。先用 `typeof` 排除非数字，再检查 `Number.isInteger` 和非负条件。分别输入字符串、零和小数，指出哪些条件提供类型信息，哪些验证业务约束。",
+            "Pass `unknown` into a quantity reader. Use `typeof` to rule out nonnumbers, then check `Number.isInteger` and nonnegativity. Try a string, zero and a fraction. Identify which tests supply type information and which enforce business constraints."
+          ]
+        },
+        {
+          "title": [
+            "验证断言不会转换数据",
+            "Checking that assertions do not convert data"
+          ],
+          "body": [
+            "把 `JSON.parse('\"42\"')` 的结果断言为 `number`，再与一相加，观察实际输出为字符串 `\"421\"`。改用显式解析和有效性检查，比较编译器接受的写法与运行时的真实类型。",
+            "Assert the result of `JSON.parse('\"42\"')` as `number`, add one and observe the string `\"421\"`. Switch to explicit parsing and validity checks. Compare what the compiler accepts with the actual runtime type."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "状态建模",
+        "State modeling"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用标签限定可用字段",
+            "Tagging states to constrain fields"
+          ],
+          "body": [
+            "把加载中、成功和失败建模为带 `kind` 标签的联合类型，只有成功分支携带数据。尝试在判断标签前访问数据，再放入成功分支中，比较两处的编译结果。",
+            "Model loading, success and failure as a union tagged by `kind`. Give only the success variant a data field. Access it before checking the tag and then inside the success branch. Compare compiler results at the two locations."
+          ]
+        },
+        {
+          "title": [
+            "让遗漏的分支暴露出来",
+            "Exposing unhandled variants"
+          ],
+          "body": [
+            "用 `switch` 为每种请求状态生成界面文案，把默认分支中的剩余值赋给 `never`。向联合类型新增取消状态，检查编译器提示的位置，再补上对应分支并重新检查。",
+            "Use `switch` to produce text for each request state and assign the remaining value in the default branch to `never`. Add a canceled variant to the union, locate the compiler diagnostic, then add the matching case and check again."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "泛型关系",
+        "Generic relationships"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让返回值跟随所选属性",
+            "Matching a result to its property key"
+          ],
+          "body": [
+            "给读取属性的函数定义类型参数 `T` 与 `K extends keyof T`，返回类型写成 `T[K]`。从同一个商品对象取出名称和价格，验证推断结果分别为字符串和数字，再传入不存在的键。",
+            "Define a property reader with `T` and `K extends keyof T` and return `T[K]`. Read a name and a price from the same product. Check that inferred types are string and number respectively, then supply a nonexistent key."
+          ]
+        },
+        {
+          "title": [
+            "区分可选属性和可空属性",
+            "Distinguishing optional and nullable properties"
+          ],
+          "body": [
+            "为备注更新设计 `note?: string` 和 `note: string | null` 两种输入。开启严格空值检查，用空对象、空字符串和显式空值测试。比较字段能否缺席与字段出现时允许哪些值。",
+            "Design two note updates using `note?: string` and `note: string | null`. Enable strict null checks and test an empty object, an empty string and explicit null. Compare whether the field may be absent and which values are allowed when present."
+          ]
+        }
+      ]
+    }
+  ]
+}

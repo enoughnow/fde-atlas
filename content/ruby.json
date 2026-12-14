@@ -1,0 +1,93 @@
+{
+  "slug": "ruby",
+  "title": [
+    "Ruby 编程",
+    "Ruby Programming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "对象与消息",
+        "Objects and messages"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "确认修改发生在哪里",
+            "Locating a mutation"
+          ],
+          "body": [
+            "把同一个字符串传给两个变量，分别尝试 `upcase` 与 `upcase!`。比较返回值、原字符串和两个变量的 `object_id`。对已是大写的字符串再调用后者，检查为何返回 `nil`。",
+            "Assign one string to two variables and try `upcase` and `upcase!`. Compare return values, the original string and both variables' `object_id` values. Call the latter on an uppercase string and explain the `nil` result."
+          ]
+        },
+        {
+          "title": [
+            "给不同对象相同的消息",
+            "Sending one message to different objects"
+          ],
+          "body": [
+            "给普通票和折扣票分别实现 `price` 方法。让收银函数只调用 `ticket.price`，不检查票种。新增一种免费票，验证原函数不需要修改，并检查缺少该方法时的报错。",
+            "Implement `price` on regular and discounted tickets. Let checkout call only `ticket.price` without checking the ticket class. Add a free ticket and verify checkout remains unchanged. Inspect the error when a ticket lacks the method."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "集合与代码块",
+        "Collections and blocks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分映射与遍历",
+            "Distinguishing mapping from iteration"
+          ],
+          "body": [
+            "给价格列表的每项乘二，分别把 `each` 和 `map` 的返回值赋给变量。检查哪一个得到新价格。把打印操作放进代码块末尾，再看返回值，留意最后一个表达式的作用。",
+            "Double each price in a list and capture the return values of `each` and `map` separately. Check which produces new prices. Put a print operation last in the block and inspect the results again to see how the final expression matters."
+          ]
+        },
+        {
+          "title": [
+            "避免所有分组共享数组",
+            "Avoiding shared arrays across groups"
+          ],
+          "body": [
+            "用 `Hash.new([])` 给两个尚不存在的分组追加项目，再检查键列表和各组内容。改用带代码块的默认构造，在第一次访问时为每个键分配并保存新数组，验证两组不再互相影响。",
+            "Append items for two missing groups using `Hash.new([])` and inspect keys and group contents. Switch to a default block that assigns and stores a distinct array when each key is first read. Verify that the groups now behave independently."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "资源与错误",
+        "Resources and errors"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "在异常路径上关闭文件",
+            "Closing files on failure"
+          ],
+          "body": [
+            "用 `File.open` 的代码块读取本地样例文件，保留文件对象的引用，在第一行读取后主动抛出练习异常。块外捕获该异常，调用 `closed?` 核对资源是否已经释放。",
+            "Read a local sample through a `File.open` block. Keep a reference to the file object and raise a practice exception after reading the first line. Rescue it outside the block and check `closed?` to verify release of the resource."
+          ]
+        },
+        {
+          "title": [
+            "集中处理不合法的参数",
+            "Handling invalid arguments"
+          ],
+          "body": [
+            "对 `'12件'` 分别调用 `to_i` 和 `Integer`，观察一个取出数字前缀、另一个报告格式错误。给完整数量字段采用严格转换，只捕获 `ArgumentError`，记录需要人工复核的输入。",
+            "Compare `to_i` and `Integer` on `'12件'`. One reads a numeric prefix while the other reports invalid input. Use strict conversion for a complete quantity field, rescue only `ArgumentError` and record inputs needing review."
+          ]
+        }
+      ]
+    }
+  ]
+}

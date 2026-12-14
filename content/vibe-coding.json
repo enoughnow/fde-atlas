@@ -1,0 +1,93 @@
+{
+  "slug": "vibe-coding",
+  "title": [
+    "AI 辅助编程实践",
+    "Vibe Coding"
+  ],
+  "groups": [
+    {
+      "title": [
+        "从需求到样例",
+        "From requests to examples"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "先定义一条可见结果",
+            "Defining an observable result first"
+          ],
+          "body": [
+            "把“做个费用表”缩成一个能验证的操作，输入 12.30 元和 0.70 元后合计显示 13.00 元。再补上空输入和负数的预期行为。拿这三条样例检查任何生成方案是否满足需求。",
+            "Turn “make an expense table” into an observable action. Enter 12.30 and 0.70 yuan and expect 13.00 yuan. Specify behavior for blank and negative inputs. Use the three cases to check any proposed implementation."
+          ]
+        },
+        {
+          "title": [
+            "把范围写进修改说明",
+            "Specifying the change boundary"
+          ],
+          "body": [
+            "给助手的任务卡写明只改金额解析、保留原始行顺序和已有快捷键。准备一个故意改动排序的模拟补丁，在纸上逐项核对。检查时同时考虑新功能是否正确与旧行为是否保留。",
+            "Write a task card limiting changes to amount parsing while preserving row order and existing shortcuts. Prepare a mock patch that changes sorting and review it on paper. Inspect both the new behavior and preservation of existing behavior."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "审阅生成代码",
+        "Reviewing generated code"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "逐行追踪金额如何计算",
+            "Tracing the arithmetic line by line"
+          ],
+          "body": [
+            "对比 `parseInt(\"12.30\",10)` 与把元和分分别解析为整数的实现。手算两行样例经过每一步后的值，定位小数丢失的位置。再输入三位小数，明确程序应拒绝还是按约定舍入。",
+            "Compare `parseInt(\"12.30\",10)` with parsing whole yuan and cents separately as integers. Trace both example rows by hand and locate lost precision. Try three fractional digits and decide whether to reject or round according to the agreed rule."
+          ]
+        },
+        {
+          "title": [
+            "识别无关的依赖和操作",
+            "Spotting unrelated dependencies and actions"
+          ],
+          "body": [
+            "一份模拟补丁给本地费用表添加了远程字体和上传统计。列出页面打开、录入和导出时各会访问的资源，逐项说明必要性。删掉不必要的依赖后，用离线副本检查主要功能是否完整。",
+            "A mock patch adds remote fonts and uploaded analytics to a local expense table. List the resources accessed during opening, editing and export and justify each one. Remove unnecessary dependencies and check the core features on an offline copy."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "修复与交接",
+        "Fixes and handoff"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把错误报告压缩成最小输入",
+            "Reducing a bug to minimal input"
+          ],
+          "body": [
+            "假设导出后总额少了一分，先保留能复现错误的两行样本，再移除无关列。记录输入、预期值、实际值和运行步骤。让修复前的版本稳定失败，修复后用同一份样本确认通过。",
+            "Suppose an exported total is short by one cent. Keep two rows that reproduce it and remove unrelated columns. Record inputs, expected and actual values and reproduction steps. Verify repeatable failure before the fix and success on the same sample afterward."
+          ]
+        },
+        {
+          "title": [
+            "给下一轮修改留下证据",
+            "Leaving evidence for the next change"
+          ],
+          "body": [
+            "在本地变更记录中写明金额以分存储、显示时转成元，并附三条已通过的样例。另列尚未验证的情形，例如不同小数分隔符。只读记录重建测试步骤，找出仍依赖对话上下文的内容。",
+            "Record that amounts are stored in cents and displayed in yuan, together with three passing cases. List unverified cases such as different decimal separators. Reconstruct the test procedure from this record alone and find anything still dependent on chat context."
+          ]
+        }
+      ]
+    }
+  ]
+}

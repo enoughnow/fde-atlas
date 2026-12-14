@@ -1,0 +1,93 @@
+{
+  "slug": "data-analyst",
+  "title": [
+    "数据分析",
+    "Data Analysis"
+  ],
+  "groups": [
+    {
+      "title": [
+        "问题与样本",
+        "Questions and samples"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "明确比较对象",
+            "Define the comparison group"
+          ],
+          "body": [
+            "要比较两个渠道的首次购买率，先规定观察对象为同月注册的新用户，观察期为注册后七天。月底最后一天注册的用户也需要完整七天。把截止日期画在时间轴上，找出尚未观察完的用户。",
+            "To compare first-purchase rates across channels, take users who registered in the same month and observe each for seven days. Even users who joined on the final day need the full window. Draw the cutoff date and identify users with incomplete observation."
+          ]
+        },
+        {
+          "title": [
+            "检查缺失是否集中出现",
+            "Check for clusters of missing data"
+          ],
+          "body": [
+            "一百份调查中有十份未填写配送评分。如果这十份全部来自同一家门店，直接删除它们会改变门店在结果中的权重。按门店分别列出应答数和缺失数，再决定如何解释整体均分。",
+            "Ten of 100 surveys lack a delivery rating. If all ten come from one store, dropping them changes its weight in the results. Tabulate responses and missing entries by store before interpreting the overall mean."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "描述与比较",
+        "Description and comparison"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "挑选能代表典型水平的数值",
+            "Choose a representative summary"
+          ],
+          "body": [
+            "五笔配送耗时分别是十、十一、十二、十三、九十四分钟，平均值为二十八分钟，中位数为十二分钟。分别用两个数字描述普通订单体验和总工时需求，说明异常长单对两种统计量的影响。",
+            "Five deliveries take 10, 11, 12, 13 and 94 minutes. The mean is 28 minutes and the median is 12. Use these figures to discuss typical experience and total labor needs, explaining how the long delivery affects each statistic."
+          ]
+        },
+        {
+          "title": [
+            "分清百分点与相对变化",
+            "Distinguish percentage points from relative change"
+          ],
+          "body": [
+            "转化率从百分之四升到百分之五，绝对差为一个百分点。用差值除以原来的百分之四，得到相对增长百分之二十五。把两种说法分别写在图旁，检查读者能否凭原值还原新值。",
+            "Conversion rises from 4% to 5%, a difference of one percentage point. Divide that difference by the original 4% to get a relative increase of 25%. Write both descriptions beside the chart and check that a reader can recover the new value from the original."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "解释与复查",
+        "Interpretation and review"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "拆开混杂因素",
+            "Investigate confounding factors"
+          ],
+          "body": [
+            "促销日订单较多，同时周末也更常安排促销。把日期按工作日和周末分组，在组内比较有无促销的日均订单量。即使差异仍在，也要检查节假日等其他因素，才能判断促销的实际作用。",
+            "More orders arrive on promotion days, and promotions occur more often on weekends. Split weekdays and weekends, then compare mean daily orders with and without promotions within each group. Even if differences remain, consider holidays and other factors before attributing effects to promotions."
+          ]
+        },
+        {
+          "title": [
+            "从汇总追到原始行",
+            "Trace an aggregate back to source rows"
+          ],
+          "body": [
+            "某门店月销量突然翻倍时，先比较去重后的订单数量和明细行数。若编号数量未变但每条明细恰好出现两次，检查关联表是否含重复键。用一张订单和两行重复的门店资料复算关联结果。",
+            "When monthly sales double suddenly, compare distinct order IDs with line counts. If IDs stay constant but each line appears twice, inspect the joined table for duplicate keys. Reproduce the join with one order and two duplicate store records."
+          ]
+        }
+      ]
+    }
+  ]
+}

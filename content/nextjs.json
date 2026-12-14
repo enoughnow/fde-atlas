@@ -1,0 +1,93 @@
+{
+  "slug": "nextjs",
+  "title": [
+    "Next.js 应用开发",
+    "Next.js"
+  ],
+  "groups": [
+    {
+      "title": [
+        "路由与布局",
+        "Routes & layouts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从文件树推导页面",
+            "Derive pages from a file tree"
+          ],
+          "body": [
+            "在应用路由目录中画出 `orders/page.tsx` 和 `orders/[id]/page.tsx`。分别把列表地址和一笔订单的详情地址映射到文件，标出动态片段提供的值以及需要验证的格式。",
+            "In an App Router tree, draw `orders/page.tsx` and `orders/[id]/page.tsx`. Map the list URL and an order detail URL to their files. Identify the value supplied by the dynamic segment and the format that needs validation."
+          ]
+        },
+        {
+          "title": [
+            "决定布局放在哪一层",
+            "Choose a shared layout boundary"
+          ],
+          "body": [
+            "订单列表和详情都需要相同的侧栏，报表页却使用另一组筛选项。把侧栏放进订单分段的布局，沿三条页面路径标出共享部分，检查切换详情时哪些交互状态应保留。",
+            "Order lists and details share a sidebar while reports use different filters. Put the sidebar in the orders segment layout. Mark the common parts of all three page paths and identify which interaction state should survive switching between order details."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "服务端与客户端",
+        "Server and client boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "缩小交互组件范围",
+            "Limit the interactive component boundary"
+          ],
+          "body": [
+            "商品介绍可以在服务端生成，数量选择器需要浏览器事件和本地状态。把 `'use client'` 放在选择器入口，画出它导入的依赖，检查是否意外把整页展示逻辑带入客户端。",
+            "Product descriptions can render on the server while the quantity picker needs browser events and local state. Place `'use client'` at the picker entry point. Draw its imported dependencies and check whether page-wide display logic enters the client bundle unnecessarily."
+          ]
+        },
+        {
+          "title": [
+            "核对跨边界传递的值",
+            "Review values crossing the boundary"
+          ],
+          "body": [
+            "订单查询结果可能同时包含内部备注和可展示字段。给客户端组件构造只含编号、金额和显示状态的可序列化对象，逐项检查页面实际需要哪些值，内部备注留在服务端。",
+            "An order query may return internal notes alongside display fields. Construct a serializable object for the client component with only ID, amount and display status. Check each value against the UI’s needs and keep internal notes on the server."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "加载与更新",
+        "Loading & updates"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "隔离慢速内容",
+            "Isolate a slow section"
+          ],
+          "body": [
+            "详情页的订单摘要先返回，物流记录较慢。给物流区域单独设置 `Suspense` 边界和占位内容，并行启动互不依赖的读取，画出两种返回顺序下用户先看到的部分。",
+            "An order summary is quick but shipping history is slow. Give the shipping section its own `Suspense` boundary and fallback. Start independent reads concurrently and sketch what the user can see first under both completion orders."
+          ]
+        },
+        {
+          "title": [
+            "追踪编辑后的旧数据",
+            "Trace stale data after editing"
+          ],
+          "body": [
+            "修改订单状态后，详情已更新而列表仍显示旧值。列出两处读取使用的缓存与失效条件，给成功写入安排相应的重新验证，并在返回列表及重新打开详情时分别核对。",
+            "After an order update, the detail page may be current while the list still shows an old status. Inventory caches and invalidation conditions for both reads. Arrange revalidation after successful writes and check both returning to the list and reopening the detail page."
+          ]
+        }
+      ]
+    }
+  ]
+}

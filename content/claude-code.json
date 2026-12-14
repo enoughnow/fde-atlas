@@ -1,0 +1,93 @@
+{
+  "slug": "claude-code",
+  "title": [
+    "Claude Code 编程实践",
+    "Working with Claude Code"
+  ],
+  "groups": [
+    {
+      "title": [
+        "任务上下文",
+        "Task context"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用复现步骤约束修复范围",
+            "Bound a fix with reproduction steps"
+          ],
+          "body": [
+            "准备一份给 Claude Code 的任务说明，写清输入、实际输出和预期输出。例如列表按金额排序时，同价项目应保持录入顺序。用三条含重复金额的记录演算，确认预期顺序没有歧义。",
+            "Draft a Claude Code task with input, observed output and expected output. For example, sorting a list by amount should preserve entry order for ties. Work through three records with a repeated amount to ensure the intended order is unambiguous."
+          ]
+        },
+        {
+          "title": [
+            "把长期约定与临时线索分开",
+            "Separate project conventions from clues"
+          ],
+          "body": [
+            "项目中的 `CLAUDE.md` 适合记录稳定的构建方法、目录职责和验收命令。把某次错误的行号放在当次任务说明里。模拟一次文件重排，检查长期说明是否仍能指导下一次维护。",
+            "A project's `CLAUDE.md` can document stable build steps, directory responsibilities and verification commands. Keep the line number of a particular failure in the current task. Simulate a file reorganization and check that the lasting instructions still guide future maintenance."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "改动审阅",
+        "Change review"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "先读调用关系再定改法",
+            "Trace callers before choosing a change"
+          ],
+          "body": [
+            "一个日期格式化函数可能同时服务网页和导出文件。要求先列出两个调用位置的输入与输出，再决定在哪一层修改显示格式。画出依赖图，核对仅改变网页展示时导出列仍保持原约定。",
+            "A date formatter may serve both a web page and an export. Ask for inputs and outputs at both call sites before choosing where to change the display format. Sketch the dependencies and confirm that a web-only change preserves the export contract."
+          ]
+        },
+        {
+          "title": [
+            "按行为核对差异",
+            "Review diffs by behavior"
+          ],
+          "body": [
+            "审阅生成的改动时，把每一段差异归到需求、测试或无关变动。假设任务只改空列表提示，却同时改变了默认排序，给两处改动分别写一个可观察结果，定位超出要求的部分。",
+            "Classify each generated diff section as requested behavior, a test or an unrelated change. Suppose a task about empty-list text also changes default sorting. Write one observable outcome for each change to identify what goes beyond the request."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "验证与交接",
+        "Verification and handoff"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把测试结果对应到断言",
+            "Match test results to assertions"
+          ],
+          "body": [
+            "报告写着“测试通过”时，继续核对实际运行的用例和断言。例如排序测试只检查元素总数，就无法证明顺序正确。给三个项目写出预期编号序列，再与测试里的比较条件逐项对照。",
+            "When a report says tests passed, inspect the cases and assertions actually run. A sort test that checks only the item count cannot establish order. Write the expected sequence of three item IDs and compare it with what the test checks."
+          ]
+        },
+        {
+          "title": [
+            "为下一轮工作留下最小记录",
+            "Leave a compact handoff"
+          ],
+          "body": [
+            "长任务切换会话前，记录已修改的文件、已核实的行为和尚未验证的假设。将“可能由缓存引起”单列为假设，再写出能区分缓存和源数据问题的一次对照检查，避免把推测当作结论。",
+            "Before switching sessions on a long task, note changed files, verified behavior and open hypotheses. Label “possibly caused by caching” as a hypothesis. Describe one comparison that distinguishes cached results from source data so speculation stays separate from findings."
+          ]
+        }
+      ]
+    }
+  ]
+}

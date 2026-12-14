@@ -1,0 +1,93 @@
+{
+  "slug": "nodejs",
+  "title": [
+    "Node.js 应用开发",
+    "Node.js Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "事件循环",
+        "The event loop"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "回调为什么迟到",
+            "Why callbacks run late"
+          ],
+          "body": [
+            "定时器指定最短等待时间。先注册一个零延迟回调，再同步计算一批数的平方和，回调仍要等当前调用栈清空。用 `performance.now()` 比较计算前后和回调开始的时刻。",
+            "A timer specifies a minimum delay. Register a zero-delay callback and synchronously sum a batch of squares. The callback must wait for the current stack to clear. Compare readings from `performance.now()` before and after the calculation and at callback entry."
+          ]
+        },
+        {
+          "title": [
+            "跟踪微任务的顺序",
+            "Tracing microtasks"
+          ],
+          "body": [
+            "在普通脚本中依次打印 A、用 `Promise.resolve().then(...)` 安排打印 B、最后直接打印 C。输出为 A、C、B。把 C 移入同一个回调的末尾，解释为什么顺序变为 A、B、C。",
+            "In a plain script, log A, schedule B with `Promise.resolve().then(...)`, then log C directly. The output is A, C, B. Move C to the end of the same callback and explain why the order becomes A, B, C."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "文件流",
+        "File streams"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "跨数据块读取文本",
+            "Reading across chunks"
+          ],
+          "body": [
+            "文件流按块提供字节，一个汉字的字节可能分属两块。把读取块缩到一个字节，用逐块转字符串和流的 `setEncoding('utf8')` 分别读取“山海”，对照重组后的字符。",
+            "A file stream delivers bytes in chunks. One Chinese character can span chunks. Read “山海” one byte at a time and compare converting each chunk to a string with setting `setEncoding('utf8')` on the stream."
+          ]
+        },
+        {
+          "title": [
+            "让写入端控制速度",
+            "Letting the writer set the pace"
+          ],
+          "body": [
+            "可写流的 `write` 返回 `false` 时，数据已进入缓冲区，生产者应暂停至 `drain` 事件。给本地写入器加延时，观察暂停次数，核对最终行数以排除重复写入。",
+            "When a writable stream's `write` returns `false`, the chunk has already been accepted. Pause production until `drain`. Delay a local writer, count pauses and check the final line count for duplicate writes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "服务收尾",
+        "Service shutdown"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "分清请求失败和进程失败",
+            "Separating request and process failures"
+          ],
+          "body": [
+            "用本地 HTTP 服务读取一份固定配置。把“文件不存在”和“内容无法解析”分别记录为不同错误，只向客户端返回简短失败信息。修复配置后再请求一次，确认进程仍能正常处理。",
+            "Read a fixed configuration file from a local HTTP service. Record a missing file and invalid content as separate errors while returning a short failure message to the client. Repair the file and make another request to check the process still works."
+          ]
+        },
+        {
+          "title": [
+            "等待正在处理的请求",
+            "Draining active requests"
+          ],
+          "body": [
+            "服务停止接收新连接后，已开始的处理仍可能访问数据库。用一个延迟完成的本地请求模拟这种情况，调用 `server.close()`，在关闭回调里释放共享资源，检查日志顺序。",
+            "An active handler may still need the database after a server stops accepting connections. Simulate this with a delayed local request. Call `server.close()`, release shared resources in its completion callback and inspect the log order."
+          ]
+        }
+      ]
+    }
+  ]
+}

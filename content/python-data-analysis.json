@@ -1,0 +1,161 @@
+{
+  "slug": "python-data-analysis",
+  "title": [
+    "使用 Python 进行数据分析",
+    "Data Analysis with Python"
+  ],
+  "groups": [
+    {
+      "title": [
+        "建立订单样本",
+        "Building an order sample"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "先声明一行代表什么",
+            "Defining the row grain"
+          ],
+          "body": [
+            "用 pandas 的 `DataFrame` 建表 df，含四列 `line,shop,qty,cents`，每行是一条订单明细。按顺序录入四元组 `('01','A','2',300)`、`('02',' B ','1',500)`、`('02','B','1',500)` 和 `('03','A','?',300)`，末列为单价，单位是分。",
+            "Create a pandas `DataFrame` named df with columns `line,shop,qty,cents`. Each row represents one order line. Enter `('01','A','2',300)`, `('02',' B ','1',500)`, `('02','B','1',500)` and `('03','A','?',300)` in order. The last column is unit price in cents."
+          ]
+        },
+        {
+          "title": [
+            "保留有意义的前导零",
+            "Preserving meaningful leading zeros"
+          ],
+          "body": [
+            "把样本用 `to_csv(index=False)` 转为文本，再通过 `io.StringIO` 交给 `pd.read_csv`。对比自动推断和指定 `dtype={'line':'string'}` 的结果，检查首条编号仍为 `'01'`，后续操作采用保留原编号的版本。",
+            "Serialize the sample with `to_csv(index=False)` and pass it to `pd.read_csv` through `io.StringIO`. Compare type inference with `dtype={'line':'string'}`. Verify the first ID is still `'01'` and continue with the version preserving the original IDs."
+          ]
+        },
+        {
+          "title": [
+            "检查候选键是否唯一",
+            "Checking candidate key uniqueness"
+          ],
+          "body": [
+            "用 `df.duplicated('line',keep=False)` 选出所有重复编号，再按编号排序。结果应有两条 `02`。对比门店名称的字符长度，弄清为什么执行整行去重仍会保留两条看似相同的明细。",
+            "Select every repeated ID with `df.duplicated('line',keep=False)` and sort by ID. Expect two rows for `02`. Compare the lengths of the store names to explain why deduplicating whole rows still retains two apparently identical lines."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "清洗与异常追踪",
+        "Cleaning and exception tracking"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "规范门店后再去重",
+            "Normalizing stores before deduplication"
+          ],
+          "body": [
+            "先保存 `raw=df.copy()`，再将 `df['shop'].str.strip()` 赋回原列。执行 `df=df.drop_duplicates().copy()`，此时应剩三行。若同一编号的金额不同，应将冲突行单独列出，不能仅按编号保留第一条。",
+            "Save `raw=df.copy()` before assigning `df['shop'].str.strip()` back to the column. Run `df=df.drop_duplicates().copy()` and expect three rows. If amounts differ for the same ID, isolate the conflict instead of keeping only the first row by ID."
+          ]
+        },
+        {
+          "title": [
+            "把解析失败单独记账",
+            "Tracking conversion failures"
+          ],
+          "body": [
+            "用 `pd.to_numeric(df['qty'],errors='coerce')` 生成新列 `units`。原值非空而转换结果为空的行属于解析失败。用两个布尔条件的交集筛出 `03`，保留原始问号以便追查。",
+            "Create `units` with `pd.to_numeric(df['qty'],errors='coerce')`. A nonmissing source with a missing result indicates a failed conversion. Intersect the two Boolean conditions to isolate `03` and retain the original question mark for review."
+          ]
+        },
+        {
+          "title": [
+            "分离已知金额与待核行",
+            "Separating known amounts from pending rows"
+          ],
+          "body": [
+            "把 `units` 转为可空整数类型 `Int64`，再用 `df['units']*df['cents']` 计算 `amount`。检查两笔已知金额为 600 和 500 分，第三笔为空。额外插入一条零数量记录，确认它与未知金额可区分，再撤回样例。",
+            "Convert `units` to nullable `Int64` and compute `amount` as `df['units']*df['cents']`. Check known amounts of 600 and 500 cents and one missing value. Temporarily add a zero-quantity row, confirm its amount differs from an unknown amount and remove the test row."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "关联与汇总",
+        "Joining and aggregating"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "检查维表是否放大明细",
+            "Detecting join fan-out"
+          ],
+          "body": [
+            "建立门店维表，为 A、B 分别标记东区和西区。用 `merge` 按 `shop` 左连接并指定 `validate='many_to_one'`。临时复制维表中的 A 行，确认校验失败，防止 A 店销售额被悄悄计入两次。",
+            "Build a store dimension mapping A to East and B to West. Left-join on `shop` with `merge` and `validate='many_to_one'`. Temporarily duplicate A in the dimension and confirm validation fails, preventing silent double counting of A's sales."
+          ]
+        },
+        {
+          "title": [
+            "用关联标记找出缺失门店",
+            "Finding stores without a match"
+          ],
+          "body": [
+            "临时移除维表中的 B，左连接时启用 `indicator=True`。筛选 `_merge` 等于 `'left_only'` 的记录，应找到 `02` 对应的 500 分。恢复维表后再次连接，核对三行明细都已匹配。",
+            "Temporarily remove B from the dimension and set `indicator=True` on a left join. Filter `_merge` for `'left_only'` and find the 500 cents on line `02`. Restore the dimension, repeat the join and verify all three lines have matches."
+          ]
+        },
+        {
+          "title": [
+            "把覆盖率和销售额一起汇报",
+            "Reporting coverage alongside sales"
+          ],
+          "body": [
+            "对 `df.groupby('shop')['amount']` 分别求 `size()`、`count()` 和 `sum(min_count=1)`。A 店共有两行，仅一行有金额，已知合计 600 分。若一组全部缺失，最少一个有效值的限制会让结果保持为空。",
+            "Apply `size()`, `count()` and `sum(min_count=1)` to `df.groupby('shop')['amount']`. Store A has two lines, one known amount and a known subtotal of 600 cents. Requiring one valid value leaves the sum missing for a group with no known amounts."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "分析与复核",
+        "Analysis and reconciliation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "选对平均值的分母",
+            "Choosing the right denominator"
+          ],
+          "body": [
+            "两条有效明细的简单平均单价是 400 分。若求每件商品的平均成交价，应在相同有效行中用金额总和除以数量总和，结果约为 366.67 分。把两种指标分别命名并注明权重。",
+            "The simple mean unit price of the two valid lines is 400 cents. For the average price per item sold, divide total amount by total units on those same rows, about 366.67 cents. Name the two measures separately and specify their weights."
+          ]
+        },
+        {
+          "title": [
+            "用分组变换计算贡献率",
+            "Calculating shares with a group transform"
+          ],
+          "body": [
+            "在有效明细的副本中增加一条 A 店 400 分的明细，用 `groupby('shop')['amount'].transform('sum')` 得到与各行对齐的门店合计。逐行相除，A 店两行应各占 60% 和 40%，B 店为 100%。",
+            "Add a 400-cent line for A to a copy of the valid lines. Compute store totals aligned to each row with `groupby('shop')['amount'].transform('sum')`. Divide each amount by its store total. Expect shares of 60% and 40% for A and 100% for B."
+          ]
+        },
+        {
+          "title": [
+            "为清洗流程写守恒检查",
+            "Writing reconciliation checks"
+          ],
+          "body": [
+            "回到原始四行样本，断言原始行数等于移除的重复行、有效行和待核行之和，即 `4==1+2+1`。再验证分店已知金额之和为 1100 分。打乱输入顺序重跑，按编号排序并重置索引后用 `assert_frame_equal` 比较结果。",
+            "Return to the original four rows. Assert that initial rows equal removed duplicates plus valid and pending rows, `4==1+2+1`. Verify that known store totals sum to 1100 cents. Shuffle the input, rerun, sort by ID and compare with `assert_frame_equal` after resetting the index."
+          ]
+        }
+      ]
+    }
+  ]
+}

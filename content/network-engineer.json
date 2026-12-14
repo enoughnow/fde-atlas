@@ -1,0 +1,93 @@
+{
+  "slug": "network-engineer",
+  "title": [
+    "网络工程",
+    "Network Engineering"
+  ],
+  "groups": [
+    {
+      "title": [
+        "地址与路由",
+        "Addressing & routing"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "判断目标是否在本地链路",
+            "Determine whether a destination is local"
+          ],
+          "body": [
+            "主机地址为 `192.0.2.10/26`，分别考虑发往同一网段内的地址和 `192.0.2.90` 的数据。写出前缀覆盖范围，判断应解析目标主机还是下一跳网关的链路层地址。",
+            "Given host `192.0.2.10/26`, compare sending to a local address with sending to `192.0.2.90`. Write down the prefix range. Decide whether to resolve the link-layer address of the destination host or of the next-hop gateway."
+          ]
+        },
+        {
+          "title": [
+            "按最长前缀选路",
+            "Choose the longest matching prefix"
+          ],
+          "body": [
+            "纸上路由表包含默认路由、`192.0.2.0/24` 和 `192.0.2.64/26`。对末段为七十和二百的两个目的地址列出所有匹配项，分别挑出前缀最长的一条。",
+            "A paper routing table contains a default route, `192.0.2.0/24` and `192.0.2.64/26`. List every matching route for destinations in the /24 ending in 70 and 200. Select the longest matching prefix for each."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "传输与时延",
+        "Transport & latency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "估算链路在途数据量",
+            "Estimate data in flight"
+          ],
+          "body": [
+            "一条带宽为每秒一百兆比特的链路，往返时延为四十毫秒。将带宽乘以往返时间，再把比特换成字节，估算满速时需要维持的在途数据量，比较较小接收窗口带来的限制。",
+            "A 100-megabit-per-second link has a 40-millisecond round trip. Multiply bandwidth by round-trip time and convert bits to bytes. Estimate the data in flight needed for full throughput and compare that with a smaller receive window."
+          ]
+        },
+        {
+          "title": [
+            "还原字节流中的消息",
+            "Recover messages from a byte stream"
+          ],
+          "body": [
+            "发送方分两次写入数据，接收方一次读取可能只拿到半条消息，也可能拿到多条。给每条消息加固定宽度的长度前缀，手动拆成三段，推演缓冲区如何拼出完整消息。",
+            "Two writes to a byte stream can produce a partial message or several messages in one read. Add a fixed-width length prefix to each message, split the stream into three chunks and trace how a buffer reconstructs complete messages."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "分层排查",
+        "Layered diagnosis"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "解释名称解析缓存",
+            "Explain name resolution caching"
+          ],
+          "body": [
+            "某条地址记录在十点整进入缓存，生存时间为五分钟，两分钟后源记录被修改。假设缓存按原期限保存，分别预测十点零三分和十点零六分重新查询会发生什么。",
+            "An address record enters a cache at 10:00 with a five-minute lifetime. The source changes two minutes later. Assuming the cache honors the original lifetime, predict what happens when the name is queried at 10:03 and 10:06."
+          ]
+        },
+        {
+          "title": [
+            "拆分一次页面等待",
+            "Break down a page wait"
+          ],
+          "body": [
+            "在一条串行请求时间线上标出名称解析、连接建立、安全握手和等待首字节的区间。比较全新连接与复用已有连接时省去的步骤，避免把所有等待都归因于服务器计算。",
+            "Mark name resolution, connection setup, secure handshake and waiting for the first byte on a sequential request timeline. Compare a fresh connection with a reused one and identify the steps skipped. This prevents attributing every delay to server computation."
+          ]
+        }
+      ]
+    }
+  ]
+}

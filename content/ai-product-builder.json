@@ -1,0 +1,93 @@
+{
+  "slug": "ai-product-builder",
+  "title": [
+    "AI 产品构建",
+    "AI Product Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "工作流程",
+        "Workflow design"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "寻找可交付的中间结果",
+            "Find a useful intermediate result"
+          ],
+          "body": [
+            "客服收到退货申请后，需要核对订单、归纳诉求并决定处理方式。先让系统生成附有原句的诉求摘要，把退款决定留给经办人。拿一封模拟来信，标出每条摘要能追溯到的句子。",
+            "A returns agent checks the order, summarizes the request and decides how to handle it. Start by generating a summary with supporting quotes and leave the refund decision to the agent. Mark the sentence behind each summary point in a sample email."
+          ]
+        },
+        {
+          "title": [
+            "算清复核成本",
+            "Include review time"
+          ],
+          "body": [
+            "人工录入一份表单耗时四分钟，自动提取耗时半分钟，复核平均两分钟。每份可节省一点五分钟。再假设五分之一的表单需要额外返工五分钟，实际平均节省就只剩半分钟。",
+            "Manual entry takes four minutes per form. Extraction takes half a minute and review averages two minutes, saving 1.5 minutes. Now suppose one in five forms needs five more minutes of rework. Average savings fall to half a minute per form."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "交互原型",
+        "Interaction prototypes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让修改保留上下文",
+            "Keep context during edits"
+          ],
+          "body": [
+            "用户把自动识别的“十箱”改成“十件”后，重新生成说明可能覆盖这次修正。给人工确认的字段加上来源标记，在纸面原型中重试生成，验证数量单位仍是用户确认的值。",
+            "After a user corrects “ten cartons” to “ten items,” regenerating the description could overwrite the edit. Mark the origin of confirmed fields. Replay generation in a paper prototype and verify that the unit still reflects the user's correction."
+          ]
+        },
+        {
+          "title": [
+            "处理互相矛盾的输入",
+            "Handle conflicting inputs"
+          ],
+          "body": [
+            "合同正文和附件可能写着不同的交货日。设计一张复核卡，同时显示两个日期及各自页码，允许用户暂缓决定。试着只提供其中一页，确认界面能区分缺页和日期冲突。",
+            "A contract and its appendix may give different delivery dates. Sketch a review card showing both dates and their page numbers, with a way to defer the decision. Supply only one page and check that the interface distinguishes missing evidence from conflicting dates."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "效果跟踪",
+        "Outcome tracking"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "界定接受率的分母",
+            "Define the acceptance denominator"
+          ],
+          "body": [
+            "一百次请求里，八十次收到建议，其中六十次被采纳。按已展示建议计算，接受率是百分之七十五，按全部请求计算，覆盖并采纳的比例只有百分之六十。把两种口径写在图表旁。",
+            "Of 100 requests, 80 receive suggestions and 60 suggestions are accepted. Acceptance among displayed suggestions is 75%. The share of all requests served by an accepted suggestion is 60%. Label both denominators beside the chart."
+          ]
+        },
+        {
+          "title": [
+            "从撤销记录发现问题",
+            "Learn from reversals"
+          ],
+          "body": [
+            "一条建议被采纳后又被撤销，单看点击记录会高估价值。给每次建议分配编号，把采纳、修改和撤销按时间连接。手算十次采纳中有三次完全撤销时，最后保留了多少次。",
+            "A suggestion may be accepted and later reversed, so counting clicks alone can overstate value. Assign an ID to each suggestion and connect acceptance, edits and reversals in time order. Calculate how many of ten accepted suggestions remain after three full reversals."
+          ]
+        }
+      ]
+    }
+  ]
+}

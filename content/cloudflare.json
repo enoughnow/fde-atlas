@@ -1,0 +1,93 @@
+{
+  "slug": "cloudflare",
+  "title": [
+    "Cloudflare 边缘服务",
+    "Cloudflare Edge Services"
+  ],
+  "groups": [
+    {
+      "title": [
+        "域名与代理",
+        "DNS and proxying"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "画出域名解析和请求的两条路径",
+            "Trace DNS and request paths separately"
+          ],
+          "body": [
+            "代理模式下，浏览器通过域名解析取得边缘节点的地址，再向该地址发起请求。画出浏览器、解析器、边缘节点和源站，将解析查询与网页传输分别连线，检查解析器无需转发网页正文。",
+            "With proxying enabled, a browser resolves a hostname to an edge address and sends the request there. Draw the browser, resolver, edge and origin. Trace DNS lookups and page transfers separately and verify that the resolver does not forward the page body."
+          ]
+        },
+        {
+          "title": [
+            "分清边缘响应和源站响应",
+            "Distinguish edge and origin responses"
+          ],
+          "body": [
+            "边缘节点可以直接返回缓存的图片，也可以向源站取得新内容。给三次图片访问分别标记命中、未命中、命中，假设没有额外校验。用户收到三次响应，源站日志里却只应新增一次读取。",
+            "The edge can return a cached image or fetch fresh content from the origin. Label three image requests hit, miss and hit, assuming no extra validation. Users receive three responses while the origin should log only one new read."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "缓存规则",
+        "Cache rules"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让缓存键反映内容差异",
+            "Match cache keys to content variants"
+          ],
+          "body": [
+            "同一路径的帮助页可按语言参数返回中英文版本。写下两次请求的路径和语言，比较只取路径与同时纳入语言的两种缓存键。后者能让两种语言各自命中，避免复用另一版本。",
+            "One help page can serve Chinese and English by language parameter. Write both request paths and languages. Compare a path-only cache key with one that includes language. The latter lets each language hit its own entry and avoids serving the other version."
+          ]
+        },
+        {
+          "title": [
+            "用版本化文件名发布静态资源",
+            "Publish assets with versioned names"
+          ],
+          "body": [
+            "页面从 `app.a1.js` 改为引用 `app.b2.js` 后，新文件使用不同地址，可以单独缓存。列出发布前后的页面与脚本组合，检查仍在缓存中的旧页面能否继续读取旧脚本。",
+            "When a page changes its reference from `app.a1.js` to `app.b2.js`, the new asset has a distinct URL and can be cached separately. List page and script combinations before and after release. Check that older cached pages can still load the old script."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "边缘计算",
+        "Edge computing"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把轻量转换放进 Worker",
+            "Use a Worker for lightweight transformations"
+          ],
+          "body": [
+            "一个 Cloudflare Worker 可以接收请求，根据路径构造目标地址，再返回响应。给旧文档路径和新文档路径画一张映射表，手工代入一条带查询参数的地址，检查转换后是否保留了需要的参数。",
+            "A Cloudflare Worker can receive a request, build a destination from the path and return a response. Make a table of old and new documentation paths. Trace a URL containing query parameters and check that the transformation retains the required ones."
+          ]
+        },
+        {
+          "title": [
+            "判断配置能否容忍旧值",
+            "Check tolerance for stale configuration"
+          ],
+          "body": [
+            "Workers KV 的更新传播到不同位置需要时间。模拟两个边缘节点先后读到新公告，判断短暂显示旧文案是否可以接受。再把公告替换为唯一库存数量，列出并发扣减需要更强一致性的原因。",
+            "Workers KV updates take time to propagate across locations. Simulate two edge locations seeing a new announcement at different times and assess whether older text is acceptable briefly. Replace the announcement with a single stock count and explain why concurrent decrements require stronger consistency."
+          ]
+        }
+      ]
+    }
+  ]
+}

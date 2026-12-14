@@ -1,0 +1,93 @@
+{
+  "slug": "codex",
+  "title": [
+    "Codex 编程实践",
+    "Working with Codex"
+  ],
+  "groups": [
+    {
+      "title": [
+        "任务拆分",
+        "Task decomposition"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把验收写成输入输出对",
+            "Write acceptance cases as input and output"
+          ],
+          "body": [
+            "向 Codex 描述导出功能时，附上一行含逗号的文本和一行含双引号的文本。先手写期望的 CSV，再用相同规则把它还原成字段。逐字段比较原始值，可及时发现转义约定不清的问题。",
+            "When specifying an export for Codex, include a row containing a comma and a row containing a double quote. Write the expected CSV by hand, then parse it back into fields using the same rules. Compare original values field by field to uncover unclear escaping conventions."
+          ]
+        },
+        {
+          "title": [
+            "缩小一次修改的范围",
+            "Narrow the scope of a change"
+          ],
+          "body": [
+            "把“调整发票页面”拆成金额格式、打印布局和筛选条件三个可独立验收的任务。为金额格式列出允许修改的展示层和必须保持不变的存储值，再用同一张样票核对屏幕与导出结果。",
+            "Break “adjust the invoice page” into amount formatting, print layout and filters, each with its own acceptance check. For formatting, identify the presentation layer to edit and the stored values to preserve. Use one sample invoice to compare the screen and export."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "仓库阅读",
+        "Repository reading"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从入口找到真正的数据来源",
+            "Follow data from entry point to source"
+          ],
+          "body": [
+            "页面显示的库存可能来自计算后的汇总值。让 Codex 依次指出页面字段、请求处理函数和求和表达式，画出三者关系。拿两条库存记录手算总量，检查是数据来源错误还是显示格式错误。",
+            "A stock figure on a page may be a computed total. Ask Codex to identify the displayed field, request handler and summation expression. Draw their relationship. Add two sample stock records by hand to distinguish an incorrect source from a formatting error."
+          ]
+        },
+        {
+          "title": [
+            "把项目约定落到具体目录",
+            "Tie project guidance to directories"
+          ],
+          "body": [
+            "为包含前端和命令行工具的仓库拟一份 `AGENTS.md`，把共同的测试要求写在根目录，把界面专用的检查写在前端目录。选两个不同目录的文件，分别列出修改它们时需要核对的事项。",
+            "Draft `AGENTS.md` guidance for a repository with a UI and a command-line tool. Put shared testing requirements at the root and UI-specific checks in the frontend directory. Pick files in different directories and list the checks relevant to each change."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "交付检查",
+        "Delivery checks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用失败样本核实修复",
+            "Verify a fix with a failing case"
+          ],
+          "body": [
+            "修复跨月日期计算前，先保留能复现问题的月末输入和期望日期。把同一用例分别套到修改前后的逻辑上，确认旧逻辑失败、新逻辑通过。若两边都通过，需要重新检查用例是否覆盖了原问题。",
+            "Before fixing month-boundary arithmetic, retain a failing month-end input and expected date. Apply the same case to both versions and confirm that the old logic fails while the new logic passes. If both pass, check whether the case actually covers the original defect."
+          ]
+        },
+        {
+          "title": [
+            "检查补丁是否能独立复现",
+            "Check that a patch is reproducible"
+          ],
+          "body": [
+            "一项功能可能依赖本地生成却未随改动提交的文件。列出入口加载的脚本、样式和数据文件，与补丁和已有文件清单逐一核对。假设换到一个干净目录，标出需要额外生成的内容。",
+            "A feature may depend on locally generated files omitted from a change. List scripts, styles and data loaded by the entry point. Compare them with the patch and existing file inventory. Mark what would need to be generated in a clean directory."
+          ]
+        }
+      ]
+    }
+  ]
+}

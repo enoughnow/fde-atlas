@@ -1,0 +1,93 @@
+{
+  "slug": "react",
+  "title": [
+    "React 界面开发",
+    "React Interfaces"
+  ],
+  "groups": [
+    {
+      "title": [
+        "状态与渲染",
+        "State and rendering"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "在同一事件里连续加购",
+            "Adding twice in one event"
+          ],
+          "body": [
+            "事件处理函数读到的是该次渲染的状态快照。一次点击中连续两次调用 `setQty(qty+1)`，数量通常只增加一。换成两次 `setQty(q=>q+1)`，从零开始验证结果为二。",
+            "An event handler sees the state snapshot of its render. Two calls to `setQty(qty+1)` in one click typically add just one. Switch to two calls to `setQty(q=>q+1)` and verify the count rises from zero to two."
+          ]
+        },
+        {
+          "title": [
+            "从明细推导合计",
+            "Deriving totals from lines"
+          ],
+          "body": [
+            "购物车已有价格和数量时，可以在每次渲染时用 `reduce` 算出合计。删除单独保存总额的状态，依次加购、改价和移除商品，检查空购物车是否仍显示零。",
+            "If cart lines already hold prices and quantities, compute the total with `reduce` during rendering. Remove the separate total state, then add, reprice and remove an item. Check that the empty cart still shows zero."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "列表身份",
+        "List identity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "排序后保留正确的输入",
+            "Preserving input after sorting"
+          ],
+          "body": [
+            "给三行商品各放一个带本地状态的备注框，在中间一行输入文字后将它排到首位。分别使用数组下标和稳定商品编号作为 `key`，观察备注跟随位置还是商品。",
+            "Give three product rows locally controlled note fields. Type in the middle row and sort it to the top. Compare an array index with a stable product ID as the `key`. Observe whether the note follows the position or the product."
+          ]
+        },
+        {
+          "title": [
+            "切换记录时重置表单",
+            "Resetting a form on record change"
+          ],
+          "body": [
+            "编辑器从商品属性初始化草稿后，同一位置上的组件可能继续保留旧草稿。将编辑器的 `key` 设为商品编号，切换商品检查是否重建。修改同一商品的显示名称时，确认输入仍被保留。",
+            "An editor that initializes a draft from product props may retain an old draft at the same tree position. Set its `key` to the product ID and switch products to check it remounts. Rename the same product and verify that typing is preserved."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "副作用边界",
+        "Effect boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让订阅成对出现",
+            "Pairing subscriptions with cleanup"
+          ],
+          "body": [
+            "组件挂载时通过 `useEffect` 订阅本地计时器，返回一个清除计时器的函数。连续打开和关闭面板三次，观察每秒回调次数，关闭后应为零，重新打开只应有一个计时器。",
+            "Subscribe to a local timer in `useEffect` and return a function that clears the timer. Open and close the panel three times while counting callbacks per second. Expect none after closing and one active timer after reopening."
+          ]
+        },
+        {
+          "title": [
+            "防止旧查询覆盖新结果",
+            "Preventing stale query results"
+          ],
+          "body": [
+            "用两个延迟不同的本地 Promise 模拟搜索，先发出的请求最后返回。让每次副作用的清理函数把本次请求标为失效，写入状态前检查标记。快速切换关键词，确认只显示最新结果。",
+            "Simulate search with two local promises so the first request finishes last. Let each effect's cleanup mark its own request as obsolete and check that flag before updating state. Switch terms quickly and verify only the latest result appears."
+          ]
+        }
+      ]
+    }
+  ]
+}

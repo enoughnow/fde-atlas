@@ -1,0 +1,93 @@
+{
+  "slug": "sql",
+  "title": [
+    "SQL 数据查询",
+    "SQL Queries"
+  ],
+  "groups": [
+    {
+      "title": [
+        "行与条件",
+        "Rows and predicates"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让未知值参与筛选设计",
+            "Accounting for unknown values in filters"
+          ],
+          "body": [
+            "建立三行样例，状态依次为完成、取消和 `NULL`。使用不等于取消的条件只会得到已完成行。若业务要求保留未知状态，再显式添加 `OR status IS NULL`，比较两次返回的行数。",
+            "Create three rows with completed, canceled and `NULL` statuses. Filtering for values unequal to canceled returns only the completed row. If the business includes unknowns, add `OR status IS NULL` and compare row counts."
+          ]
+        },
+        {
+          "title": [
+            "让相邻日期区间无缝衔接",
+            "Joining adjacent date ranges cleanly"
+          ],
+          "body": [
+            "筛选一月数据时，让时间大于等于一月一日零点且小于二月一日零点。准备月底最后一秒带小数的记录与下月零点的记录，分别跑两个月的查询，确认每条只出现一次。",
+            "Select January timestamps at or after midnight on January 1 and before midnight on February 1. Add a fractional-second timestamp at month's end and a row exactly at the next midnight. Query both months and check each row appears once."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "连接与聚合",
+        "Joins and aggregation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "保留没有成交的门店",
+            "Keeping stores without sales"
+          ],
+          "body": [
+            "把两家门店左连接到订单，其中一家没有订单。分别把“已完成”限制写进 `ON` 和 `WHERE`，观察空门店是否消失。用 `COUNT(o.id)` 统计非空订单编号，核对空门店结果为零。",
+            "Left-join two stores to orders, leaving one with no orders. Place the completed condition in `ON` and then `WHERE` to see whether the empty store disappears. Count non-null order IDs with `COUNT(o.id)` and verify zero for the empty store."
+          ]
+        },
+        {
+          "title": [
+            "先聚合再连接两张明细表",
+            "Aggregating before joining two detail tables"
+          ],
+          "body": [
+            "一份订单有两条商品和三笔付款，直接按订单号连接会得到六行。先分别按订单号汇总商品和付款，再连接两组结果。对照原表合计，说明哪一步消除了重复计金额的问题。",
+            "An order with two items and three payments produces six rows when joined directly by order ID. Aggregate items and payments separately per order before joining the results. Reconcile with the source totals and identify where duplication was removed."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "窗口分析",
+        "Window analysis"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "为累计值指定稳定顺序",
+            "Ordering running totals deterministically"
+          ],
+          "body": [
+            "同一天可能发生多笔交易。按日期、流水号共同排序，并给累计求和指定 `ROWS UNBOUNDED PRECEDING`。用两笔同日交易核对中间余额，再省略流水号，解释为何行间顺序不再有保证。",
+            "Multiple transactions can share a date. Order by date and transaction ID and specify `ROWS UNBOUNDED PRECEDING` for a running sum. Check intermediate balances on two same-day rows. Remove the ID and explain why their order is no longer guaranteed."
+          ]
+        },
+        {
+          "title": [
+            "选择并列名次的处理规则",
+            "Choosing a tie policy for rankings"
+          ],
+          "body": [
+            "给三件商品设置销量 9、9、7，分别计算 `RANK`、`DENSE_RANK` 和 `ROW_NUMBER`。比较前两名与前两件商品的区别。若只能展示两件，给行号排序加入商品编号作为决胜条件。",
+            "Give three products sales of 9, 9 and 7. Compute `RANK`, `DENSE_RANK` and `ROW_NUMBER`. Compare two ranks with two products. If only two products can appear, add product ID as a tie-breaker in the row numbering order."
+          ]
+        }
+      ]
+    }
+  ]
+}

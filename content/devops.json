@@ -1,0 +1,93 @@
+{
+  "slug": "devops",
+  "title": [
+    "开发与运维",
+    "DevOps"
+  ],
+  "groups": [
+    {
+      "title": [
+        "可重复构建",
+        "Repeatable builds"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "记录构建输入",
+            "Record build inputs"
+          ],
+          "body": [
+            "同一提交在两台机器上可能解析出不同依赖。列出源代码版本、依赖锁文件、工具链和构建参数，逐项比较两份记录，找出哪些差异可能进入最终产物。",
+            "Two machines building the same commit can resolve different dependencies. List the source revision, dependency lockfile, toolchain and build flags. Compare two build records and identify which differences could affect the resulting artifact."
+          ]
+        },
+        {
+          "title": [
+            "让同一产物逐级上线",
+            "Promote one artifact"
+          ],
+          "body": [
+            "为测试通过的软件包计算摘要，把这个摘要登记到预发布和生产两栏。环境参数单独注入，部署后再核对摘要，防止重新构建时悄悄引入未经测试的变化。",
+            "Compute a digest for the tested package and record it in the staging and production columns. Supply environment settings separately. Verify the digest after deployment so an unnoticed rebuild cannot introduce untested changes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "逐步发布",
+        "Progressive delivery"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较小流量与对照组",
+            "Compare a canary with a control"
+          ],
+          "body": [
+            "新版本一百次请求失败三次，旧版本一千次请求失败十次。先换成失败率，再检查两组请求类型是否相似，小样本里一次慢查询就可能影响判断。",
+            "The new version fails three requests out of 100 and the old one fails ten out of 1,000. Convert counts to rates and check whether both groups serve comparable traffic. A single slow query can sway a small sample."
+          ]
+        },
+        {
+          "title": [
+            "先扩展再移除字段",
+            "Expand before removing a field"
+          ],
+          "body": [
+            "将姓名拆成两个字段时，旧程序仍可能读取原字段。按增加新列、兼容读写、回填、切换读取、清理的顺序画时间线，标记哪一步之后不能直接回滚程序。",
+            "When splitting a name into two fields, older code may still read the original. Draw a timeline for adding columns, compatible reads and writes, backfilling, switching reads and cleanup. Mark when a simple application rollback stops being safe."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "运行反馈",
+        "Operations feedback"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "定义用户可感知的目标",
+            "Define a user-facing objective"
+          ],
+          "body": [
+            "以结账为例，把两秒内成功的有效请求算作达标。若一万次请求的达标率目标为百分之九十九，则最多允许一百次不达标。检查统计时有没有把超时请求漏掉。",
+            "For checkout, count a valid request as good if it succeeds within two seconds. A 99% target over 10,000 requests allows 100 misses. Check whether the measurement accidentally excludes requests that time out."
+          ]
+        },
+        {
+          "title": [
+            "从告警还原时间线",
+            "Reconstruct an alert timeline"
+          ],
+          "body": [
+            "将部署、队列增长、请求超时和恢复时间统一到同一时区。先按时间排列事实，再为每个因果猜想写一条能推翻它的观测，避免把最近的部署直接认作根因。",
+            "Convert deployment, queue growth, request timeout and recovery times to one time zone. Order the observations, then write down one piece of evidence that would disprove each explanation. The latest deployment can otherwise look guilty by proximity alone."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "postgresql-dba",
+  "title": [
+    "PostgreSQL 数据库管理",
+    "PostgreSQL Administration"
+  ],
+  "groups": [
+    {
+      "title": [
+        "事务与锁",
+        "Transactions and locks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "观察两个会话的快照",
+            "Comparing session snapshots"
+          ],
+          "body": [
+            "在本地练习库的会话甲开启可重复读事务，查询一次行数。会话乙插入一行并提交，甲再次查询仍得到原值。结束甲的事务再查，解释两次结果为什么不同。",
+            "In a local practice database, start a repeatable-read transaction in session A and count the rows. Insert and commit a row in B. A still sees the old count. End A's transaction and query again to explain the difference."
+          ]
+        },
+        {
+          "title": [
+            "定位一条等待中的更新",
+            "Finding a blocked update"
+          ],
+          "body": [
+            "让两个练习会话先后更新同一行，先不提交。第三个会话用 `pg_blocking_pids` 检查等待者由谁阻塞，再回滚第一个事务。核对第二个会话恢复执行后也做回滚。",
+            "Update the same row in two practice sessions, leaving the first transaction open. In a third session, inspect the waiter's blockers with `pg_blocking_pids`. Roll back the first transaction, confirm the second resumes and roll it back too."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "执行计划",
+        "Execution plans"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较估计行数和实际行数",
+            "Comparing estimated and actual rows"
+          ],
+          "body": [
+            "在练习表里生成大量相同状态和少量稀有状态。用 `EXPLAIN ANALYZE` 查看只读筛选的估计与实际行数，更新统计信息后再比。先找偏差最大的节点，再判断是否需要索引。",
+            "Fill a practice table with one common status and a few rare ones. Compare estimated and actual rows for a read-only filter using `EXPLAIN ANALYZE`, then refresh statistics and repeat. Locate the largest estimation error before considering an index."
+          ]
+        },
+        {
+          "title": [
+            "检查联合索引的访问范围",
+            "Inspecting a composite index"
+          ],
+          "body": [
+            "给订单建立按门店、日期排列的联合索引。分别查询单店一周和所有门店一天的数据，用 `EXPLAIN (ANALYZE, BUFFERS)` 比较读取块数，结合首列如何排列解释差别。",
+            "Index orders by store and then date. Query a week for one store and a day for every store. Compare blocks accessed with `EXPLAIN (ANALYZE, BUFFERS)` and relate the difference to the ordering of the leading column."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "备份与恢复",
+        "Backup and recovery"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "给备份建立核对基线",
+            "Building a backup baseline"
+          ],
+          "body": [
+            "暂停练习库写入，记录各表行数、金额合计和关键约束，再用 `pg_dump` 生成自定义格式归档。通过 `pg_restore --list` 找出对应表及数据项，区分归档清单与恢复结果。",
+            "Pause writes to a practice database and record table counts, amount totals and key constraints. Create a custom archive with `pg_dump`. Locate tables and data entries with `pg_restore --list` and distinguish the archive inventory from a restored result."
+          ]
+        },
+        {
+          "title": [
+            "在空库验证恢复后的写入",
+            "Testing writes after restoration"
+          ],
+          "body": [
+            "将练习归档还原到单独的空库，先比对记录的基线，再插入一笔带默认编号的订单。检查编号是否冲突、无效外键是否被拒绝，同时记录恢复耗时，估算维护窗口。",
+            "Restore the practice archive into a separate empty database. Compare the baseline and insert an order with a default ID. Check for ID collisions and rejection of an invalid foreign key. Time the restoration to estimate a maintenance window."
+          ]
+        }
+      ]
+    }
+  ]
+}

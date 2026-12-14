@@ -1,0 +1,93 @@
+{
+  "slug": "redis",
+  "title": [
+    "Redis 数据建模",
+    "Redis Data Modeling"
+  ],
+  "groups": [
+    {
+      "title": [
+        "键与期限",
+        "Keys and expiry"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "合并写入和过期设置",
+            "Setting a value and expiry together"
+          ],
+          "body": [
+            "在隔离的练习实例中执行 `SET demo:price 300 EX 30`，连续读取 `TTL`。等待过期再查看返回值，把键已不存在的情况与从未设过过期时间的键区分开。",
+            "On an isolated practice instance, run `SET demo:price 300 EX 30` and read `TTL` repeatedly. Wait for expiry and inspect the result. Compare a missing key with a key that never had a timeout."
+          ]
+        },
+        {
+          "title": [
+            "覆盖值时检查期限",
+            "Checking expiry after overwrites"
+          ],
+          "body": [
+            "给测试键设置一分钟期限，再用普通 `SET` 更新同一个键。通过 `TTL` 确认原期限已丢失。重新设定期限并用 `KEEPTTL` 重做更新，观察剩余秒数是否继续减少。",
+            "Give a test key a one-minute timeout and overwrite it using plain `SET`. Check with `TTL` that the old timeout is gone. Set a fresh timeout, repeat the overwrite with `KEEPTTL` and see whether remaining seconds keep decreasing."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "结构选择",
+        "Choosing structures"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用散列更新单个字段",
+            "Updating one hash field"
+          ],
+          "body": [
+            "用 `HSET` 给样例商品写入名称和库存，随后用 `HINCRBY` 扣减两件。检查名称是否保持原值。继续扣减超过现有数量，观察负数结果，说明库存下限还需要业务校验。",
+            "Use `HSET` to store a sample product name and stock, then subtract two units with `HINCRBY`. Check that the name is unchanged. Subtract more than the remaining quantity and observe the negative result to see why a business rule must enforce the floor."
+          ]
+        },
+        {
+          "title": [
+            "解释排行榜的同分顺序",
+            "Explaining leaderboard ties"
+          ],
+          "body": [
+            "在有序集合里给 `ann` 和 `bob` 各记 10 分，给 `cam` 记 12 分。比较升序与逆序查询的同分先后。给同一个成员重新赋分，核对集合大小仍为三。",
+            "Give `ann` and `bob` 10 points each and `cam` 12 in a sorted set. Compare tie ordering in ascending and reverse queries. Update an existing member's score and check that the set still has three members."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "并发写入",
+        "Concurrent writes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "复现一次丢失更新",
+            "Reproducing a lost update"
+          ],
+          "body": [
+            "让两个客户端都读到计数 5，各自在本地加一再写回，结果只有 6。把计数恢复为 5，改用两次 `INCR`，核对最终为 7，指出原流程中允许另一个客户端插入操作的位置。",
+            "Have two clients read a count of 5, add one locally and write back. The result is only 6. Reset to 5 and use two `INCR` commands to reach 7. Identify where the other client could intervene in the original sequence."
+          ]
+        },
+        {
+          "title": [
+            "让过期的决策失效",
+            "Rejecting stale decisions"
+          ],
+          "body": [
+            "客户端甲用 `WATCH` 监视练习键并读取余额，乙随后更新同一个键。甲用 `MULTI` 排队写入并调用 `EXEC`，检查事务是否被取消。重试前重新读取余额并计算新值。",
+            "Client A uses `WATCH` on a practice key and reads a balance. B then updates that key. Queue A's write with `MULTI` and inspect whether `EXEC` aborts. Read the balance again and recompute the value before retrying."
+          ]
+        }
+      ]
+    }
+  ]
+}

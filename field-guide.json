@@ -1,0 +1,485 @@
+[
+  {
+    "id": "intro",
+    "icon": "book",
+    "short": [
+      "快速上手",
+      "Start here"
+    ],
+    "title": [
+      "一张工单如何走完从发现到交付的全过程",
+      "A ticket from discovery to handover"
+    ],
+    "rows": [
+      {
+        "id": "brief",
+        "title": [
+          "124 次提交，为什么只有 110 张工单？",
+          "124 submissions, 110 tickets. What happened?"
+        ],
+        "maps": [],
+        "body": [
+          "设想你刚到一个客服团队驻场。客户说昨天收到了 124 次请求，系统却只有 110 张工单。你需要判断是否丢单，并让值班员下次能自己判断。\n\n这是一个虚构案例。先打开首页的“核对数据”，点开左侧案例步骤，也可直接进入右侧专题。把你的初步判断记下来，等拿到证据再修改。",
+          "You have joined a support team on site. Yesterday the intake service received 124 requests, but the queue shows 110 tickets. Determine whether any tickets were lost and help the next operator answer the same question independently.\n\nThis case is fictional. Start with Reconcile data. Open the steps on the left or explore the linked paths on the right. Record your first hypothesis before you inspect the evidence."
+        ]
+      },
+      {
+        "id": "scope",
+        "title": [
+          "驻场工程师要交付什么？",
+          "What does a forward deployed engineer deliver?"
+        ],
+        "maps": [],
+        "body": [
+          "前线部署工程师（FDE）跟着使用者走一遍真实流程，再把现场约束转化为可以测试、上线和维护的软件。本例需要三个交付物：一张可复核的差异表、一套安全的处理流程，以及一份能交给下一班的简明说明。\n\n在下个班次开始时，请一名没参与开发的同事独立解释一条异常。记录他在哪一步需要求助。",
+          "A forward deployed engineer (FDE) follows a user's real workflow and turns field constraints into software the team can test, deploy and maintain. Here you owe the customer a reconciliation table, a safe procedure for handling exceptions and a short handover.\n\nAsk a colleague who did not build the system to explain one exception. Record where they need help."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reconcile",
+    "icon": "data",
+    "short": [
+      "核对数据",
+      "Reconcile data"
+    ],
+    "title": [
+      "区分重复提交、拒收与真正的丢失",
+      "Separate retries, rejections and genuine loss"
+    ],
+    "rows": [
+      {
+        "id": "grain",
+        "title": [
+          "确认每一行代表什么",
+          "Define the unit of work"
+        ],
+        "maps": [
+          "python",
+          "python-data-analysis",
+          "data-analyst"
+        ],
+        "body": [
+          "先把同一业务日、同一站点的两份记录固定下来。请求日志每次尝试记一行，工单表则是每个受理的申请记一行。给两张表都保留业务标识，不要用易变的描述文本做关联。\n\n样本有 124 次尝试、118 个不同的申请编号。先把多出的 6 次尝试列成表，确认它们确实是重试，而非不同客户重复使用编号。",
+          "Freeze both extracts for the same site and business day. The request log records each attempt. The queue has one row per accepted application. Keep the business identifier in each extract and avoid joining on editable descriptions.\n\nThere are 124 attempts and 118 distinct application IDs. List the six extra attempts and verify that they are retries. Check that two customers have not reused an ID."
+        ]
+      },
+      {
+        "id": "join",
+        "title": [
+          "找出没有对应工单的申请",
+          "Find applications without tickets"
+        ],
+        "maps": [
+          "sql",
+          "postgresql-dba",
+          "mongodb",
+          "redis"
+        ],
+        "body": [
+          "把申请按编号去重。先验证工单每个申请最多一行，再只保留申请表中没有匹配工单的编号。这次得到 8 个。\n\n从独立的校验记录里找到 5 个明确拒收的编号。剩下 3 个仍然需要调查。把这 3 个编号及最后一次出现的时间交给负责接入的同事，不能把它们直接归类为丢失。",
+          "Deduplicate the applications by ID. Before joining, verify that the queue has at most one ticket per application. Keep the IDs with no matching ticket. Eight remain.\n\nA separate validation log accounts for five explicit rejections. Three applications still need investigation. Hand the IDs and their last observed times to the integration owner. Missing from this extract alone does not establish loss."
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": [
+          "让数字能够复算",
+          "Make the totals reproducible"
+        ],
+        "maps": [
+          "data-engineer",
+          "bi-analyst",
+          "elasticsearch"
+        ],
+        "body": [
+          "把处理状态拆成互斥的类别。118 个申请中，110 个已生成工单、5 个拒收、3 个待核实。重试的 6 次只进入尝试次数统计。\n\n在报表页保存统计时区、截止时间和输入批次。让同事只用源表重算 124 = 6 + 110 + 5 + 3，再核对各类编号是否重叠。总数正确仍可能掩盖相互抵消的错误。",
+          "Use mutually exclusive outcomes. Of 118 applications, 110 have tickets, five were rejected and three are unresolved. Count the six retries only at the attempt level.\n\nRecord the time zone, cut-off and input batch. Ask a teammate to recompute 124 = 6 + 110 + 5 + 3 from the extracts and check that IDs do not overlap across outcomes. Matching totals can hide offsetting errors."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "connect",
+    "icon": "stack",
+    "short": [
+      "接入系统",
+      "Integrate"
+    ],
+    "title": [
+      "让一次重试只产生一张工单",
+      "Keep a retry from creating another ticket"
+    ],
+    "rows": [
+      {
+        "id": "contract",
+        "title": [
+          "约定受理回执",
+          "Specify the receipt"
+        ],
+        "maps": [
+          "api-design",
+          "graphql",
+          "backend",
+          "system-design"
+        ],
+        "body": [
+          "把“已提交”拆成“收到请求”和“工单已落库”。前者返回可查询的申请编号，后者还需工单编号。确定客户真正需要哪个承诺，并给处理中状态规定下一次查询时间。\n\n给测试人员三份回执样本。请他们只凭字段区分处理中、已完成和拒收。无法区分时，先修改协议再开发界面。",
+          "Separate receipt of a request from creation of a ticket. A receipt gives the caller a queryable application ID. A completed operation also has a ticket ID. Agree which promise matters to the caller and when to check a pending operation.\n\nHand three sample receipts to a tester. They should distinguish pending, completed and rejected from the fields alone. Resolve ambiguity in the contract first."
+        ]
+      },
+      {
+        "id": "retry",
+        "title": [
+          "让重复请求返回同一结果",
+          "Return a consistent result on retry"
+        ],
+        "maps": [
+          "django",
+          "nodejs",
+          "spring-boot",
+          "php",
+          "ruby"
+        ],
+        "body": [
+          "用站点和申请编号共同标识一次业务操作。在同一事务内保存工单和操作结果。相同编号、相同内容的重试应读回原工单。相同编号却提交不同内容时，明确提示冲突。\n\n用两个并发请求测试这条规则。检查数据库实际新增了几行，也检查两个调用方得到的编号是否一致。",
+          "Identify an operation by site and application ID. Store the ticket and its recorded result in one transaction. A retry with an identical payload returns the existing ticket. Treat a changed payload under the same key as a conflict.\n\nSend two concurrent requests in a test fixture. Count the rows actually created and compare the ticket IDs returned to the callers."
+        ]
+      },
+      {
+        "id": "boundary",
+        "title": [
+          "定位状态断点",
+          "Trace a stalled transition"
+        ],
+        "maps": [
+          "backend-performance",
+          "network-engineer",
+          "api-security-best-practices"
+        ],
+        "body": [
+          "为三个待核实编号画出“接收、校验、排队、落库”四步时间线。假设三条都通过了校验，但只查到了入队记录。先验证队列和消费者的时间范围一致，再查看消费延迟。\n\n不要直接补单。让值班员先按编号查询当前结果，只有确认不存在工单且满足重试约定时才允许重放。",
+          "Trace receipt, validation, enqueueing and persistence for the three unresolved IDs. Suppose all passed validation, but the last evidence is an enqueue record. Align the queue and consumer time windows, then check consumer lag.\n\nAvoid creating replacement tickets by hand. Look up the current result first. Replay only when there is no existing ticket and the retry contract applies."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interface",
+    "icon": "types",
+    "short": [
+      "工作界面",
+      "Interface"
+    ],
+    "title": [
+      "让值班员能独立处理异常",
+      "Help operators resolve exceptions"
+    ],
+    "rows": [
+      {
+        "id": "decision",
+        "title": [
+          "从一次判断开始设计",
+          "Design around one decision"
+        ],
+        "maps": [
+          "design-system",
+          "frontend",
+          "html",
+          "css",
+          "seo"
+        ],
+        "body": [
+          "请值班员演示他如何判断下一条记录该等待、联系提交人还是通知维护人员。把最后成功环节、经过时间和下一步操作放在同一行。\n\n用灰度打印一页样例。若离开颜色就分不清拒收和等待，补上文字状态；把说明写成可执行的动作，例如“核对缺失的工号”。",
+          "Watch an operator decide whether to wait, contact the submitter or alert the maintainer. Put the last successful step, elapsed time and next action on the same row.\n\nPrint a sample in grayscale. If a rejection looks like a delay, add text labels. Write guidance as an action the operator can take, such as checking a missing employee ID."
+        ]
+      },
+      {
+        "id": "snapshot",
+        "title": [
+          "避免旧响应覆盖新选择",
+          "Prevent stale results"
+        ],
+        "maps": [
+          "typescript",
+          "javascript",
+          "react",
+          "vue",
+          "angular"
+        ],
+        "body": [
+          "值班员刚选完站点甲就切换到乙。假如甲的请求最后才返回，界面可能把甲的数据标成乙。把每次查询和筛选快照绑定，只允许当前查询更新结果。\n\n用两条延迟不同的模拟响应颠倒返回顺序，确认表格、计数和导出的文件都属于同一站点。",
+          "An operator switches from site A to site B. If the first request finishes last, the interface may label A’s tickets as B’s. Pair each request with a filter snapshot and allow only the active query to update the results.\n\nReverse the arrival order with two delayed responses. Check the table, count and exported file against the same site."
+        ]
+      },
+      {
+        "id": "offline",
+        "title": [
+          "说明数据有多新",
+          "Show data freshness"
+        ],
+        "maps": [
+          "full-stack",
+          "nextjs",
+          "react-native",
+          "flutter"
+        ],
+        "body": [
+          "移动端断网时可以显示缓存的差异表，但应标出快照时间，并停用需要实时核验的重放按钮。恢复联网后先刷新每条申请的状态。\n\n让一张工单在设备离线期间完成，确认重新连接后它会从待核实清单消失，同时保留可查的处理历史。",
+          "A disconnected device can display a cached exception list with a snapshot time. Disable replay while a live check is unavailable. Refresh each application before enabling the action again.\n\nComplete one ticket while the device is offline. When it reconnects, the ticket should leave the unresolved list while its history remains accessible."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assist",
+    "icon": "ai",
+    "short": [
+      "AI 辅助",
+      "AI assistance"
+    ],
+    "title": [
+      "让模型解释证据，保留人工决策",
+      "Keep human review grounded in evidence"
+    ],
+    "rows": [
+      {
+        "id": "classify",
+        "title": [
+          "先建立能比较的基线",
+          "Establish a baseline"
+        ],
+        "maps": [
+          "machine-learning",
+          "ai-data-scientist",
+          "ai-engineer",
+          "mlops"
+        ],
+        "body": [
+          "先用明确的状态字段识别拒收和已完成。只有备注含糊、没有结构化原因的记录才进入分类实验。由两位值班员独立标注一批历史样本，并记录分歧。\n\n保留最近一个时间段做盲测。比较规则和模型各自错分了哪些记录，尤其关注把待核实误判成已完成的情况。",
+          "Use explicit status fields for rejections and completions. Reserve the classification experiment for ambiguous notes without structured reasons. Ask two operators to label a historical sample independently and record disagreements.\n\nHold out the most recent period. Compare the mistakes made by the rules and the model, especially cases where an unresolved item is called complete."
+        ]
+      },
+      {
+        "id": "ground",
+        "title": [
+          "为每个判断附上证据",
+          "Attach evidence to a suggestion"
+        ],
+        "maps": [
+          "prompt-engineering",
+          "ai-agents",
+          "inference-engineering",
+          "ai-red-teaming"
+        ],
+        "body": [
+          "要求助手给出建议、引用的记录编号和仍未知的事项。程序核验引用是否属于当前申请。找不到证据时，界面应保留“待核实”，并把控制权交给处理人。\n\n从样本中拿掉最后一步记录。检查摘要是否仍声称工单已完成。模型只能提供建议，状态变更由业务系统执行。",
+          "Ask the assistant for a suggestion, supporting record IDs and unresolved questions. Verify that each citation belongs to the current application. When evidence is missing, keep the case unresolved and hand control to the operator.\n\nRemove the final record from a fixture. Does the summary still claim completion? Keep state changes in the business system and limit the model to suggestions."
+        ]
+      },
+      {
+        "id": "review",
+        "title": [
+          "给编码助手一条可验收的任务",
+          "Define a testable coding task"
+        ],
+        "maps": [
+          "ai-product-builder",
+          "claude-code",
+          "codex",
+          "grok-build",
+          "openclaw",
+          "vibe-coding"
+        ],
+        "body": [
+          "把“改好异常页面”缩小到一个可测试的变化，例如给每行添加最后更新时间。提供三条虚构样本，说明缺失时间和跨日时间各自怎样显示。\n\n先独立写下预期结果，再检查生成的变更。确认排序方式、权限和其他无关行为没有被顺带修改。",
+          "Narrow “improve the exception page” to one testable change, such as showing a last-updated time on each row. Supply three fictional records and specify how missing times and midnight boundaries should appear.\n\nWrite the expected results independently before reviewing the diff. Confirm that sorting, permissions and unrelated behavior have stayed intact."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "run",
+    "icon": "cloud",
+    "short": [
+      "运行维护",
+      "Operations"
+    ],
+    "title": [
+      "在上线前准备恢复路径",
+      "Prepare for recovery before rollout"
+    ],
+    "rows": [
+      {
+        "id": "stage",
+        "title": [
+          "先演练一批虚构工单",
+          "Rehearse a synthetic batch"
+        ],
+        "maps": [
+          "linux",
+          "shell-bash",
+          "docker",
+          "kubernetes"
+        ],
+        "body": [
+          "把测试数据、配置版本和应用版本一起记录下来。用相同输入跑两次，第二次不能产生额外工单。让一个消费者暂停，再观察恢复后队列能否排空。\n\n保留两次的汇总数据和时间线。演练者应能仅凭记录说明哪些变化来自重试，哪些来自积压。",
+          "Record the test data, configuration revision and application version together. Run a batch twice. The second pass must create no extra tickets. Pause one consumer, resume it and watch the backlog drain.\n\nKeep both summaries and timelines. A teammate should be able to identify changes caused by retries separately from those caused by the backlog."
+        ]
+      },
+      {
+        "id": "rollout",
+        "title": [
+          "在一个站点观察新旧结果",
+          "Compare one site first"
+        ],
+        "maps": [
+          "cloud-computing",
+          "aws",
+          "terraform",
+          "cloudflare"
+        ],
+        "body": [
+          "新版本先在一个站点只读运行。用相同快照比较两套差异表，逐个解释不一致的编号。如果新流程把未处理申请标为完成，暂停推广。\n\n记录谁有权停止发布、切回时保留哪些数据，以及恢复旧版后如何处理已经在途的申请。",
+          "Run the new version in read-only mode at one site first. Compare both exception lists from the same snapshot and account for each disagreement. Pause the rollout if an unresolved application is marked complete.\n\nRecord who can stop the rollout, what data survives a rollback and how the old version handles applications already in flight."
+        ]
+      },
+      {
+        "id": "signals",
+        "title": [
+          "选择能触发行动的告警",
+          "Alert on actionable signals"
+        ],
+        "maps": [
+          "devops",
+          "devsecops",
+          "cyber-security"
+        ],
+        "body": [
+          "总请求量上升可能只是业务繁忙。把最老待核实申请的等待时间和当前积压量放在一起看。与值班同事约定触发条件、持续时间和首个排查步骤。\n\n回放一次短时流量峰值和一次持续停滞，确认告警能把两者区分开。",
+          "A higher request count may simply reflect a busy shift. Pair the age of the oldest unresolved application with the size of the backlog. Agree with the on-call team on a trigger, its duration and the first check to run.\n\nReplay a short traffic burst and a prolonged stall. Confirm that the alert distinguishes between them."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "implement",
+    "icon": "code",
+    "short": [
+      "工程实现",
+      "Engineering"
+    ],
+    "title": [
+      "把现场假设变成可运行的测试",
+      "Turn field assumptions into executable checks"
+    ],
+    "rows": [
+      {
+        "id": "identity",
+        "title": [
+          "选择合适的键和容器",
+          "Choose a key and a container"
+        ],
+        "maps": [
+          "computer-science",
+          "datastructures-and-algorithms",
+          "leetcode"
+        ],
+        "body": [
+          "把每个申请的站点和编号组成一个键。集合能告诉你它是否已经出现过，计数表还能指出哪些申请被重复提交。只存最后一次记录会丢掉重试历史。\n\n用两个站点各自的 007 号申请测试。正确结果是两个独立的业务对象。",
+          "Pair the site with the application number to form a key. A set answers whether the key has appeared before. A counter also identifies repeated submissions. Keeping only the last record erases retry history.\n\nTry application 007 from two distinct sites. You should get two separate business objects."
+        ]
+      },
+      {
+        "id": "stream",
+        "title": [
+          "读完文件才能确认成功",
+          "Check the end of the input"
+        ],
+        "maps": [
+          "c",
+          "cpp",
+          "rust",
+          "golang"
+        ],
+        "body": [
+          "批量导入时逐行读取申请。即使前 99 行全都解析成功，最后一行截断也可能让整批不完整。给输入增加预期记录数，在发布结果前核对。\n\n用故意缺少最后一行的样本演练。界面应区分“已读 99 行”和“批次完成”。",
+          "Process applications one line at a time. Even if 99 rows parse successfully, a truncated final row may leave the batch incomplete. Include the expected record count and verify it before publishing results.\n\nTry an input with the final row omitted. The interface must distinguish “99 rows read” from “batch complete”."
+        ]
+      },
+      {
+        "id": "state",
+        "title": [
+          "写出合法的状态变化",
+          "Specify valid transitions"
+        ],
+        "maps": [
+          "java",
+          "scala"
+        ],
+        "body": [
+          "为待处理、已完成、已拒收三个状态列一张转换表。相同的完成通知到达两次应保持原结果。乱序到达的旧通知不能使已完成的工单回到待处理。\n\n把通知顺序交换，记录每一步的状态与版本号。测试最终值，也要测试中间值。",
+          "Write a transition table for pending, completed and rejected states. A repeated completion event leaves the result intact. An older event arriving out of order must not return a completed ticket to pending.\n\nSwap the delivery order and record the state and version after each event. Test the intermediate states as well as the final result."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff",
+    "icon": "people",
+    "short": [
+      "交付验收",
+      "Handover"
+    ],
+    "title": [
+      "把故障调查交给下一班",
+      "Hand the investigation to the next shift"
+    ],
+    "rows": [
+      {
+        "id": "tradeoff",
+        "title": [
+          "记录一次架构取舍",
+          "Record an architectural trade-off"
+        ],
+        "maps": [
+          "software-architect",
+          "software-design-architecture"
+        ],
+        "body": [
+          "团队可以同步等到工单生成再回应，也可以先返回回执再异步处理。前者让结果易懂，后者能承受慢速下游，但需要可靠的状态查询。记录这次选择适用的前提。\n\n写出一个会让你改变选择的信号，例如查询次数超过现有容量。",
+          "The team can wait for ticket creation before responding or acknowledge first and process asynchronously. Waiting simplifies interpretation. An early receipt accommodates a slow downstream service but requires a reliable status lookup. Record the assumptions behind the choice.\n\nWrite one signal that would make you reconsider it, such as status polling exceeding available capacity."
+        ]
+      },
+      {
+        "id": "accept",
+        "title": [
+          "从记录编号复核修复",
+          "Verify the fix by ID"
+        ],
+        "maps": [
+          "git-github"
+        ],
+        "body": [
+          "假设积压处理完成后，三个待核实申请都生成了工单。此时应有 113 张工单和 5 个拒收申请。逐一验证这三个申请各自只有一张工单，之前的 110 张仍存在。\n\n把输入批次、验证结果和变更版本一起保存。下一次相同问题出现时，团队就有可以比较的基准。",
+          "Suppose all three unresolved applications receive tickets once the backlog clears. Expect 113 tickets and five rejected applications. Check that each of the three has exactly one ticket and that the original 110 remain.\n\nStore the batch ID, evidence and change revision together. The team now has a baseline for the next investigation."
+        ]
+      },
+      {
+        "id": "handover",
+        "title": [
+          "请下一班独立复述",
+          "Run a handover drill"
+        ],
+        "maps": [
+          "technical-writer"
+        ],
+        "body": [
+          "给接班人一页说明，写清统计边界、如何按编号查询、何时升级和联系谁。让对方在没有提示的情况下处理一条新的模拟异常。\n\n记录对方停顿的步骤并改写说明。最终的验收标准是接班人能解释数字、定位证据，并知道什么时候应该停止操作。",
+          "Give the next operator a one-page guide with the reporting boundary, ID lookup, escalation trigger and contact. Ask them to handle a new synthetic exception without coaching.\n\nNotice where they pause and revise the instructions. The handover passes when they can explain the numbers, locate the evidence and tell when to stop."
+        ]
+      }
+    ]
+  }
+]

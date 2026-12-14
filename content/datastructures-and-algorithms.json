@@ -1,0 +1,93 @@
+{
+  "slug": "datastructures-and-algorithms",
+  "title": [
+    "数据结构与算法",
+    "Data Structures and Algorithms"
+  ],
+  "groups": [
+    {
+      "title": [
+        "顺序与查找",
+        "Order and lookup"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用队列模拟排队处理",
+            "Model first-in, first-out processing"
+          ],
+          "body": [
+            "甲、乙、丙依次入队，处理员每次从队首取走一个任务。取走甲后再加入丁，剩余顺序是乙、丙、丁。给每次操作画出队首和队尾，比较若改从末尾取出，最早等待的任务会怎样。",
+            "Tasks A, B and C enter a queue in order. A worker removes one task from the front at a time. After removing A and adding D, the order is B, C, D. Mark the front and back after each step and compare what happens to the oldest task if removal switches to the back."
+          ]
+        },
+        {
+          "title": [
+            "用散列表统计频次",
+            "Count frequencies with a hash table"
+          ],
+          "body": [
+            "遍历字符序列 `ABACA`，遇到新字符就建立计数，重复字符将计数加一。最后三项计数分别为三、一、一。即使两个键映射到同一存储桶，也要比较完整键，避免把不同字符的次数合并。",
+            "Scan `ABACA`, creating a counter for a new character and incrementing it on repeats. Final counts for A, B and C are 3, 1 and 1. Even if two keys map to the same bucket, compare the complete keys to avoid merging distinct counts."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "区间与复杂度",
+        "Intervals and complexity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用二分查找定位首个匹配值",
+            "Find the first match with binary search"
+          ],
+          "body": [
+            "在已排序数组一、三、三、七中查找第一个三。维护左闭右开的候选区间，中点值小于三就把左端移到中点之后，否则把右端收至中点。两端相遇时下标为一，再核对元素确实等于三。",
+            "Find the first 3 in the sorted array 1, 3, 3, 7. Maintain a half-open interval. If the middle value is below 3, advance the left end past the middle. Otherwise move the right end to the middle. The ends meet at index 1, where you verify equality."
+          ]
+        },
+        {
+          "title": [
+            "用前缀和加速区间求和",
+            "Speed up range sums with prefix sums"
+          ],
+          "body": [
+            "给数组四、二、五建立从零开始的前缀和表，依次是零、四、六、十一。求后两项的和只要用十一减四。若同一数组会被反复查询，预先做一次线性扫描即可让每次区间求和只用一次减法。",
+            "For the array 4, 2, 5, build prefix sums starting at zero to get 0, 4, 6, 11. The final two items sum to 11 minus 4. For repeated queries on an unchanged array, one linear preprocessing pass reduces each range sum to a single subtraction."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "图与路径",
+        "Graphs and paths"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "逐层寻找最少边数",
+            "Find paths with the fewest edges"
+          ],
+          "body": [
+            "图中甲连接乙和丙，乙与丙都连接丁。用广度优先搜索从甲出发，节点入队时就标记已发现。乙和丙到甲的距离都是一，丁的距离为二，即使有两条路径，丁也只需入队一次。",
+            "In a graph, A connects to B and C, and both connect to D. Run breadth-first search from A, marking vertices discovered when enqueued. B and C are one edge away and D is two away. Although two paths reach D, it enters the queue only once."
+          ]
+        },
+        {
+          "title": [
+            "按依赖关系安排任务",
+            "Order tasks by dependencies"
+          ],
+          "body": [
+            "生成报表前必须先清洗数据，清洗前要完成导入。把依赖画成从前置任务指向后续任务的有向边，反复取出入度为零的节点并删除它的出边。若仍有节点却无可选项，剩余图中存在环。",
+            "A report requires cleaned data, and cleaning requires import. Draw directed edges from prerequisites to dependent tasks. Repeatedly remove a zero-indegree vertex and its outgoing edges. If vertices remain but none can be chosen, the remaining graph contains a cycle."
+          ]
+        }
+      ]
+    }
+  ]
+}

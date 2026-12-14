@@ -1,0 +1,93 @@
+{
+  "slug": "data-engineer",
+  "title": [
+    "数据工程",
+    "Data Engineering"
+  ],
+  "groups": [
+    {
+      "title": [
+        "采集与契约",
+        "Ingestion and contracts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "记录事件时间和到达时间",
+            "Record event and arrival times"
+          ],
+          "body": [
+            "一笔交易在周一晚发生，周二早才进入数据仓库。按事件时间统计时它属于周一，按到达时间监测管道时它属于周二。在一张表中同时保留两列，计算两者差值就能观察数据延迟。",
+            "A transaction occurs Monday evening and reaches the warehouse Tuesday morning. Event-time reporting assigns it to Monday, while pipeline monitoring by arrival time places it on Tuesday. Retain both columns and subtract their timestamps to measure data delay."
+          ]
+        },
+        {
+          "title": [
+            "为字段变化设兼容规则",
+            "Define compatibility rules for schema changes"
+          ],
+          "body": [
+            "上游给订单新增可选备注时，旧记录可以让该列为空。若把金额单位从元换成分却沿用同一字段名，旧计算可能放大一百倍。给两种变化各写一条样本，核对下游读出的实际金额。",
+            "An optional order note can be null on older records. Changing amounts from yuan to fen under the same field name can inflate old calculations a hundredfold. Create a sample of each change and verify the monetary value interpreted downstream."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "转换与重跑",
+        "Transformation and reruns"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按唯一键合并增量",
+            "Merge increments by unique key"
+          ],
+          "body": [
+            "增量批次中包含订单一的新状态和订单二的首次记录。按订单编号匹配，已有记录只接受更高版本，新编号则插入。对同一批次连续执行两遍，核对行数、版本号和状态都与首次执行后一致。",
+            "An incremental batch contains an updated state for order 1 and the first record for order 2. Match by order ID, update only on a higher version and insert new IDs. Apply the batch twice and confirm that counts, versions and states match the first run."
+          ]
+        },
+        {
+          "title": [
+            "给迟到记录安排回算",
+            "Recompute for late arrivals"
+          ],
+          "body": [
+            "日报生成后又收到昨天的两笔交易，若只处理今天的分区，昨天的合计就会偏小。列出受影响的业务日期，分别重算对应分区。把修正前后的合计相减，确认差额正好等于这两笔金额。",
+            "Two transactions for yesterday arrive after the daily report runs. Processing only today's partition leaves yesterday understated. List affected business dates and recompute their partitions. Subtract the original total from the revised one and confirm that the difference matches the two transactions."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "质量与发布",
+        "Quality and publication"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用守恒关系验收转换",
+            "Validate transformations with balance checks"
+          ],
+          "body": [
+            "金额分摊到多个部门时，分摊后的总额应等于原金额。一百元均分三份，保留两位小数会差一分钱。指定一个部门接收尾差，检查三份合计仍是一百元，并记录尾差分配规则。",
+            "When allocating an amount across departments, the shares should add to the original. Splitting 100 yuan equally three ways to two decimal places leaves one fen unallocated. Assign the remainder to a designated department, verify the sum and record the rounding rule."
+          ]
+        },
+        {
+          "title": [
+            "让读者只看到完整批次",
+            "Publish complete batches to readers"
+          ],
+          "body": [
+            "先把新报表写入独立暂存区，完成行数和余额核对后，再原子切换当前批次指针。画出写到一半、校验失败和发布成功三个时刻，前两种情况下读者应继续看到上一份完整报表。",
+            "Write the new report to a separate staging area. After checking row counts and balances, switch the current batch pointer atomically. Sketch a partial write, a failed validation and a successful publish. Readers should continue seeing the prior complete report in the first two cases."
+          ]
+        }
+      ]
+    }
+  ]
+}

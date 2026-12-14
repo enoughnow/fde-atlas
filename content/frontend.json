@@ -1,0 +1,93 @@
+{
+  "slug": "frontend",
+  "title": [
+    "前端开发",
+    "Frontend Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "浏览器渲染",
+        "Browser rendering"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "找出布局跳动的来源",
+            "Locate a layout shift"
+          ],
+          "body": [
+            "商品图片加载完成后把下方价格推走，往往是页面起初没有为图片留出空间。给图片指定宽高比例，比较加载前后价格的纵坐标，确认慢速加载时页面也稳定。",
+            "A product image that pushes the price down after loading often lacked reserved space. Specify the image aspect ratio, then compare the price’s vertical position before and after loading. Check that the layout stays stable with a slow image."
+          ]
+        },
+        {
+          "title": [
+            "拆开布局读取与写入",
+            "Batch layout reads and writes"
+          ],
+          "body": [
+            "循环里改完一个元素的宽度就读取下一个元素的位置，浏览器可能被迫反复计算布局。先采集全部尺寸，再集中修改样式，对比两种顺序需要同步计算的次数。",
+            "Changing one element’s width and immediately reading the next element’s position can force repeated layout calculations. Collect the measurements first and then apply style changes together. Compare the number of synchronous calculations required by the two orders."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "交互状态",
+        "Interaction state"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让搜索结果跟随最新输入",
+            "Keep search results current"
+          ],
+          "body": [
+            "先输入短词再补全，较早的请求可能反而最后返回。给每次输入分配递增序号，只有最新序号能更新结果。手动按相反顺序完成两个模拟请求，核对屏幕内容。",
+            "A request for a short prefix can finish after the request for the completed word. Give each input a sequence number and allow only the latest one to update results. Resolve two simulated requests in reverse order and inspect the screen."
+          ]
+        },
+        {
+          "title": [
+            "区分空结果和加载失败",
+            "Separate empty results from errors"
+          ],
+          "body": [
+            "查询成功但没有匹配项时，用户可以调整条件。请求失败时则需要重试。用同一组筛选条件分别模拟空数组、超时和有数据三种结果，检查提示和可执行操作。",
+            "A successful query with no matches calls for changing filters, while a failed request calls for a retry. Simulate an empty array, a timeout and populated results with identical filters. Check the message and available action in each case."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "可用性验证",
+        "Usability checks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "保留可分享的筛选条件",
+            "Keep filters shareable"
+          ],
+          "body": [
+            "把查询词和页码放进地址参数，菜单展开状态留在页面内。复制查询地址后从空白窗口打开，检查筛选和分页是否复现，再用浏览器后退验证历史记录的粒度。",
+            "Put search terms and page number in the URL while keeping menu expansion local to the page. Open a copied URL in a fresh window and check the filters and pagination. Use Back to review which changes produced history entries."
+          ]
+        },
+        {
+          "title": [
+            "让错误信息可以定位",
+            "Make errors easy to locate"
+          ],
+          "body": [
+            "提交含多个错误的表单时，在顶部列出错误摘要，并将每一项关联到对应控件。只用键盘从摘要进入字段、修正并重新提交，记录焦点是否跳到意外的位置。",
+            "When a form has several errors, summarize them at the top and link each entry to its field. Use only the keyboard to move from the summary to a field, correct it and resubmit. Note any unexpected focus changes."
+          ]
+        }
+      ]
+    }
+  ]
+}

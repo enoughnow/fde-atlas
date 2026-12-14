@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+docs/index.html linguist-generated=true
+content/*.json linguist-documentation=true

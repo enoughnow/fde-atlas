@@ -1,0 +1,93 @@
+{
+  "slug": "api-security-best-practices",
+  "title": [
+    "API 安全实践",
+    "API Security Practices"
+  ],
+  "groups": [
+    {
+      "title": [
+        "身份与权限",
+        "Identity and permissions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "分开记录身份和操作范围",
+            "Record identity and action scope separately"
+          ],
+          "body": [
+            "身份验证说明请求者是谁，授权决定其可执行的操作。为仓管员和审核员各画一行，列出查看、编辑和批准三列。给两位用户标记已登录，再逐格核对实际工作需要的最小权限。",
+            "Authentication identifies the caller. Authorization determines permitted actions. Draw rows for a stock clerk and a reviewer with columns for viewing, editing and approving. Mark both users as signed in, then fill in only the permissions needed for their work."
+          ]
+        },
+        {
+          "title": [
+            "给授权判断补上资源归属",
+            "Include resource ownership in access decisions"
+          ],
+          "body": [
+            "一位主管可以批准本部门的单据。决策表需要同时列出用户角色、用户部门和单据所属部门。写出部门一致与不同的两条虚构记录，按规则核对，只有前一条符合批准条件。",
+            "A supervisor may approve documents in their own department. Include role, user department and document department in the decision table. Write two fictional entries with matching and different departments. Only the matching entry should qualify for approval."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据边界",
+        "Data boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "限定可写字段",
+            "Limit writable fields"
+          ],
+          "body": [
+            "资料编辑页只允许修改显示名称和语言偏好。给请求单独定义输入结构，再把允许修改的值逐一写入业务对象。画出保存前后的字段表，核对角色、创建时间和审批状态都没有变化。",
+            "A profile editor allows changes to display name and language preference. Define a separate request structure and copy each permitted field into the business object. Compare fields before and after saving to confirm that role, creation time and approval status stay unchanged."
+          ]
+        },
+        {
+          "title": [
+            "为列表设计最小返回集",
+            "Minimize collection responses"
+          ],
+          "body": [
+            "派送列表只需运单号、片区和配送状态。先画出这三列，再对照后台记录逐项选择输出字段。即使详情页另有联系方式，列表响应里也应省去，避免浏览器持有当前操作用不到的数据。",
+            "A delivery list needs only shipment ID, area and delivery status. Sketch these columns and map each to the stored record. Even if a separate detail view needs contact information, omit it from the list response so the browser receives only what this task requires."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "运维检查",
+        "Operational checks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让日志可追踪且少留内容",
+            "Trace requests with minimal logs"
+          ],
+          "body": [
+            "处理失败的订单时，可以用请求编号连接网关和业务日志，配合时间、状态和耗时定位故障。写两行模拟记录，用编号将它们配对，检查无需保存凭据或完整订单也能复原处理顺序。",
+            "For a failed order, correlate gateway and service logs with a request ID, timestamp, status and duration. Write two sample entries and match them by ID. Check that the processing sequence can be reconstructed without storing credentials or the full order."
+          ]
+        },
+        {
+          "title": [
+            "控制批量工作的资源消耗",
+            "Bound the cost of batch work"
+          ],
+          "body": [
+            "单个导出请求可能占用大量内存。给每批记录数和并行批次数分别设上限，估算两者乘积。每批最多五百条、同时三批时，处理中至多有一千五百条记录，另需计算缓冲区开销。",
+            "A single export can consume substantial memory. Cap both rows per batch and concurrent batches, then multiply the limits. At 500 rows per batch and three simultaneous batches, at most 1,500 rows are in progress. Account for buffer overhead separately."
+          ]
+        }
+      ]
+    }
+  ]
+}

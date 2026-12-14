@@ -1,0 +1,93 @@
+{
+  "slug": "backend",
+  "title": [
+    "后端开发",
+    "Backend Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "请求处理",
+        "Request handling"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把输入解析留在边界",
+            "Parse input at the boundary"
+          ],
+          "body": [
+            "表单中的数量常以字符串传入。先把它解析为整数，再检验是否大于零，最后交给计价函数。为“3”“3箱”和空字符串各写一个预期结果，确保带单位的文本不会被悄悄截成数字。",
+            "Form quantities often arrive as strings. Parse the entire value as an integer, check that it is positive, then pass it to pricing. Specify expected outcomes for “3”, “3 boxes” and an empty string. Text with units should never be silently truncated to a number."
+          ]
+        },
+        {
+          "title": [
+            "把业务判断做成可复算的函数",
+            "Make business decisions reproducible"
+          ],
+          "body": [
+            "订单是否逾期取决于到期时间和判定时刻。把两者作为参数传给函数，可让历史订单在不同日期重算时得到一致答案。约定严格晚于到期时间才算逾期，再测试恰好相等的边界。",
+            "Whether an order is overdue depends on the due time and the evaluation instant. Pass both into a function so the same historical decision can be reproduced on different days. Define overdue as strictly later than the due time and test equality explicitly."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "数据一致性",
+        "Data consistency"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "在同一事务中记账",
+            "Record related entries in one transaction"
+          ],
+          "body": [
+            "库位调拨要从甲库位扣五件，再给乙库位增加五件。把两次修改放入同一个数据库事务，假设第二步失败并回滚。检查两处库存都恢复原值，总库存也应保持不变。",
+            "A stock transfer removes five units from A and adds five to B. Wrap both changes in a single database transaction. Simulate failure of the second step and roll back. Check that both locations recover their initial balances and total stock remains unchanged."
+          ]
+        },
+        {
+          "title": [
+            "识别过期编辑",
+            "Detect stale edits"
+          ],
+          "body": [
+            "两名员工都打开了版本号为七的报价单。保存时要求当前版本仍为七，并在同一次更新中递增版本。第一人成功后，第二人的更新应影响零行，此时可以提示重新读取并合并修改。",
+            "Two employees open version 7 of a quote. Require version 7 at save time and increment the version in the same update. Once the first save succeeds, the second should affect zero rows. The second employee can then reload and merge changes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "后台任务",
+        "Background work"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把通知意图写入发件箱",
+            "Record notification intent in an outbox"
+          ],
+          "body": [
+            "确认订单和发送通知跨越两个系统。把订单状态与待发送记录一起提交，后台任务再投递通知。画出提交后立即断电的情形，重启时应仍能找到待发送记录，并用消息编号处理重复投递。",
+            "Order confirmation and notification delivery span two systems. Commit the order status and an outgoing message together, then let a worker deliver it. Sketch a power loss just after commit. The pending record should survive restart, and its ID should support duplicate handling."
+          ]
+        },
+        {
+          "title": [
+            "为重试安排截止时间",
+            "Set a retry deadline"
+          ],
+          "body": [
+            "配送服务短暂不可用时，可以逐渐拉长重试间隔。假设初次失败后分别等待一秒、两秒、四秒，忽略调用耗时，第三次重试发生在第七秒。若任务只剩五秒，就应取消最后一次尝试。",
+            "When a delivery service is briefly unavailable, increase retry delays gradually. Waiting 1, 2 and 4 seconds after the first failure puts the third retry at second 7, ignoring call duration. With only 5 seconds left, omit that final attempt."
+          ]
+        }
+      ]
+    }
+  ]
+}

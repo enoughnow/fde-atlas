@@ -1,0 +1,93 @@
+{
+  "slug": "scala",
+  "title": [
+    "Scala 编程",
+    "Scala Programming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "不可变数据",
+        "Immutable data"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用副本表达状态变化",
+            "Expressing changes with copies"
+          ],
+          "body": [
+            "用样例类 `Order` 保存编号和状态，通过 `copy` 仅更新状态字段。并排打印修改前后的对象，检查编号不变。若成员是可变集合，再检查修改集合是否也会影响旧对象。",
+            "Represent an ID and state with an `Order` case class. Use `copy` to change only the state. Print both objects and verify the ID is unchanged. If a field contains a mutable collection, check whether mutating it also affects the older object."
+          ]
+        },
+        {
+          "title": [
+            "用穷尽匹配处理状态",
+            "Handling states exhaustively"
+          ],
+          "body": [
+            "把待处理、已完成和退回建模为密封特质的三种实现。用模式匹配计算下一步操作，暂时略去退回分支并检查编译警告。补回该分支后用三个输入验证结果。",
+            "Model pending, completed and returned as three implementations of a sealed trait. Match on the state to choose the next action. Omit the returned branch and inspect the compiler warning. Restore it and test all three inputs."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "集合变换",
+        "Collection transformations"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "展平一对多的明细",
+            "Flattening order lines"
+          ],
+          "body": [
+            "准备两个订单，各有两条和三条明细。分别使用 `map` 和 `flatMap` 取得明细，比较外层集合的长度。展平之前给每条明细附上订单编号，确保仍能按来源分组。",
+            "Prepare two orders with two and three lines. Extract lines using `map` and `flatMap` and compare outer collection lengths. Attach the order ID to each line before flattening so the results can still be grouped by origin."
+          ]
+        },
+        {
+          "title": [
+            "用折叠同时维护两个指标",
+            "Tracking two metrics with a fold"
+          ],
+          "body": [
+            "让 `foldLeft` 的累加器保存总额和条数，从 `(0L,0)` 开始逐笔更新。输入空列表和三笔交易，分别检查结果。计算平均值前单独处理零条记录，避免除零。",
+            "Use a `foldLeft` accumulator holding total and count. Start from `(0L,0)` and update it per transaction. Check the results for an empty list and three transactions. Handle a zero count before computing the mean to avoid division by zero."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "缺失与失败",
+        "Absence and failure"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "串联可选字段",
+            "Composing optional fields"
+          ],
+          "body": [
+            "用 `Map.get` 查询门店，再查询该门店的可选地址。用 `flatMap` 把两个查找串联起来，分别测试门店不存在和地址为空。若需要区分这两个原因，记录在哪一步丢失了信息。",
+            "Look up a store with `Map.get` and then its optional address. Chain the lookups with `flatMap`. Test both a missing store and a missing address. If callers need to distinguish these outcomes, identify where the information disappears."
+          ]
+        },
+        {
+          "title": [
+            "给校验失败命名",
+            "Naming validation failures"
+          ],
+          "body": [
+            "定义一个返回 `Either[String,Int]` 的数量校验函数。把格式错误和超出范围分别放入带不同说明的 `Left`，有效值放入 `Right`。验证只有成功分支会执行后续的倍增操作。",
+            "Define quantity validation returning `Either[String,Int]`. Use distinct `Left` messages for malformed and out-of-range inputs and a `Right` for valid values. Verify that a subsequent doubling operation runs only on successful results."
+          ]
+        }
+      ]
+    }
+  ]
+}

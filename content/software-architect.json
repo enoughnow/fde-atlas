@@ -1,0 +1,93 @@
+{
+  "slug": "software-architect",
+  "title": [
+    "软件架构师实践",
+    "Software Architect Practice"
+  ],
+  "groups": [
+    {
+      "title": [
+        "质量目标",
+        "Quality targets"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把“快”写成验收条件",
+            "Making speed measurable"
+          ],
+          "body": [
+            "给查询服务约定“在每秒 30 次请求下，至少 95% 在 200 毫秒内完成”。拿 100 条模拟耗时排序，数出超时的条数。再注明测量从客户端还是服务端开始，避免比较不同口径。",
+            "Define a target of at least 95% of queries completing within 200 milliseconds at 30 requests per second. Sort 100 mock durations and count misses. State whether timing starts at the client or server so measurements are comparable."
+          ]
+        },
+        {
+          "title": [
+            "区分恢复时间和数据损失",
+            "Separating downtime from data loss"
+          ],
+          "body": [
+            "系统十点中断，十点二十分恢复，最新可用数据停在九点五十五分。画出时间轴，分别标出二十分钟停机和五分钟数据缺口。对照事先约定的恢复目标判断哪项未达标。",
+            "A system fails at 10:00 and returns at 10:20 with data through 09:55. Draw a timeline showing 20 minutes of downtime and a five-minute data gap. Compare each interval with its agreed recovery objective to identify any miss."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "方案取舍",
+        "Design trade-offs"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "确定谁拥有一条业务规则",
+            "Assigning ownership of a rule"
+          ],
+          "body": [
+            "列出下单、开票和退款三个流程中计算折扣的位置。把折扣规则改变一次，统计需要同步改动的地方。为规则指定维护方，同时明确历史订单应读取原始折扣还是按新规则计算。",
+            "List where checkout, invoicing and refund flows calculate discounts. Change the rule on paper and count the places that must change together. Assign an owner and specify whether historical orders keep original discounts or use the revised rule."
+          ]
+        },
+        {
+          "title": [
+            "用具体负载比较两种设计",
+            "Comparing designs under a fixed load"
+          ],
+          "body": [
+            "比较同步生成报表和排队异步生成时，固定每份耗时两秒、同时到达十份、仅有两个工作进程。画出完成时间，比较调用方等待与后台积压，说明排队对总计算量的影响。",
+            "Compare synchronous and queued report generation for ten simultaneous reports, two seconds each and two workers. Sketch completion times and compare caller wait with backlog. Explain whether queueing changes the total computation required."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "决策与演进",
+        "Decisions and evolution"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "记录能推翻决策的条件",
+            "Recording when to revisit a decision"
+          ],
+          "body": [
+            "为“暂用单库”写一份架构决策记录，列出已知负载、被放弃的方案和代价。补上触发复评的具体条件，例如连续三次压测超出延迟预算，再检查这些条件能否从现有指标判断。",
+            "Document a decision to start with one database. Include current load, rejected options and costs. Add a review trigger such as three consecutive load tests exceeding the latency budget and check whether available metrics can detect it."
+          ]
+        },
+        {
+          "title": [
+            "安排可回退的字段迁移",
+            "Planning a reversible field migration"
+          ],
+          "body": [
+            "把一个地址字段拆成省市两列，先增加新字段，再让新旧读写逻辑短期共存。列出回填、核对、切换读取和停用旧字段的顺序。逐步模拟回退，指出哪一步之后旧程序会丢失信息。",
+            "Split an address field into province and city. Add the columns first and let old and new behavior coexist temporarily. Sequence backfill, verification, read switching and old-field retirement. Simulate rollback at each stage and identify when older code would lose information."
+          ]
+        }
+      ]
+    }
+  ]
+}

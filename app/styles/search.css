@@ -1,0 +1,152 @@
+[hidden] {
+  display: none !important;
+}
+#catalog,
+.backup {
+  color: var(--ink);
+  width: min(750px, 95%);
+  padding: 0;
+  border: 1px solid #dce3ef;
+  border-radius: 18px;
+  box-shadow: 0 12px 54px #18254033;
+}
+#catalog {
+  max-height: min(790px, 91dvh);
+}
+#catalog .query-box {
+  border: 0;
+  padding-bottom: 10px;
+}
+#refine {
+  padding: 0 22px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#refine select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  font-size: 14px;
+  border: 1px solid #dae2ed;
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+}
+#refine label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 5px;
+}
+#hit-count {
+  padding: 10px 22px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+#results {
+  min-height: 110px;
+}
+#results .hit-group + .hit-group {
+  border-top: 1px solid #edf1f7;
+}
+.hit-group details {
+  font-size: 13px;
+  color: var(--blue);
+  padding: 0 14px 10px;
+}
+.hit-group summary {
+  cursor: pointer;
+}
+.hit-group details button {
+  display: block;
+  margin: 8px 0;
+  text-align: left;
+}
+#results .result strong {
+  font-weight: 620;
+}
+.hit-route,
+.hit-line,
+.hit-status {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.hit-status {
+  color: var(--green);
+}
+.hit-line {
+  font-size: 14px;
+  color: #3e536b;
+}
+#results mark {
+  background: #ffe78b;
+  color: var(--ink);
+  border-radius: 3px;
+}
+.focus-node {
+  outline: 4px solid var(--blue);
+  outline-offset: 4px;
+}
+.backup {
+  width: min(510px, 95%);
+}
+.backup::backdrop {
+  background: #12244a5c;
+}
+.backup-main {
+  display: grid;
+  gap: 16px;
+  padding: 6px 22px 22px;
+}
+.backup-main input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+}
+.backup-main p {
+  line-height: 1.6;
+  font-size: 14px;
+  color: var(--muted);
+}
+.strong-action {
+  color: white;
+  background: #214d9b;
+  border-radius: 9px;
+  font-weight: 600;
+  padding: 11px 16px;
+}
+#results .strong-action {
+  display: block;
+  margin: auto;
+}
+@media (max-width: 530px) {
+  #refine label {
+    flex-basis: 100%;
+  }
+  #refine select {
+    font-size: 13px;
+  }
+  #catalog .query-box,
+  #refine {
+    padding-inline: 13px;
+  }
+  #catalog .catalog-header {
+    padding: 10px 12px;
+  }
+  #results {
+    padding-inline: 5px;
+  }
+  #results .caption {
+    max-width: 22%;
+  }
+  #hit-count {
+    padding: 9px 13px;
+  }
+}

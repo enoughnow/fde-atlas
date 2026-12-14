@@ -1,0 +1,93 @@
+{
+  "slug": "ai-engineer",
+  "title": [
+    "AI 工程",
+    "AI Engineering"
+  ],
+  "groups": [
+    {
+      "title": [
+        "输入与输出",
+        "Inputs and outputs"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "规定缺失值的表达方式",
+            "Specify how to represent missing values"
+          ],
+          "body": [
+            "让模型从收据提取税额时，明确约定未列税额用 `null`，明确免税才填零。分别写一张只列总额的收据和一张注明免税的收据，检查下游统计能否区分未知金额和零金额。",
+            "When extracting tax from receipts, use `null` for an unlisted tax amount and zero for an explicit exemption. Draft one receipt with only a total and another marked tax-exempt. Check whether downstream reports distinguish unknown tax from zero tax."
+          ]
+        },
+        {
+          "title": [
+            "留出输出空间",
+            "Reserve room for output"
+          ],
+          "body": [
+            "上下文窗口要同时容纳指令、输入和生成内容。假设总预算为八千个词元，指令占五百，预留输出一千五百，资料最多可用六千。再加入工具描述时，要从同一预算中扣除。",
+            "The context window holds instructions, input and generated content. With a budget of 8,000 tokens, 500 for instructions and 1,500 reserved for output, documents can use at most 6,000. Deduct any tool descriptions from that same budget."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "检索与引用",
+        "Retrieval and citations"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按语义边界切分资料",
+            "Split documents at meaningful boundaries"
+          ],
+          "body": [
+            "维修手册的例外条款常常紧跟操作步骤。把一页手册按固定字数和按小节各切一次，检查“适用范围”和“例外”能否一同检索到。给每段保留章节路径，便于补回上文。",
+            "Exceptions in a maintenance manual often follow a procedure. Split a page twice, first by character count and then by section. Check whether scope and exceptions can be retrieved together. Keep the section path with each chunk to recover surrounding context."
+          ]
+        },
+        {
+          "title": [
+            "分开评估检索与回答",
+            "Evaluate retrieval and answers separately"
+          ],
+          "body": [
+            "一份报销规定把住宿上限定为四百元。若候选片段里没有这条规定，先查检索过程。若已有原句却答成五百元，再查生成环节。为两种情况各做一张测试卡，分别记录证据命中和答案正确性。",
+            "An expense policy caps lodging at 400 yuan. If no retrieved passage contains the rule, inspect retrieval first. If the passage is present but the answer says 500, inspect generation. Make a test card for each case and score evidence retrieval and answer correctness separately."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "上线验收",
+        "Release checks"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "测量首字与完成时间",
+            "Measure first output and completion"
+          ],
+          "body": [
+            "流式输出可以让用户更早看到文字，但完整响应仍需等待生成结束。记录发出请求、收到首个词元和收到末尾三个时刻。若分别为零、二、九秒，首个词元延迟为两秒，后续生成花七秒。",
+            "Streaming lets users see text sooner, though the full response still takes time. Record when the request starts, when the first token arrives and when output ends. At 0, 2 and 9 seconds, time to first token is 2 seconds and subsequent generation takes 7 seconds."
+          ]
+        },
+        {
+          "title": [
+            "用固定样本检查退步",
+            "Catch regressions with fixed examples"
+          ],
+          "body": [
+            "把易混单位、缺失数字和跨页表格分别做成验收样本。每次更换提示词时，保留同一份输入、参考值和判分规则。逐条对比新旧结果，单独列出从正确变为错误的样本。",
+            "Make acceptance cases for confusing units, missing numbers and tables spanning pages. Keep the inputs, reference values and scoring rules fixed when changing a prompt. Compare results case by case and list the examples that changed from correct to incorrect."
+          ]
+        }
+      ]
+    }
+  ]
+}

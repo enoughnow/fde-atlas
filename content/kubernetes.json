@@ -1,0 +1,93 @@
+{
+  "slug": "kubernetes",
+  "title": [
+    "Kubernetes 集群",
+    "Kubernetes"
+  ],
+  "groups": [
+    {
+      "title": [
+        "声明与调度",
+        "Desired state & scheduling"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "跟踪副本数收敛",
+            "Trace replica reconciliation"
+          ],
+          "body": [
+            "设工作负载期望三个副本，其中一个实例丢失。画出控制器发现差异、创建替代 Pod、调度和就绪的过程，并分别记录每一步已创建的数量与真正能接收请求的数量。",
+            "Set a workload’s desired replica count to three and remove one instance in a diagram. Trace the controller detecting the gap, creating a replacement Pod, scheduling and readiness. At each step count created instances separately from those ready for traffic."
+          ]
+        },
+        {
+          "title": [
+            "按资源请求安排位置",
+            "Place workloads by resource requests"
+          ],
+          "body": [
+            "两台节点各剩一核可分配处理器，请求一点五核的 Pod 不能把两台的余量拼起来用。把请求改成两个各需零点七五核的独立副本，在纸上重新安排位置。",
+            "Two nodes each have one unallocated CPU core. A Pod requesting 1.5 cores cannot combine the spare capacity of both. Replace it on paper with two independent replicas requesting 0.75 cores each and work out a feasible placement."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "服务与探针",
+        "Services & probes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从选择器找到后端",
+            "Match a selector to backends"
+          ],
+          "body": [
+            "给三个 Pod 分别标注应用名和环境标签，服务选择器同时要求应用名与生产环境匹配。先列出标签匹配项，再排除未就绪实例，检查一次拼写差异如何造成后端为空。",
+            "Label three Pods by application and environment. Give a Service a selector requiring both the application name and production environment. List matches, then exclude unready instances under normal routing. Check how a spelling difference can leave no backends."
+          ]
+        },
+        {
+          "title": [
+            "让探针各司其职",
+            "Give probes distinct duties"
+          ],
+          "body": [
+            "应用启动时需要加载索引，期间暂时不能服务。用启动探针保护初始化阶段，用就绪探针控制接流量的时机，再检查存活探针是否会因外部依赖短暂故障而反复重启应用。",
+            "An application loads an index before it can serve traffic. Use a startup probe to protect initialization and a readiness probe to control traffic admission. Check whether the liveness probe would restart the app repeatedly during a brief dependency outage."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "滚动更新",
+        "Rolling updates"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "手算替换过程中的容量",
+            "Calculate rollout capacity"
+          ],
+          "body": [
+            "四个期望副本设置 `maxUnavailable` 为一、`maxSurge` 为一。先假定旧副本能及时退出，在表中逐轮记录新旧副本与就绪数，检查更新期间是否至少保留三个可用副本。",
+            "For four desired replicas, set `maxUnavailable` and `maxSurge` to one each. Assume old replicas terminate promptly. Tabulate old, new and ready counts for each round and check that at least three replicas remain available throughout the rollout."
+          ]
+        },
+        {
+          "title": [
+            "定位卡住的更新",
+            "Diagnose a stalled rollout"
+          ],
+          "body": [
+            "新副本已经创建但就绪数不再增加时，依次核对调度结果、容器启动记录和探针状态。给三条模拟事件标出发生阶段，区分资源不足、配置缺失和服务尚未就绪。",
+            "When new replicas exist but readiness stops increasing, check scheduling outcomes, container startup records and probe status in order. Assign three sample events to their stages. Distinguish insufficient resources, missing configuration and a service still warming up."
+          ]
+        }
+      ]
+    }
+  ]
+}

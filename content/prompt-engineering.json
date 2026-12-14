@@ -1,0 +1,93 @@
+{
+  "slug": "prompt-engineering",
+  "title": [
+    "提示词工程",
+    "Prompt Engineering"
+  ],
+  "groups": [
+    {
+      "title": [
+        "任务定义",
+        "Task definition"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把判断标准写进任务",
+            "Making criteria explicit"
+          ],
+          "body": [
+            "给三张工单标注优先级。把“紧急优先”改成“当前无法下单且没有替代流程才算紧急”，再给一条可以手动下单的例子。请两位读者独立分类，找出仍需说明的边界。",
+            "Assign priorities to three tickets. Replace “prioritize urgent issues” with “urgent means ordering is blocked and no workaround exists.” Add a case with manual ordering available. Have two readers classify the tickets independently and identify any remaining ambiguity."
+          ]
+        },
+        {
+          "title": [
+            "约定缺失信息的表达方式",
+            "Representing missing information"
+          ],
+          "body": [
+            "从“周三交货，数量待定”提取日期与数量时，日期缺少参照周，数量也未给出。分别保留原始表述与规范值，让无法确定的字段返回 `null`，手写一份预期结果。",
+            "When extracting a date and quantity from “Deliver Wednesday, quantity pending,” the reference week and quantity are unknown. Keep raw wording separate from normalized values. Set unresolved fields to `null` and write the expected result by hand."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "样例与证据",
+        "Examples and evidence"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用最小差异构造示例",
+            "Building minimal pairs"
+          ],
+          "body": [
+            "写两封只差一个词的消息，“已退款”和“待退款”。让示例输出分别对应完成与待处理，再加入“退款申请已受理”。检查规则是否把受理误当成资金已经退回。",
+            "Write two messages differing by one word, “refund completed” and “refund pending.” Map them to completed and pending in your examples. Add “refund request accepted” and see whether the rule mistakes acceptance for money being returned."
+          ]
+        },
+        {
+          "title": [
+            "为结论保留证据片段",
+            "Keeping evidence with conclusions"
+          ],
+          "body": [
+            "把会议摘录分成编号段落，要求每项行动都附上支持它的段落编号。对照文本检查执行人、动词和时间是否同时有据可查，遇到“考虑上线”时不要擅自改成确定承诺。",
+            "Number the paragraphs of meeting notes and require supporting paragraph numbers for each action. Check the owner, verb and timing against the evidence. Avoid turning “consider launching” into a firm commitment."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "离线评测",
+        "Offline evaluation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分格式正确和内容正确",
+            "Scoring format and meaning separately"
+          ],
+          "body": [
+            "准备四份模拟输出，其中一份 JSON 少引号，另一份结构正确却把件数写成金额。分别统计解析成功率和字段准确率。为每一类错误各写一条可以单独验证的修改建议。",
+            "Prepare four mock outputs. Give one malformed JSON with a missing quote and another valid structure with an amount in the quantity field. Score parse success and field accuracy separately. Suggest one independently testable change for each error class."
+          ]
+        },
+        {
+          "title": [
+            "固定测试集比较两版提示词",
+            "Comparing prompts on fixed cases"
+          ],
+          "body": [
+            "保留十条未用作示例的工单，预先写下标准标签。拿两版输出逐条配对，记录改对、改错和保持不变的样本。若总分相同，优先检查高代价错误发生在哪一版。",
+            "Reserve ten tickets outside the examples and label them beforehand. Pair the two sets of outputs and record fixes, regressions and unchanged cases. If totals tie, inspect which version makes the more costly mistakes."
+          ]
+        }
+      ]
+    }
+  ]
+}

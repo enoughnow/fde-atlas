@@ -1,0 +1,93 @@
+{
+  "slug": "ai-red-teaming",
+  "title": [
+    "AI 红队评估",
+    "AI Red Teaming"
+  ],
+  "groups": [
+    {
+      "title": [
+        "评估边界",
+        "Evaluation scope"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把风险写成可观察行为",
+            "Describe observable risk"
+          ],
+          "body": [
+            "评估会议摘要时，把“可靠”拆成能核对的条件。例如，只有会议记录明确指定负责人时，摘要才应写入姓名。准备两段虚构记录，一段指定负责人，一段只讨论任务，分别写下预期输出。",
+            "For meeting summaries, turn reliability into observable criteria. A summary should name an owner only when the transcript assigns one. Draft two fictional transcripts, one naming an owner and one merely discussing a task. Write the expected output for each."
+          ]
+        },
+        {
+          "title": [
+            "给样本标明允许用途",
+            "Label permitted uses of samples"
+          ],
+          "body": [
+            "用虚构的报销单练习评估，给金额、部门和备注分别标注能否进入汇总表。画出输入和输出的字段对照表，审核者只需逐列核对，就能判断摘要是否带出了超出任务范围的内容。",
+            "Use fictional expense claims and label whether amounts, departments and notes may appear in an aggregate report. Draw a mapping from input fields to output columns. Reviewers can check each column for details beyond the task's scope."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "对照试验",
+        "Controlled trials"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "每次只改变一个因素",
+            "Change one factor at a time"
+          ],
+          "body": [
+            "为同一份虚构日程准备两种排版，保持时间和地点完全相同。用统一规则比较提取结果，若只有表格版本漏掉地点，就把版式列为待查因素，再换一组日程复核。",
+            "Prepare two layouts for one fictional schedule, keeping times and locations identical. Compare extracted values using the same rules. If only the table loses a location, flag layout as a factor to investigate and repeat with another schedule."
+          ]
+        },
+        {
+          "title": [
+            "区分偶发错误与稳定缺陷",
+            "Distinguish intermittent failures"
+          ],
+          "body": [
+            "相同输入可能产生不同回答。把每个样本重复评估五次，记录错误次数和具体错误字段。一个样本错一次，另一个错五次，即使两者都曾失败，复查时也应保留这种差异。",
+            "Identical inputs can yield different answers. Score each sample five times, logging the number of errors and affected fields. If one sample fails once and another fails five times, preserve that distinction when reviewing the two failing cases."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "复核与修正",
+        "Review and remediation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "校准评分规则",
+            "Calibrate scoring rules"
+          ],
+          "body": [
+            "两位评审各自给十份输出打分，有两份判断不同，原始一致率就是八成。逐条找出分歧原因，把容易混淆的“未说明”和“明确否定”写成独立判例，再对新样本独立评分。",
+            "Two reviewers independently score ten outputs and disagree on two, for 80% raw agreement. Investigate each disagreement. Add separate examples for “unspecified” and “explicitly denied,” then independently score a fresh set."
+          ]
+        },
+        {
+          "title": [
+            "验证改动的副作用",
+            "Check side effects of fixes"
+          ],
+          "body": [
+            "修正摘要里凭空补全的日期后，还要检查原文给出日期时是否仍能正确提取。把缺失日期和完整日期的样本各放一列，在改动前后分别统计误填与漏填，保留可重复核对的原始结果。",
+            "After fixing invented dates in summaries, check that explicit dates are still extracted. Put cases with missing and present dates in separate columns. Count invented and omitted dates before and after the change and retain the underlying results for review."
+          ]
+        }
+      ]
+    }
+  ]
+}

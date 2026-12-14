@@ -1,0 +1,93 @@
+{
+  "slug": "react-native",
+  "title": [
+    "React Native 移动开发",
+    "React Native Development"
+  ],
+  "groups": [
+    {
+      "title": [
+        "触屏布局",
+        "Touch layouts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较主轴与交叉轴",
+            "Comparing layout axes"
+          ],
+          "body": [
+            "在固定尺寸的 `View` 中放三个色块，先沿列排列，再把 `flexDirection` 改成 `row`。保留相同的 `justifyContent` 和 `alignItems`，画出各色块的预期位置，再和模拟器截图核对。",
+            "Place three colored blocks in a fixed-size `View`. Start with a column, then set `flexDirection` to `row`. Keep `justifyContent` and `alignItems` unchanged. Sketch the expected positions and compare them with an emulator screenshot."
+          ]
+        },
+        {
+          "title": [
+            "给短标签留出点击空间",
+            "Giving short labels enough touch space"
+          ],
+          "body": [
+            "在本地页面放两个相邻的 `Pressable`，为短文字增加内边距，给图标补充无障碍标签。放大系统文字，检查标签有没有被截断，再点按边缘确认触发的是预期控件。",
+            "Place two neighboring `Pressable` controls on a local screen. Add padding around short text and an accessibility label for an icon. Enlarge system text to check clipping, then tap the edges to confirm the intended control activates."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "移动列表",
+        "Mobile lists"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把选择状态放在行外",
+            "Keeping selection outside a row"
+          ],
+          "body": [
+            "`FlatList` 可能卸载远离视口的行。用列表上层的编号集合保存勾选结果，在更新时创建新集合并通过 `extraData` 通知列表。选中第一项，滚到底部再返回，核对勾选状态。",
+            "`FlatList` can unmount rows far from the viewport. Store selected IDs above the list, create a new set on updates and pass it as `extraData`. Select the first item, scroll to the bottom and return to check the selection."
+          ]
+        },
+        {
+          "title": [
+            "计算固定行的滚动偏移",
+            "Calculating offsets for fixed rows"
+          ],
+          "body": [
+            "每行高 48、分隔线高 2 时，第十行之前共有九行，起始偏移为 450。把实际间距计入 `getItemLayout`，在无页眉的列表中定位到下标 9，再故意省略分隔线比较误差。",
+            "With 48-unit rows and 2-unit separators, nine rows precede the tenth and its offset is 450. Include the gaps in `getItemLayout` and scroll to index 9 in a headerless list. Omit separators on purpose to measure the error."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "生命周期",
+        "App lifecycle"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "进入后台时暂停刷新",
+            "Pausing refresh in the background"
+          ],
+          "body": [
+            "用 `AppState` 监听应用状态，在页面可见且应用处于活跃状态时才启动刷新。用本地计数代替网络请求，反复切换前后台，检查回到前台后是否创建了重复定时器。",
+            "Track application state with `AppState` and start refreshing only while the screen is visible and the app is active. Replace network requests with a local counter. Switch in and out of the background repeatedly and check for duplicate timers on return."
+          ]
+        },
+        {
+          "title": [
+            "保留离线编辑的意图",
+            "Preserving offline edits"
+          ],
+          "body": [
+            "用一份本地队列表记录离线改动，每项包含记录编号、基础版本与新值。模拟恢复连接时服务端版本已变化，先显示冲突再选择保留哪一方。重放队列，确认已确认的修改不会再次提交。",
+            "Model offline edits as a local queue containing a record ID, base version and new value. Simulate reconnection after the server version changes. Surface the conflict before choosing a value. Replay the queue to ensure acknowledged changes are not submitted again."
+          ]
+        }
+      ]
+    }
+  ]
+}

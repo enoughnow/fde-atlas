@@ -1,0 +1,93 @@
+{
+  "slug": "design-system",
+  "title": [
+    "设计系统",
+    "Design Systems"
+  ],
+  "groups": [
+    {
+      "title": [
+        "界面决策",
+        "Interface decisions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "从差异找规则",
+            "Find rules in variations"
+          ],
+          "body": [
+            "把订单页和退款页的按钮画在一起，标注用途、尺寸和颜色。若两个主按钮只差两像素，先问这种差异是否表示操作优先级，再决定保留几种尺寸。",
+            "Sketch the buttons on an order screen and a refund screen side by side. Label each with its purpose, size and color. If two primary buttons differ by two pixels, ask whether that difference conveys priority before keeping both sizes."
+          ]
+        },
+        {
+          "title": [
+            "用语义命名颜色",
+            "Name colors by intent"
+          ],
+          "body": [
+            "把蓝色样本记作 `blue-600`，再让 `action-primary` 引用它。试着把主操作改成绿色，检查信息提示是否仍为蓝色，找出那些本应独立变化却共用了名称的地方。",
+            "Name a blue swatch `blue-600` and have `action-primary` reference it. Change the primary action to green and check whether informational notices stay blue. This reveals where two roles that should change independently share a name."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "组件行为",
+        "Component behavior"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "画出保存按钮的状态",
+            "Map save button states"
+          ],
+          "body": [
+            "保存请求发出后，按钮显示进度并阻止重复提交。给状态图加上超时分支，演练连续点击两次再超时的情况，确认用户可以重试且表单内容仍在。",
+            "While a save request is pending, the button shows progress and blocks repeat submissions. Add a timeout branch to the state diagram. Walk through two clicks and a timeout, then verify that the user can retry without losing the form."
+          ]
+        },
+        {
+          "title": [
+            "给键盘留出路径",
+            "Plan a keyboard route"
+          ],
+          "body": [
+            "用键盘打开确认对话框，记录焦点落点。按 Tab 键应在模态框内循环，取消后焦点应回到触发按钮。若按钮随操作消失，就指定一个仍然可见的后续操作。",
+            "Open a confirmation dialog using the keyboard and record where focus lands. Tab should cycle inside the modal, and cancellation should restore focus to the trigger. If the action removes the trigger, choose a visible next step for focus."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "变更验收",
+        "Reviewing changes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把极端内容放进样例",
+            "Test extreme content"
+          ],
+          "body": [
+            "给同一张卡片填入空标题、很长的单词和两行中文，分别画出窄屏效果。标出允许换行的位置，再看操作按钮是否仍能触达，避免只用短占位符验收。",
+            "Give one card a missing title, a very long word and two lines of Chinese in turn. Sketch each on a narrow screen. Mark where wrapping is allowed and check that actions remain reachable, a problem short placeholders can hide."
+          ]
+        },
+        {
+          "title": [
+            "追踪共享样式的影响",
+            "Trace a shared style change"
+          ],
+          "body": [
+            "将列表行高从四十改为四十八像素，分别计算四百像素视口能放下多少整行。把结果写进变更记录，并列出需要同步调整滚动定位逻辑的虚拟列表。",
+            "Raise row height from 40 to 48 pixels and calculate how many full rows fit in a 400-pixel viewport before and after. Record the difference and identify virtualized lists whose scroll positioning also depends on row height."
+          ]
+        }
+      ]
+    }
+  ]
+}

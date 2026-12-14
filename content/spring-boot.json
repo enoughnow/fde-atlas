@@ -1,0 +1,93 @@
+{
+  "slug": "spring-boot",
+  "title": [
+    "Spring Boot 服务开发",
+    "Spring Boot Services"
+  ],
+  "groups": [
+    {
+      "title": [
+        "组件与配置",
+        "Components and configuration"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用构造器说明必要依赖",
+            "Expressing dependencies through constructors"
+          ],
+          "body": [
+            "让订单服务的构造器接收一个库存接口，把实际实现交给 Spring 装配。单元测试中直接传入固定返回五件的实现，分别请求四件和六件，验证无需启动应用也能检查库存逻辑。",
+            "Give the order service a constructor accepting an inventory interface and let Spring wire the implementation. Pass a stub returning five units directly in a unit test. Request four and six units and verify stock logic without starting the application."
+          ]
+        },
+        {
+          "title": [
+            "集中校验配置值",
+            "Validating configuration together"
+          ],
+          "body": [
+            "用 `@ConfigurationProperties` 将重试次数与等待时长绑定到同一对象。在具备校验依赖的练习工程中启用 `@Validated` 并限制次数非负。传入负值，查看启动信息能否定位配置项。",
+            "Bind retry count and wait duration to one object with `@ConfigurationProperties`. In a practice project with validation support, enable `@Validated` and constrain the count to nonnegative values. Supply a negative count and locate the offending setting in startup diagnostics."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "请求处理",
+        "Request handling"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分参数转换与业务拒绝",
+            "Distinguishing conversion and business rejection"
+          ],
+          "body": [
+            "为数量参数声明整数类型，让控制器把有效整数传给服务。分别发送文本、负数和正数，记录请求在哪一层结束。对比参数无法转换与库存规则拒绝的情况，给出清晰的错误响应。",
+            "Declare an integer quantity parameter and pass valid integers from the controller to the service. Send text, a negative value and a positive value. Record where each request stops and distinguish conversion errors from stock rule failures in the responses."
+          ]
+        },
+        {
+          "title": [
+            "让返回模型独立于实体",
+            "Separating response models from entities"
+          ],
+          "body": [
+            "给订单实体增加一个内部核算字段，响应对象只选取编号和公开金额。用 `MockMvc` 调用本地控制器，断言需要的字段存在、内部字段缺席，再改动实体确认响应契约保持稳定。",
+            "Add an internal accounting field to an order entity and select only the ID and public amount for the response. Use `MockMvc` to assert that required fields are present and the internal one is absent. Change the entity and confirm the response contract remains stable."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "事务与验证",
+        "Transactions and verification"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "验证事务代理的调用边界",
+            "Testing the transactional proxy boundary"
+          ],
+          "body": [
+            "把两次写入放进一个公开的 `@Transactional` 方法，在第二次写入前抛出运行时异常。通过注入的服务从外部调用，在事务外检查两张表。对比同一对象内部直接调用时代理是否参与。",
+            "Put two writes in a public `@Transactional` method and raise a runtime exception before the second. Call the injected service externally and inspect both tables outside the transaction. Compare with a direct call inside the same object to see whether the proxy participates."
+          ]
+        },
+        {
+          "title": [
+            "给持久层测试增加真实读取",
+            "Reading persisted data back in tests"
+          ],
+          "body": [
+            "在 JPA 测试中保存订单，调用 `flush` 让待写语句发往数据库，再用 `clear` 清空持久化上下文。按编号重新读取，核对小数精度和空值映射，避免只检查内存中的对象。",
+            "Save an order in a JPA test, call `flush` to send pending statements to the database and `clear` to clear the persistence context. Reload by ID and verify decimal precision and null mapping instead of inspecting only the in-memory object."
+          ]
+        }
+      ]
+    }
+  ]
+}

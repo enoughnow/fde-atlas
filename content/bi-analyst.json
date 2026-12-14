@@ -1,0 +1,93 @@
+{
+  "slug": "bi-analyst",
+  "title": [
+    "商业智能分析",
+    "Business Intelligence Analysis"
+  ],
+  "groups": [
+    {
+      "title": [
+        "指标口径",
+        "Metric definitions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分下单额和收款额",
+            "Distinguish orders from collections"
+          ],
+          "body": [
+            "月底签订一笔一万元订单，只收到三千元预付款，余款次月到账。当月按下单日期汇总是一万元，按收款日期汇总是三千元。在看板标题中写明采用哪个日期和哪个金额字段。",
+            "A 10,000-yuan order is placed at month end. Only a 3,000-yuan deposit arrives that month and the rest follows next month. The order-date total is 10,000 while collections are 3,000. Name the date and amount fields used by each dashboard metric."
+          ]
+        },
+        {
+          "title": [
+            "用分子分母重算总比率",
+            "Recompute aggregate ratios from counts"
+          ],
+          "body": [
+            "甲店十笔订单有一笔退货，乙店九十笔订单有三笔退货。两店合计退货率应是四除以一百。先算每店退货率再简单平均，会让订单较少的门店占据过大权重。",
+            "Store A has one return among ten orders and B has three among 90. The combined return rate is four divided by 100. Averaging store rates directly would give too much weight to the smaller store."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "分析模型",
+        "Analytical models"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让事实表保持同一粒度",
+            "Keep a consistent fact-table grain"
+          ],
+          "body": [
+            "把销售明细表约定为每行一张订单中的一个商品明细项。若整单运费被复制到三条明细，直接相加会得到三倍运费。把运费单独留在订单表，或按明确规则分摊后再汇总。",
+            "Define each sales fact as one product line on an order. Copying the full shipping charge onto three lines triples the charge when summed. Retain shipping at order level or allocate it to lines using a documented rule before aggregation."
+          ]
+        },
+        {
+          "title": [
+            "用日期维度补齐空白",
+            "Fill gaps with a date dimension"
+          ],
+          "body": [
+            "销售表只记录发生交易的日期。准备一张连续七天的日期表，从日期表出发左连接每日销量，检查没有交易的两天也会显示。确认数据已完整到达后，才能将这些空值解释为零销量。",
+            "A sales table contains only dates with transactions. Start from a seven-day calendar and left join daily sales. Verify that both days without transactions appear. Treat missing values as zero sales only after confirming that all records have arrived."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "看板核对",
+        "Dashboard reconciliation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "追踪筛选器影响范围",
+            "Trace filter scope"
+          ],
+          "body": [
+            "选择华东区后，地区销售额应变化，全国基准应保持原值。把两张指标卡所需的筛选条件逐项写下，依次改变地区和月份。若全国基准也跟着地区改变，检查其筛选上下文。",
+            "Selecting the East region should change regional sales while leaving the national benchmark intact. Write the filters each card should honor, then change region and month separately. If the national benchmark follows the region, inspect its filter context."
+          ]
+        },
+        {
+          "title": [
+            "检查逐层汇总能否对账",
+            "Reconcile totals across drill levels"
+          ],
+          "body": [
+            "同一客户可能同时在两家门店消费。甲店客户为小林、小陈，乙店客户为小陈、小周，两店各有两位，区域合计却只有三位。下钻时保留客户标识，让汇总层按所在范围重新去重。",
+            "A customer may buy from two stores. If store A serves customers Lin and Chen and store B serves Chen and Zhou, each has two customers while the region has three. Retain customer IDs and recompute distinct counts at each drill level."
+          ]
+        }
+      ]
+    }
+  ]
+}

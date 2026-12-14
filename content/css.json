@@ -1,0 +1,93 @@
+{
+  "slug": "css",
+  "title": [
+    "CSS 页面布局",
+    "CSS Layout"
+  ],
+  "groups": [
+    {
+      "title": [
+        "层叠与继承",
+        "Cascade and inheritance"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较同一元素上的选择器",
+            "Compare selectors on one element"
+          ],
+          "body": [
+            "在来源、层和重要性相同时，`.card p` 比单独的 `p` 选择器优先级高。为两条规则分别设置蓝色和灰色，再颠倒它们在样式表中的顺序。卡片内段落仍应显示蓝色。",
+            "With origin, layer and importance equal, `.card p` has higher specificity than `p` alone. Assign blue to the first rule and gray to the second, then reverse their order in the stylesheet. Paragraphs inside the card should remain blue."
+          ]
+        },
+        {
+          "title": [
+            "辨认继承值与直接声明",
+            "Recognize inherited and declared values"
+          ],
+          "body": [
+            "父容器设置红色文字，内部段落直接声明绿色。即使父容器由更具体的选择器匹配，段落也应显示绿色。删掉段落的颜色声明后，观察它如何取得父元素的计算颜色值。",
+            "Set red text on a parent and declare green directly on its paragraph. Even if a more specific selector matches the parent, the paragraph should appear green. Remove the paragraph's color declaration and observe it inheriting the parent's computed color."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "盒模型与网格",
+        "Box model and grid"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "算出盒子的实际宽度",
+            "Calculate a box's rendered width"
+          ],
+          "body": [
+            "一个盒子声明宽度两百像素，左右内边距各十像素，左右边框各一像素。采用 `content-box` 时边框盒宽二百二十二像素。改为 `border-box` 后外部宽度保持两百，内容宽度为一百七十八。",
+            "A box has a declared width of 200 pixels, 10 pixels of padding on each side and 1-pixel side borders. With `content-box`, its border box spans 222 pixels. With `border-box`, the border box is 200 pixels and the content is 178."
+          ]
+        },
+        {
+          "title": [
+            "分配网格剩余空间",
+            "Allocate remaining grid space"
+          ],
+          "body": [
+            "网格内容区宽六百二十像素，两列之间留二十像素。列宽写作 `1fr 2fr`，且两列内容都足够短，扣除间隙后的六百像素按一比二分配。画出宽两百和四百像素的两列。",
+            "A grid has 620 pixels of content width and a 20-pixel gap between two columns. With `1fr 2fr` tracks and short content in both, the remaining 600 pixels divide in a 1 to 2 ratio. Draw columns 200 and 400 pixels wide."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "响应式阅读",
+        "Responsive reading"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "让长标识符在窄屏换行",
+            "Wrap long identifiers on small screens"
+          ],
+          "body": [
+            "很长的连续编号可能撑宽卡片。把一串四十位编号放进窄列，比较默认效果和 `overflow-wrap: anywhere` 的效果。换行后复制这串编号，核对显示时的断行没有把额外字符写入原文。",
+            "A long unbroken identifier can stretch a card. Put a 40-digit number in a narrow column and compare the default layout with `overflow-wrap: anywhere`. Copy the wrapped number and check that visual line breaks have added no characters to the original text."
+          ]
+        },
+        {
+          "title": [
+            "按容器宽度切换组件",
+            "Adapt components to container width"
+          ],
+          "body": [
+            "同一个组件放在侧栏和主内容区时，可用空间不同。给外层设置 `container-type: inline-size`，再用容器查询控制子项排列。固定浏览器宽度，只改变侧栏大小，检查组件能否独立换行。",
+            "The same component has different space in a sidebar and a main column. Set `container-type: inline-size` on its wrapper and use a container query to lay out children. Keep the browser width fixed and resize only the sidebar to check that the component adapts independently."
+          ]
+        }
+      ]
+    }
+  ]
+}

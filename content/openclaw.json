@@ -1,0 +1,93 @@
+{
+  "slug": "openclaw",
+  "title": [
+    "OpenClaw 智能体工作流",
+    "OpenClaw Agent Workflows"
+  ],
+  "groups": [
+    {
+      "title": [
+        "消息与会话",
+        "Messages and sessions"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "画出消息的往返路径",
+            "Tracing a message round trip"
+          ],
+          "body": [
+            "用纸卡模拟 OpenClaw 的消息渠道、网关和智能体。给“汇总本周工单”标上来源与会话编号，让请求经过网关再原路传回答复。检查每一步是否仍能判定回复该送到哪里。",
+            "Use cards for an OpenClaw channel, gateway and agent. Tag “Summarize this week's tickets” with an origin and a session ID. Route the request through the gateway and return the reply. At each step, check how the reply destination can be determined."
+          ]
+        },
+        {
+          "title": [
+            "隔离两个相似任务",
+            "Separating similar tasks"
+          ],
+          "body": [
+            "两个会话都在讨论“本周进度”，一个面向研发，一个面向客服。分别写出目标、可用材料和上次结论，再交换最后一句提问。判断哪条上下文缺失会让回答串到另一个项目。",
+            "Two sessions discuss weekly progress, one for engineering and one for support. Record each goal, available material and prior conclusion. Swap the final questions and identify which missing context could cause an answer to drift into the other project."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "工作区与技能",
+        "Workspace and skills"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分长期约定与临时输入",
+            "Separating conventions from inputs"
+          ],
+          "body": [
+            "把“按严重程度排列”写入工作区约定，把“仅统计星期二”放在当次任务卡中。次日换一组样例工单，检查排序规则是否保留、日期限制是否消失，据此决定哪些信息值得持久保存。",
+            "Put “sort by severity” in workspace conventions and “Tuesday only” in the current task card. Switch to another set of sample tickets the next day. Check that the order persists and the date restriction expires, then decide what belongs in persistent storage."
+          ]
+        },
+        {
+          "title": [
+            "给技能写清使用边界",
+            "Defining when a skill applies"
+          ],
+          "body": [
+            "给工单汇总技能写一页 `SKILL.md`，列出适用场景、必需字段和缺字段时的处理方式。拿一条没有状态的样例试走流程，确认它被列为未知，且不会被计入已解决。",
+            "Draft a one-page `SKILL.md` for a ticket summary skill. Describe when it applies, required fields and how to handle missing values. Walk through a ticket without a status and verify that it is counted as unknown and excluded from resolved tickets."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "工具与验收",
+        "Tools and verification"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用模拟工具限制副作用",
+            "Limiting side effects with mock tools"
+          ],
+          "body": [
+            "先用两张表模拟“读工单”和“写草稿”两个工具，记录每次输入与返回值。要求智能体生成周报时，逐项核对调用清单，确保既没有改动工单，也没有对外发送草稿。",
+            "Model two tools, reading tickets and writing drafts, with a pair of tables. Log each input and result. For a weekly report request, audit the call list to verify the tickets were unchanged and the draft was never sent."
+          ]
+        },
+        {
+          "title": [
+            "重放一次中断的任务",
+            "Replaying an interrupted run"
+          ],
+          "body": [
+            "假设周报草稿已写好，随后会话中断。用报告周期和输入摘要标识同一次运行，恢复时先查找对应产物。手工重放两遍，确认只有一份草稿，同时保留两次尝试的记录。",
+            "Suppose the session stops just after a weekly draft is saved. Identify the run by reporting period and input digest, then look up an existing artifact before resuming. Replay twice by hand and verify one draft remains with records of both attempts."
+          ]
+        }
+      ]
+    }
+  ]
+}

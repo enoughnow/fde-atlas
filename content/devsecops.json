@@ -1,0 +1,93 @@
+{
+  "slug": "devsecops",
+  "title": [
+    "开发安全运维",
+    "DevSecOps"
+  ],
+  "groups": [
+    {
+      "title": [
+        "信任边界",
+        "Trust boundaries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "沿数据流标注权限",
+            "Annotate a data flow"
+          ],
+          "body": [
+            "画出客户上传报表、队列传递任务、后台生成摘要的路径。每跨过一个服务边界就写下调用身份和允许访问的数据范围，圈出没有明确授权依据的读取操作。",
+            "Draw the path from a report upload through a job queue to a background summary worker. At each service boundary, note the caller identity and permitted data scope. Circle reads for which no explicit authorization has been defined."
+          ]
+        },
+        {
+          "title": [
+            "拆分流水线职责",
+            "Separate pipeline duties"
+          ],
+          "body": [
+            "把读源码、写构建产物、批准上线三件事列成权限矩阵。普通测试任务只需要前两项中的必要权限，逐格检查取消发布权限后是否仍能运行所有测试。",
+            "Create a permission matrix for reading source, writing artifacts and approving releases. Give test jobs only the necessary parts of the first two capabilities. Check each cell and confirm the tests can run without release privileges."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "依赖与产物",
+        "Dependencies & artifacts"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分直接与间接依赖",
+            "Trace transitive dependencies"
+          ],
+          "body": [
+            "在纸上画出应用依赖甲和乙、甲乙又依赖同一解析库的关系。给解析库标注实际解析出的版本，检查单独升级甲后，乙是否仍会引入旧版。",
+            "Draw an app depending on libraries A and B, each of which depends on the same parser. Label the versions actually resolved. Check whether upgrading A alone still leaves an older parser version reachable through B."
+          ]
+        },
+        {
+          "title": [
+            "核对构建来源",
+            "Verify build provenance"
+          ],
+          "body": [
+            "摘要能核对文件内容，却不能单独证明是谁构建的。把发布包摘要、受信构建身份和源码提交放入一份可验证的签名记录，模拟其中一项不符时停止发布。",
+            "A digest checks file contents but cannot establish who built them on its own. Bind the package digest, trusted build identity and source commit in a verifiable signed record. Rehearse stopping a release when one of those fields differs."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "处置与复核",
+        "Triage & review"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按实际影响排优先级",
+            "Prioritize by impact"
+          ],
+          "body": [
+            "对两条依赖风险记录，分别核对受影响版本、生产环境是否加载该组件以及涉及的数据。缺少证据时记录待验证项，先处理已确认影响关键服务的问题。",
+            "For two dependency findings, check affected versions, whether production loads the component and what data is involved. Record missing evidence as open questions. Address confirmed exposure in critical services first."
+          ]
+        },
+        {
+          "title": [
+            "给例外设置到期日",
+            "Expire exceptions"
+          ],
+          "body": [
+            "当升级会破坏兼容性时，写明临时限制、负责人角色和复查日期。用一张已经过期的模拟审批单走一遍发布流程，确认旧例外不会自动延续到下一次发布。",
+            "If an upgrade breaks compatibility, record temporary restrictions, the responsible role and a review date. Walk an expired sample approval through the release process and check that the exception does not silently carry over to a new release."
+          ]
+        }
+      ]
+    }
+  ]
+}

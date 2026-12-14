@@ -1,0 +1,93 @@
+{
+  "slug": "aws",
+  "title": [
+    "AWS 云服务",
+    "AWS Cloud Services"
+  ],
+  "groups": [
+    {
+      "title": [
+        "区域与网络",
+        "Regions and networking"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把副本放入不同可用区",
+            "Place replicas in separate Availability Zones"
+          ],
+          "body": [
+            "同一区域内的可用区提供相互隔离的基础设施。画出两台应用实例、一个负载均衡器和数据库，逐个划掉一个可用区。若数据库只有一份且恰好位于故障区，应用副本仍无法完成查询。",
+            "Availability Zones provide isolated infrastructure within a region. Draw two application instances, a load balancer and a database. Cross out one zone at a time. If the only database is in the failed zone, surviving application replicas still cannot run queries."
+          ]
+        },
+        {
+          "title": [
+            "读懂子网的地址范围",
+            "Read a subnet address range"
+          ],
+          "body": [
+            "在虚拟私有云中，子网使用一段连续的地址。把 `10.0.0.0/24` 平分成两个 `/25` 网段，后半段从 `10.0.0.128` 开始。按最后一段数字判断地址属于哪个子网，分配时还要扣除保留地址。",
+            "A subnet in a virtual private cloud covers a contiguous address range. Split `10.0.0.0/24` into two `/25` ranges. The second begins at `10.0.0.128`. Use the last octet to classify addresses and allow for reserved addresses when allocating them."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "对象与事件",
+        "Objects and events"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把 S3 对象键当作完整名称",
+            "Treat S3 keys as complete names"
+          ],
+          "body": [
+            "普通 S3 桶可用斜杠组织键的前缀。列出 `raw/a.csv`、`raw/b.csv` 和 `clean/a.csv`，按 `raw/` 前缀筛选只能得到前两项。两个以 `a.csv` 结尾的键并不相同。",
+            "In a general purpose S3 bucket, slashes can organize object keys into prefixes. List `raw/a.csv`, `raw/b.csv` and `clean/a.csv`. A `raw/` prefix selects only the first two. The two objects ending in `a.csv` have distinct complete keys."
+          ]
+        },
+        {
+          "title": [
+            "用 SQS 暂存待处理任务",
+            "Buffer pending work with SQS"
+          ],
+          "body": [
+            "消费者从标准队列取到消息后，消息会暂时不可见，处理成功后再删除。画出处理耗时四十秒、可见性超时三十秒的情形，标出消息可能再次被取走的十秒，并为重复处理保留业务编号。",
+            "After a consumer receives a standard queue message, it becomes temporarily invisible and is deleted after successful processing. Draw a 40-second job with a 30-second visibility timeout. Mark the 10 seconds in which another receive is possible and keep a business ID to handle duplicates."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "容量与费用",
+        "Capacity and cost"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "按并发估算函数负载",
+            "Estimate function concurrency"
+          ],
+          "body": [
+            "在请求均匀到达且系统稳定时，Lambda 平均并发量约等于每秒请求数乘以平均运行秒数。每秒八十次调用、平均耗时四分之一秒，约需二十个并发执行环境。突发流量还需另做估算。",
+            "With steady arrivals and a stable system, average Lambda concurrency is roughly requests per second times mean duration in seconds. At 80 calls per second and a quarter second per call, expect roughly 20 concurrent executions. Estimate bursts separately."
+          ]
+        },
+        {
+          "title": [
+            "拆分账单里的计量单位",
+            "Separate billing units"
+          ],
+          "body": [
+            "估算对象存储费用时，分别列出存储量、请求次数和数据传出量。假设文件总量保持不变，每个文件被拆成十份且逐份读取一次，读取请求数会变成十倍，存储字节数却未必增加。",
+            "Estimate object storage costs by listing stored volume, request count and outbound transfer separately. Keep total file size constant, split every file into ten parts and read each part once. Read requests increase tenfold while stored bytes may stay the same."
+          ]
+        }
+      ]
+    }
+  ]
+}

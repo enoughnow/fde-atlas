@@ -1,0 +1,93 @@
+{
+  "slug": "api-design",
+  "title": [
+    "API 设计",
+    "API Design"
+  ],
+  "groups": [
+    {
+      "title": [
+        "资源与表示",
+        "Resources and representations"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "区分资源身份与展示名称",
+            "Separate identity from display names"
+          ],
+          "body": [
+            "仓库可以改名，历史订单仍要指向同一座仓库。用稳定编号组成路径 `/warehouses/17`，名称放入响应字段。把名称从东库改成北库，逐一检查旧订单中的引用是否仍然有效。",
+            "A warehouse can change names while old orders still refer to the same facility. Put a stable ID in the path `/warehouses/17` and keep the name in the response. Rename East Warehouse to North Warehouse and check that old order references still work."
+          ]
+        },
+        {
+          "title": [
+            "表达局部更新的意图",
+            "Express partial updates clearly"
+          ],
+          "body": [
+            "设计地址更新接口时，约定省略字段表示保留原值，显式传入 `null` 表示清空可选值。拿一条带门牌备注的地址，先只改邮编，再清空备注，写出两次更新后的完整记录。",
+            "For an address update, define an omitted field as unchanged and an explicit `null` as clearing an optional value. Start with an address that includes delivery notes. Change only the postal code, then clear the notes. Write the full record after each update."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "列表查询",
+        "Collection queries"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "在并列排序中稳定翻页",
+            "Stabilize pagination across ties"
+          ],
+          "body": [
+            "多笔订单可能有相同时间戳。按时间和编号共同升序排序，游标记录上一页末行的两个值。将三笔同一秒的订单每页放两笔，核对第二页恰好从第三个编号开始。",
+            "Several orders can share a timestamp. Sort by time and ID ascending and store both values from the last row in the cursor. Paginate three orders from the same second in groups of two. Verify that the next page starts with the third ID."
+          ]
+        },
+        {
+          "title": [
+            "把时间范围写成半开区间",
+            "Use half-open time ranges"
+          ],
+          "body": [
+            "按日导出记录时，把开始时刻算入范围，把次日零点排除在外。画出连续两天的查询区间，在分界线上放一笔订单。采用同一时区后，这笔订单应只出现在第二天的导出中。",
+            "For a daily export, include the start instant and exclude midnight at the start of the next day. Draw two consecutive query intervals and place an order on the boundary. With a common time zone, the order should appear only in the second export."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "请求结果",
+        "Request outcomes"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "为异步任务提供查询入口",
+            "Expose a way to check asynchronous work"
+          ],
+          "body": [
+            "生成大型报表需要较长时间，服务可返回 `202` 和任务地址，表示请求已受理。设计等待、运行、成功、失败四种任务状态，在成功时给出结果位置，失败时给出可识别的原因。",
+            "A large report can take time to generate. The service can return `202` and a job URL to acknowledge acceptance. Define queued, running, succeeded and failed states. Include the result location on success and a recognizable reason on failure."
+          ]
+        },
+        {
+          "title": [
+            "让错误定位到具体字段",
+            "Point errors to specific fields"
+          ],
+          "body": [
+            "批量提交三条明细时，第二条数量为负。约定数组下标从零开始，返回字段路径 `items[1].quantity` 和稳定的错误代码。把提示语切换为英文，前端仍应准确标出第二行。",
+            "In a three-item submission, the second quantity is negative. Define zero-based indexing and return the field path `items[1].quantity` with a stable error code. Switch the message to another language and verify that the UI still marks the second row."
+          ]
+        }
+      ]
+    }
+  ]
+}

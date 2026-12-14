@@ -1,0 +1,93 @@
+{
+  "slug": "vue",
+  "title": [
+    "Vue 界面开发",
+    "Vue Interfaces"
+  ],
+  "groups": [
+    {
+      "title": [
+        "响应式状态",
+        "Reactive state"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "跟踪一次响应式读取",
+            "Tracking a reactive read"
+          ],
+          "body": [
+            "用 `ref(2)` 保存数量，在脚本里读取和修改 `qty.value`，模板中直接显示顶层 `qty`。连续增加两次，比较同步读数与页面文字。等待 `nextTick()` 后检查 DOM 是否已反映最终值。",
+            "Store a quantity with `ref(2)`. Read and change `qty.value` in the script and display the top-level `qty` in the template. Increment twice and compare the immediate reading with the page text. After `nextTick()`, check the final DOM value."
+          ]
+        },
+        {
+          "title": [
+            "让筛选结果随依赖变化",
+            "Deriving filtered rows from dependencies"
+          ],
+          "body": [
+            "把关键词和商品数组交给 `computed` 生成筛选结果，在计算函数内记录执行次数。连续读取两次，再修改一个无关的页面标题，最后改变关键词，观察缓存何时需要重新计算。",
+            "Use `computed` to filter products by a keyword and count getter executions. Read the result twice, change an unrelated page title and finally change the keyword. Observe when the cached value needs recomputation."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "组件协作",
+        "Component collaboration"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "把修改请求交还父组件",
+            "Returning change requests to the parent"
+          ],
+          "body": [
+            "让子组件接收只读的数量属性，点击加号时发出 `update:qty` 事件。父组件根据库存决定是否接受新数量。把库存设为二，连续点击三次，检查父子组件显示是否保持一致。",
+            "Give a child a read-only quantity prop and emit `update:qty` when the plus button is pressed. Let the parent accept changes based on stock. Set stock to two, click three times and check that both components display the same quantity."
+          ]
+        },
+        {
+          "title": [
+            "用作用域插槽定制一行",
+            "Customizing a row with a scoped slot"
+          ],
+          "body": [
+            "列表组件负责遍历商品，向插槽传出当前行。父组件第一次只显示名称，第二次显示名称和格式化价格。保持列表组件不变，核对两种展示都使用相同的商品编号与顺序。",
+            "Let a list component iterate over products and pass the current row to a slot. Render only names in one parent view and names with formatted prices in another. Keep the list unchanged and check that both views use the same product IDs and order."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "侦听与清理",
+        "Watchers and cleanup"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "取消过时的延迟操作",
+            "Canceling outdated delayed work"
+          ],
+          "body": [
+            "使用 `watch` 监听搜索词，每次变化都安排一个延迟筛选任务。在回调的第三个参数 `onCleanup` 中注册清除定时器的函数。快速输入三个字符，检查最终执行的筛选是否只使用完整词。",
+            "Watch a search term with `watch` and schedule a delayed filter on each change. Use the callback's third argument, `onCleanup`, to register a timer cleanup. Type three characters quickly and verify the executed filter uses only the complete term."
+          ]
+        },
+        {
+          "title": [
+            "比较隐藏和卸载的代价",
+            "Comparing hiding with unmounting"
+          ],
+          "body": [
+            "给有本地草稿的面板分别使用 `v-if` 和 `v-show`。输入一段文字后关闭再打开，记录挂载与卸载次数，检查草稿是否保留。根据切换频率和面板持有的资源选择合适方式。",
+            "Toggle a panel containing a local draft with `v-if` and `v-show` separately. Enter text, close and reopen. Count mounts and unmounts and check draft retention. Choose a strategy based on toggle frequency and resources held by the panel."
+          ]
+        }
+      ]
+    }
+  ]
+}

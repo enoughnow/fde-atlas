@@ -1,0 +1,93 @@
+{
+  "slug": "terraform",
+  "title": [
+    "Terraform 基础设施管理",
+    "Terraform Infrastructure Management"
+  ],
+  "groups": [
+    {
+      "title": [
+        "配置与求值",
+        "Configuration and evaluation"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "用本地表达式演算资源名",
+            "Evaluating resource names locally"
+          ],
+          "body": [
+            "在空练习目录中用 `terraform console` 计算 `lower(\"DEV\")` 和 `format(\"%s-%02d\",\"api\",3)`。把环境名和编号合并成稳定名称，再测试两位数编号是否仍符合预期。",
+            "In an empty practice directory, evaluate `lower(\"DEV\")` and `format(\"%s-%02d\",\"api\",3)` with `terraform console`. Combine the environment and number into a stable name and test whether a two-digit number still formats as intended."
+          ]
+        },
+        {
+          "title": [
+            "给输入声明具体类型",
+            "Declaring precise input types"
+          ],
+          "body": [
+            "定义一个包含服务名和副本数的对象变量，分别指定字符串与数字类型。准备缺少字段、负数和正常值三组输入。区分类型约束能拦住的错误与需要额外校验规则的业务限制。",
+            "Declare an object variable with a string service name and numeric replica count. Prepare missing-field, negative-count and valid cases. Distinguish errors caught by type constraints from business limits requiring additional validation rules."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "资源标识",
+        "Resource identity"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "比较下标与稳定键",
+            "Comparing indices with stable keys"
+          ],
+          "body": [
+            "纸上列出由三个服务生成的资源地址，分别使用 `count` 的数字下标与 `for_each` 的服务名键。移除中间的服务，比较剩余地址的变化，解释为什么按名字识别更容易保持对应关系。",
+            "List resource addresses for three services using `count` indices and then `for_each` service-name keys. Remove the middle service and compare remaining addresses. Explain how names help preserve the mapping between services and resources."
+          ]
+        },
+        {
+          "title": [
+            "从引用推导依赖次序",
+            "Deriving dependency order from references"
+          ],
+          "body": [
+            "假设应用配置引用数据库地址，日志模块独立于两者。画出依赖图，标出可并行求值的部分。交换配置块在文件中的位置，检查依赖关系是否改变，再判断是否需要显式依赖。",
+            "Suppose application configuration refers to a database address while logging is independent of both. Draw the graph and mark possible parallel work. Reorder the configuration blocks, check whether dependencies changed and decide if an explicit dependency is needed."
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "计划与状态",
+        "Plans and state"
+      ],
+      "lessons": [
+        {
+          "title": [
+            "读懂三份状态之间的差异",
+            "Comparing three views of state"
+          ],
+          "body": [
+            "用三列表格记录配置期望值、上次保存值和当前观测值。把副本数依次填为 3、3、5，模拟外部修改导致的漂移。再把期望值改为 5，推演两次计划为何可能提出不同操作。",
+            "Record the desired configuration, last saved state and observed infrastructure in three columns. Use replica counts of 3, 3 and 5 to model external drift. Change the desired count to 5 and reason through how the two plans could differ."
+          ]
+        },
+        {
+          "title": [
+            "审查资源改名的计划",
+            "Reviewing a resource rename"
+          ],
+          "body": [
+            "用一份虚构计划表示旧地址待删除、新地址待创建，但两者代表同一对象。写出从旧地址到新地址的 `moved` 块，核对映射方向与实例键。离线演练只需审查预期差异，无需连接云账户。",
+            "Sketch a plan deleting an old address and creating a new one for the same object. Draft a `moved` block from old to new and check its direction and instance keys. Review expected differences offline without connecting a cloud account."
+          ]
+        }
+      ]
+    }
+  ]
+}
