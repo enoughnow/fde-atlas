@@ -516,6 +516,16 @@ const overviewUI = (() => {
         ),
       ),
     );
+    row.classList.add('atlas-path-header');
+    const directory = button(
+      'text',
+      tx('官网路线索引', 'Roadmap index') + ' · ' + references.length,
+      () => openSearch({ kind: 'directory' }),
+      'list',
+    );
+    directory.classList.add('atlas-directory');
+    directory.setAttribute('aria-haspopup', 'dialog');
+    row.append(directory);
     if (!recent) main.append(atlasWelcome());
     main.append(row, topology(), atlasFooter());
     wrap.replaceChildren(header(), main);

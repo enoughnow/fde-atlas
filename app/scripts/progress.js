@@ -6,29 +6,55 @@ let storagePrefix = basePrefix;
 const statusById = new Map();
 let topicIDs = Object.keys(contentEN);
 const preferenceKey = basePrefix + 'language';
+// Pending writes override stale disk values until the browser can save again.
 const memorySettings = new Map();
+let storageFault = false;
 
 function reportStorageError() {
+  storageFault = true;
   for (const warning of document.querySelectorAll('.storage-notice')) warning.hidden = false;
 }
 
 function readSetting(key) {
+  if (memorySettings.has(key)) return memorySettings.get(key);
   try {
-    return window.localStorage.getItem(key);
+    return localStorage.getItem(key);
   } catch {
     reportStorageError();
-    return memorySettings.get(key) ?? null;
+    return null;
   }
 }
 
 function writeSetting(key, value) {
-  memorySettings.set(key, value);
+  const next = value == null ? null : String(value);
   try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
+    if (next === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, next);
+    memorySettings.delete(key);
   } catch {
+    memorySettings.set(key, next);
     reportStorageError();
   }
+}
+
+function retryPendingSettings() {
+  if (!storageFault) return;
+  const changes = [...memorySettings];
+  changes.sort((a, b) => Number(a[1] !== null) - Number(b[1] !== null));
+  for (const [key, value] of changes) writeSetting(key, value);
+  if (memorySettings.size) return;
+  try {
+    localStorage.getItem(preferenceKey);
+  } catch {
+    return;
+  }
+  storageFault = false;
+  for (const warning of document.querySelectorAll('.storage-notice')) warning.hidden = true;
+}
+
+function preferredLanguage() {
+  const lang = readSetting(preferenceKey);
+  return Object.hasOwn(locales, lang) ? lang : defaultLanguage;
 }
 
 function setStatus(id, value) {
@@ -37,12 +63,11 @@ function setStatus(id, value) {
   else statusById.delete(id);
 }
 
-function restoreProgress() {
+function restoreProgress(restoreLanguage = true) {
   statusById.clear();
   storagePrefix = basePrefix + (currentMap === rootMap ? '' : currentMap + '.');
   topicIDs = Object.keys(contentEN);
-  const savedLanguage = readSetting(preferenceKey);
-  if (Object.hasOwn(locales, savedLanguage)) language = savedLanguage;
+  if (restoreLanguage) language = preferredLanguage();
   for (const id of topicIDs) setStatus(id, readSetting(storagePrefix + id));
 }
 

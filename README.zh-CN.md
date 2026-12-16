@@ -26,6 +26,12 @@
 | 工程实现 | [Python](https://enoughnow.github.io/fde-atlas/?lang=zh#python) · [数据结构与算法](https://enoughnow.github.io/fde-atlas/?lang=zh#datastructures-and-algorithms) |
 | 交付验收 | [技术写作](https://enoughnow.github.io/fde-atlas/?lang=zh#technical-writer) · [Git](https://enoughnow.github.io/fde-atlas/?lang=zh#git-github) |
 
+## 查找下一条学习路线
+
+在首页点击[官网路线索引](https://enoughnow.github.io/fde-atlas/?lang=zh&view=roadmaps)，可以按职业、技能、零基础入门和最佳实践筛选 **102 个官网入口**。点击「站内课程」就能在当前页面阅读相关小节。点击「roadmap.sh」会在新标签页打开原站。索引和 473 个中英双语小节均可离线使用，打开官网需要联网。
+
+[双语索引](references.json)只收录名称和链接。本项目独立制作，与 roadmap.sh 无隶属关系。外部资料的权利归各自作者所有。
+
 ## 离线学习与记录
 
 下载 [fde-atlas.html](https://github.com/enoughnow/fde-atlas/releases/latest/download/fde-atlas.html)，双击即可阅读。路线、课程正文、练习和样例数据均在文件中。部分编程练习需要自行准备相应的开发环境。
@@ -33,6 +39,7 @@
 - 按 **Ctrl / ⌘ + K** 搜索中英文标题和正文。阅读时可以切换中文、英文或中英对照。
 - 在多个方向标记学习状态。首页可以固定常用课程、继续学习或在图中定位。
 - 进度和笔记存在当前浏览器。切换设备、改用离线文件或移动 HTML 前，请先通过「备份与恢复」导出 JSON，在新位置导入。
+- 浏览器空间不足时，变更会暂存在当前标签页，并在有空间后重试保存。关闭标签页前请先导出备份。
 - 笔记可导出为 Markdown。备份包含笔记原文，请妥善保管，练习时不要填入真实客户数据。
 
 ## 复核构建

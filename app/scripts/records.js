@@ -73,8 +73,8 @@ function resumeVisit(v) {
     map: v.slug,
     article: v.id,
     locate: x.branch == null || x.width !== viewportWidth(),
-    lang: x.lang || language,
   };
+  delete s.lang;
   navigate(s);
 }
 function locateVisit(v) {
@@ -112,7 +112,7 @@ function flushVisit(force = false) {
     width: viewportWidth(),
     branch: view.branch,
     y: view.y,
-    lang: language,
+    lang: preferredLanguage(),
     position: view.position,
     origin: view.origin || '',
   };

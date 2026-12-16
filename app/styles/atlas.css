@@ -409,3 +409,57 @@
     width: 32px;
   }
 }
+
+/* Keep the online reference directory distinct from the bundled lessons. */
+.atlas-path-header {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.atlas-path-header .ov-note {
+  margin-right: auto;
+}
+.atlas-path-header .atlas-directory {
+  font-size: 14px;
+  gap: 7px;
+}
+.reference-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 14px;
+}
+#results .reference-row .official-link {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  padding-right: 9px;
+}
+.reference-row .alternate {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.reference-row .reference-local {
+  font: inherit;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border: 1px solid #cddcec;
+  border-radius: 8px;
+  background: #f6faff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reference-row .reference-local:hover { background: #e6f1fc; }
+@media (max-width: 560px) {
+  .atlas-path-header .ov-note { order: 2; width: 100%; }
+  .atlas-path-header .atlas-directory { font-size: 13px; padding-inline: 2px; }
+  #results .reference-row .official-link { display: grid; gap: 4px; }
+  #results .reference-row .caption { justify-self: start; max-width: none; white-space: nowrap; }
+  .reference-row { gap: 3px; padding-right: 10px; }
+}

@@ -2903,6 +2903,60 @@ code.block {
     width: 32px;
   }
 }
+
+/* Keep the online reference directory distinct from the bundled lessons. */
+.atlas-path-header {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.atlas-path-header .ov-note {
+  margin-right: auto;
+}
+.atlas-path-header .atlas-directory {
+  font-size: 14px;
+  gap: 7px;
+}
+.reference-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 14px;
+}
+#results .reference-row .official-link {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  padding-right: 9px;
+}
+.reference-row .alternate {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.reference-row .reference-local {
+  font: inherit;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border: 1px solid #cddcec;
+  border-radius: 8px;
+  background: #f6faff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reference-row .reference-local:hover { background: #e6f1fc; }
+@media (max-width: 560px) {
+  .atlas-path-header .ov-note { order: 2; width: 100%; }
+  .atlas-path-header .atlas-directory { font-size: 13px; padding-inline: 2px; }
+  #results .reference-row .official-link { display: grid; gap: 4px; }
+  #results .reference-row .caption { justify-self: start; max-width: none; white-space: nowrap; }
+  .reference-row { gap: 3px; padding-right: 10px; }
+}
 </style>
 <!--
 FDE Atlas — Permission for Unmodified Reuse
@@ -2998,6 +3052,7 @@ const atlas = {"forward-deployed-engineer":{"map":{"name":{"zh":"FDE 现场手�
 const subjectBranches = {"ai-agents":[{"zh":"决策循环","en":"Decision loop","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"工具契约","en":"Tool contracts","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"运行记录","en":"Run records","rows":[["g3-1",[]],["g3-2",[]]]}],"ai-data-scientist":[{"zh":"样本设计","en":"Sample design","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"模型评估","en":"Model evaluation","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"结果诊断","en":"Diagnostics","rows":[["g3-1",[]],["g3-2",[]]]}],"ai-engineer":[{"zh":"输入与输出","en":"Inputs and outputs","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"检索与引用","en":"Retrieval and citations","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"上线验收","en":"Release checks","rows":[["g3-1",[]],["g3-2",[]]]}],"ai-product-builder":[{"zh":"工作流程","en":"Workflow design","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"交互原型","en":"Interaction prototypes","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"效果跟踪","en":"Outcome tracking","rows":[["g3-1",[]],["g3-2",[]]]}],"ai-red-teaming":[{"zh":"评估边界","en":"Evaluation scope","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"对照试验","en":"Controlled trials","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"复核与修正","en":"Review and remediation","rows":[["g3-1",[]],["g3-2",[]]]}],"angular":[{"zh":"组件数据流","en":"Component data flow","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"模板与表单","en":"Templates and forms","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"服务与订阅","en":"Services and subscriptions","rows":[["g3-1",[]],["g3-2",[]]]}],"api-design":[{"zh":"资源与表示","en":"Resources and representations","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"列表查询","en":"Collection queries","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"请求结果","en":"Request outcomes","rows":[["g3-1",[]],["g3-2",[]]]}],"api-security-best-practices":[{"zh":"身份与权限","en":"Identity and permissions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据边界","en":"Data boundaries","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"运维检查","en":"Operational checks","rows":[["g3-1",[]],["g3-2",[]]]}],"aws":[{"zh":"区域与网络","en":"Regions and networking","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"对象与事件","en":"Objects and events","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"容量与费用","en":"Capacity and cost","rows":[["g3-1",[]],["g3-2",[]]]}],"backend-performance":[{"zh":"测量方法","en":"Measurement methods","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据库访问","en":"Database access","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"缓存与排队","en":"Caching and queues","rows":[["g3-1",[]],["g3-2",[]]]}],"backend":[{"zh":"请求处理","en":"Request handling","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据一致性","en":"Data consistency","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"后台任务","en":"Background work","rows":[["g3-1",[]],["g3-2",[]]]}],"bi-analyst":[{"zh":"指标口径","en":"Metric definitions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"分析模型","en":"Analytical models","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"看板核对","en":"Dashboard reconciliation","rows":[["g3-1",[]],["g3-2",[]]]}],"c":[{"zh":"对象与内存","en":"Objects and memory","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"参数与运算","en":"Arguments and arithmetic","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"输入与构建","en":"Input and builds","rows":[["g3-1",[]],["g3-2",[]]]}],"claude-code":[{"zh":"任务上下文","en":"Task context","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"改动审阅","en":"Change review","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"验证与交接","en":"Verification and handoff","rows":[["g3-1",[]],["g3-2",[]]]}],"cloud-computing":[{"zh":"服务边界","en":"Service boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"弹性与流量","en":"Elasticity and traffic","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"恢复规划","en":"Recovery planning","rows":[["g3-1",[]],["g3-2",[]]]}],"cloudflare":[{"zh":"域名与代理","en":"DNS and proxying","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"缓存规则","en":"Cache rules","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"边缘计算","en":"Edge computing","rows":[["g3-1",[]],["g3-2",[]]]}],"codex":[{"zh":"任务拆分","en":"Task decomposition","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"仓库阅读","en":"Repository reading","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"交付检查","en":"Delivery checks","rows":[["g3-1",[]],["g3-2",[]]]}],"computer-science":[{"zh":"数据表示","en":"Data representation","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"执行与调度","en":"Execution and scheduling","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"存储层次","en":"Storage hierarchy","rows":[["g3-1",[]],["g3-2",[]]]}],"cpp":[{"zh":"对象与所有权","en":"Objects and ownership","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"容器与迭代器","en":"Containers and iterators","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"类型与接口","en":"Types and interfaces","rows":[["g3-1",[]],["g3-2",[]]]}],"css":[{"zh":"层叠与继承","en":"Cascade and inheritance","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"盒模型与网格","en":"Box model and grid","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"响应式阅读","en":"Responsive reading","rows":[["g3-1",[]],["g3-2",[]]]}],"cyber-security":[{"zh":"资产与权限","en":"Assets and permissions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据保护","en":"Data protection","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"事件处理","en":"Incident handling","rows":[["g3-1",[]],["g3-2",[]]]}],"data-analyst":[{"zh":"问题与样本","en":"Questions and samples","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"描述与比较","en":"Description and comparison","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"解释与复查","en":"Interpretation and review","rows":[["g3-1",[]],["g3-2",[]]]}],"data-engineer":[{"zh":"采集与契约","en":"Ingestion and contracts","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"转换与重跑","en":"Transformation and reruns","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"质量与发布","en":"Quality and publication","rows":[["g3-1",[]],["g3-2",[]]]}],"datastructures-and-algorithms":[{"zh":"顺序与查找","en":"Order and lookup","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"区间与复杂度","en":"Intervals and complexity","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"图与路径","en":"Graphs and paths","rows":[["g3-1",[]],["g3-2",[]]]}],"design-system":[{"zh":"界面决策","en":"Interface decisions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"组件行为","en":"Component behavior","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"变更验收","en":"Reviewing changes","rows":[["g3-1",[]],["g3-2",[]]]}],"devops":[{"zh":"可重复构建","en":"Repeatable builds","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"逐步发布","en":"Progressive delivery","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"运行反馈","en":"Operations feedback","rows":[["g3-1",[]],["g3-2",[]]]}],"devsecops":[{"zh":"信任边界","en":"Trust boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"依赖与产物","en":"Dependencies & artifacts","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"处置与复核","en":"Triage & review","rows":[["g3-1",[]],["g3-2",[]]]}],"django":[{"zh":"请求与表单","en":"Requests & forms","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"查询与事务","en":"Queries & transactions","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"模板与测试","en":"Templates & tests","rows":[["g3-1",[]],["g3-2",[]]]}],"docker":[{"zh":"构建缓存","en":"Build cache","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"状态与连接","en":"State & connectivity","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"进程生命周期","en":"Process lifecycle","rows":[["g3-1",[]],["g3-2",[]]]}],"elasticsearch":[{"zh":"索引设计","en":"Index design","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"查询意图","en":"Query intent","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"结果一致性","en":"Result consistency","rows":[["g3-1",[]],["g3-2",[]]]}],"flutter":[{"zh":"布局约束","en":"Layout constraints","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"状态与身份","en":"State & identity","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"异步界面","en":"Asynchronous UI","rows":[["g3-1",[]],["g3-2",[]]]}],"frontend":[{"zh":"浏览器渲染","en":"Browser rendering","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"交互状态","en":"Interaction state","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"可用性验证","en":"Usability checks","rows":[["g3-1",[]],["g3-2",[]]]}],"full-stack":[{"zh":"跨层契约","en":"Cross-layer contracts","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"写入一致性","en":"Write consistency","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"端到端验证","en":"End-to-end checks","rows":[["g3-1",[]],["g3-2",[]]]}],"git-github":[{"zh":"提交快照","en":"Commit snapshots","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"合并决策","en":"Merge decisions","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"协作审查","en":"Collaborative review","rows":[["g3-1",[]],["g3-2",[]]]}],"golang":[{"zh":"数据与方法","en":"Data & methods","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"错误与接口","en":"Errors & interfaces","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"并发收尾","en":"Concurrency cleanup","rows":[["g3-1",[]],["g3-2",[]]]}],"graphql":[{"zh":"类型契约","en":"Type contracts","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"解析执行","en":"Resolver execution","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"接口演进","en":"API evolution","rows":[["g3-1",[]],["g3-2",[]]]}],"grok-build":[{"zh":"任务界定","en":"Task definition","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"上下文与计划","en":"Context & planning","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"验收证据","en":"Acceptance evidence","rows":[["g3-1",[]],["g3-2",[]]]}],"html":[{"zh":"语义与导航","en":"Semantics & navigation","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"表单提交","en":"Form submission","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"内容可读性","en":"Readable content","rows":[["g3-1",[]],["g3-2",[]]]}],"inference-engineering":[{"zh":"延迟分解","en":"Latency breakdown","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"显存与批处理","en":"Memory & batching","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"质量与容量","en":"Quality & capacity","rows":[["g3-1",[]],["g3-2",[]]]}],"java":[{"zh":"对象与集合","en":"Objects & collections","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"资源与异常","en":"Resources & exceptions","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"并发协作","en":"Concurrency coordination","rows":[["g3-1",[]],["g3-2",[]]]}],"javascript":[{"zh":"引用与作用域","en":"References & scope","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"异步执行","en":"Asynchronous execution","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"浏览器事件","en":"Browser events","rows":[["g3-1",[]],["g3-2",[]]]}],"kubernetes":[{"zh":"声明与调度","en":"Desired state & scheduling","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"服务与探针","en":"Services & probes","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"滚动更新","en":"Rolling updates","rows":[["g3-1",[]],["g3-2",[]]]}],"leetcode":[{"zh":"从约束选方法","en":"Choosing a method","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"维护不变量","en":"Maintaining invariants","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"验证与复盘","en":"Testing & review","rows":[["g3-1",[]],["g3-2",[]]]}],"linux":[{"zh":"路径与文件","en":"Paths & files","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"管道与进程","en":"Pipes & processes","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"运行诊断","en":"Runtime diagnosis","rows":[["g3-1",[]],["g3-2",[]]]}],"machine-learning":[{"zh":"样本与标签","en":"Examples & labels","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"基线与损失","en":"Baselines & loss","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"阈值与评估","en":"Thresholds & evaluation","rows":[["g3-1",[]],["g3-2",[]]]}],"mlops":[{"zh":"可复现实验","en":"Reproducible experiments","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"模型交付","en":"Model delivery","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"生产监测","en":"Production monitoring","rows":[["g3-1",[]],["g3-2",[]]]}],"mongodb":[{"zh":"文档边界","en":"Document boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"查询与索引","en":"Queries & indexes","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"更新与聚合","en":"Updates & aggregation","rows":[["g3-1",[]],["g3-2",[]]]}],"network-engineer":[{"zh":"地址与路由","en":"Addressing & routing","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"传输与时延","en":"Transport & latency","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"分层排查","en":"Layered diagnosis","rows":[["g3-1",[]],["g3-2",[]]]}],"nextjs":[{"zh":"路由与布局","en":"Routes & layouts","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"服务端与客户端","en":"Server and client boundaries","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"加载与更新","en":"Loading & updates","rows":[["g3-1",[]],["g3-2",[]]]}],"nodejs":[{"zh":"事件循环","en":"The event loop","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"文件流","en":"File streams","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"服务收尾","en":"Service shutdown","rows":[["g3-1",[]],["g3-2",[]]]}],"openclaw":[{"zh":"消息与会话","en":"Messages and sessions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"工作区与技能","en":"Workspace and skills","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"工具与验收","en":"Tools and verification","rows":[["g3-1",[]],["g3-2",[]]]}],"php":[{"zh":"请求与类型","en":"Requests and types","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数组与对象","en":"Arrays and objects","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"存储与输出","en":"Storage and output","rows":[["g3-1",[]],["g3-2",[]]]}],"postgresql-dba":[{"zh":"事务与锁","en":"Transactions and locks","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"执行计划","en":"Execution plans","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"备份与恢复","en":"Backup and recovery","rows":[["g3-1",[]],["g3-2",[]]]}],"prompt-engineering":[{"zh":"任务定义","en":"Task definition","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"样例与证据","en":"Examples and evidence","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"离线评测","en":"Offline evaluation","rows":[["g3-1",[]],["g3-2",[]]]}],"python-data-analysis":[{"zh":"建立订单样本","en":"Building an order sample","rows":[["g1-1",[]],["g1-2",[]],["g1-3",[]]]},{"zh":"清洗与异常追踪","en":"Cleaning and exception tracking","rows":[["g2-1",[]],["g2-2",[]],["g2-3",[]]]},{"zh":"关联与汇总","en":"Joining and aggregating","rows":[["g3-1",[]],["g3-2",[]],["g3-3",[]]]},{"zh":"分析与复核","en":"Analysis and reconciliation","rows":[["g4-1",[]],["g4-2",[]],["g4-3",[]]]}],"python":[{"zh":"对象与函数","en":"Objects and functions","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据读取","en":"Reading data","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"异常与测试","en":"Exceptions and tests","rows":[["g3-1",[]],["g3-2",[]]]}],"react-native":[{"zh":"触屏布局","en":"Touch layouts","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"移动列表","en":"Mobile lists","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"生命周期","en":"App lifecycle","rows":[["g3-1",[]],["g3-2",[]]]}],"react":[{"zh":"状态与渲染","en":"State and rendering","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"列表身份","en":"List identity","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"副作用边界","en":"Effect boundaries","rows":[["g3-1",[]],["g3-2",[]]]}],"redis":[{"zh":"键与期限","en":"Keys and expiry","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"结构选择","en":"Choosing structures","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"并发写入","en":"Concurrent writes","rows":[["g3-1",[]],["g3-2",[]]]}],"ruby":[{"zh":"对象与消息","en":"Objects and messages","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"集合与代码块","en":"Collections and blocks","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"资源与错误","en":"Resources and errors","rows":[["g3-1",[]],["g3-2",[]]]}],"rust":[{"zh":"所有权与借用","en":"Ownership and borrowing","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"可失败的操作","en":"Fallible operations","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"迭代与并发","en":"Iteration and concurrency","rows":[["g3-1",[]],["g3-2",[]]]}],"scala":[{"zh":"不可变数据","en":"Immutable data","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"集合变换","en":"Collection transformations","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"缺失与失败","en":"Absence and failure","rows":[["g3-1",[]],["g3-2",[]]]}],"seo":[{"zh":"信息与意图","en":"Information and intent","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"链接与发现","en":"Links and discovery","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"展示与衡量","en":"Presentation and measurement","rows":[["g3-1",[]],["g3-2",[]]]}],"shell-bash":[{"zh":"参数边界","en":"Argument boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"流与管道","en":"Streams and pipelines","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"逐行处理","en":"Line-by-line processing","rows":[["g3-1",[]],["g3-2",[]]]}],"software-architect":[{"zh":"质量目标","en":"Quality targets","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"方案取舍","en":"Design trade-offs","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"决策与演进","en":"Decisions and evolution","rows":[["g3-1",[]],["g3-2",[]]]}],"software-design-architecture":[{"zh":"模块边界","en":"Module boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"领域约束","en":"Domain constraints","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"接口演进","en":"Interface evolution","rows":[["g3-1",[]],["g3-2",[]]]}],"spring-boot":[{"zh":"组件与配置","en":"Components and configuration","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"请求处理","en":"Request handling","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"事务与验证","en":"Transactions and verification","rows":[["g3-1",[]],["g3-2",[]]]}],"sql":[{"zh":"行与条件","en":"Rows and predicates","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"连接与聚合","en":"Joins and aggregation","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"窗口分析","en":"Window analysis","rows":[["g3-1",[]],["g3-2",[]]]}],"system-design":[{"zh":"流量与容量","en":"Traffic and capacity","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"数据一致性","en":"Data consistency","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"队列与恢复","en":"Queues and recovery","rows":[["g3-1",[]],["g3-2",[]]]}],"technical-writer":[{"zh":"读者与任务","en":"Readers and tasks","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"示例与复现","en":"Examples and reproducibility","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"校对与维护","en":"Review and maintenance","rows":[["g3-1",[]],["g3-2",[]]]}],"terraform":[{"zh":"配置与求值","en":"Configuration and evaluation","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"资源标识","en":"Resource identity","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"计划与状态","en":"Plans and state","rows":[["g3-1",[]],["g3-2",[]]]}],"typescript":[{"zh":"输入边界","en":"Input boundaries","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"状态建模","en":"State modeling","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"泛型关系","en":"Generic relationships","rows":[["g3-1",[]],["g3-2",[]]]}],"vibe-coding":[{"zh":"从需求到样例","en":"From requests to examples","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"审阅生成代码","en":"Reviewing generated code","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"修复与交接","en":"Fixes and handoff","rows":[["g3-1",[]],["g3-2",[]]]}],"vue":[{"zh":"响应式状态","en":"Reactive state","rows":[["g1-1",[]],["g1-2",[]]]},{"zh":"组件协作","en":"Component collaboration","rows":[["g2-1",[]],["g2-2",[]]]},{"zh":"侦听与清理","en":"Watchers and cleanup","rows":[["g3-1",[]],["g3-2",[]]]}]};
 const fieldSections = [{"zh":"一张工单如何走完从发现到交付的全过程","en":"A ticket from discovery to handover","short":{"zh":"快速上手","en":"Start here"},"icon":"book","rows":[{"key":"brief","maps":[]},{"key":"scope","maps":[]}],"maps":[],"ids":["brief","scope"]},{"zh":"区分重复提交、拒收与真正的丢失","en":"Separate retries, rejections and genuine loss","short":{"zh":"核对数据","en":"Reconcile data"},"icon":"data","rows":[{"key":"grain","maps":["python","python-data-analysis","data-analyst"]},{"key":"join","maps":["sql","postgresql-dba","mongodb","redis"]},{"key":"evidence","maps":["data-engineer","bi-analyst","elasticsearch"]}],"maps":["python","python-data-analysis","data-analyst","sql","postgresql-dba","mongodb","redis","data-engineer","bi-analyst","elasticsearch"],"ids":["grain","join","evidence"]},{"zh":"让一次重试只产生一张工单","en":"Keep a retry from creating another ticket","short":{"zh":"接入系统","en":"Integrate"},"icon":"stack","rows":[{"key":"contract","maps":["api-design","graphql","backend","system-design"]},{"key":"retry","maps":["django","nodejs","spring-boot","php","ruby"]},{"key":"boundary","maps":["backend-performance","network-engineer","api-security-best-practices"]}],"maps":["api-design","graphql","backend","system-design","django","nodejs","spring-boot","php","ruby","backend-performance","network-engineer","api-security-best-practices"],"ids":["contract","retry","boundary"]},{"zh":"让值班员能独立处理异常","en":"Help operators resolve exceptions","short":{"zh":"工作界面","en":"Interface"},"icon":"types","rows":[{"key":"decision","maps":["design-system","frontend","html","css","seo"]},{"key":"snapshot","maps":["typescript","javascript","react","vue","angular"]},{"key":"offline","maps":["full-stack","nextjs","react-native","flutter"]}],"maps":["design-system","frontend","html","css","seo","typescript","javascript","react","vue","angular","full-stack","nextjs","react-native","flutter"],"ids":["decision","snapshot","offline"]},{"zh":"让模型解释证据，保留人工决策","en":"Keep human review grounded in evidence","short":{"zh":"AI 辅助","en":"AI assistance"},"icon":"ai","rows":[{"key":"classify","maps":["machine-learning","ai-data-scientist","ai-engineer","mlops"]},{"key":"ground","maps":["prompt-engineering","ai-agents","inference-engineering","ai-red-teaming"]},{"key":"review","maps":["ai-product-builder","claude-code","codex","grok-build","openclaw","vibe-coding"]}],"maps":["machine-learning","ai-data-scientist","ai-engineer","mlops","prompt-engineering","ai-agents","inference-engineering","ai-red-teaming","ai-product-builder","claude-code","codex","grok-build","openclaw","vibe-coding"],"ids":["classify","ground","review"]},{"zh":"在上线前准备恢复路径","en":"Prepare for recovery before rollout","short":{"zh":"运行维护","en":"Operations"},"icon":"cloud","rows":[{"key":"stage","maps":["linux","shell-bash","docker","kubernetes"]},{"key":"rollout","maps":["cloud-computing","aws","terraform","cloudflare"]},{"key":"signals","maps":["devops","devsecops","cyber-security"]}],"maps":["linux","shell-bash","docker","kubernetes","cloud-computing","aws","terraform","cloudflare","devops","devsecops","cyber-security"],"ids":["stage","rollout","signals"]},{"zh":"把现场假设变成可运行的测试","en":"Turn field assumptions into executable checks","short":{"zh":"工程实现","en":"Engineering"},"icon":"code","rows":[{"key":"identity","maps":["computer-science","datastructures-and-algorithms","leetcode"]},{"key":"stream","maps":["c","cpp","rust","golang"]},{"key":"state","maps":["java","scala"]}],"maps":["computer-science","datastructures-and-algorithms","leetcode","c","cpp","rust","golang","java","scala"],"ids":["identity","stream","state"]},{"zh":"把故障调查交给下一班","en":"Hand the investigation to the next shift","short":{"zh":"交付验收","en":"Handover"},"icon":"people","rows":[{"key":"tradeoff","maps":["software-architect","software-design-architecture"]},{"key":"accept","maps":["git-github"]},{"key":"handover","maps":["technical-writer"]}],"maps":["software-architect","software-design-architecture","git-github","technical-writer"],"ids":["tradeoff","accept","handover"]}];
 const stats = {"paths":74,"lessons":473};
+const references = [{"slug":"ai-data-scientist","category":"role","label":{"zh":"AI 与数据科学","en":"AI and Data Scientist"},"href":"https://roadmap.sh/ai-data-scientist"},{"slug":"ai-engineer","category":"role","label":{"zh":"AI 工程","en":"AI Engineer"},"href":"https://roadmap.sh/ai-engineer"},{"slug":"android","category":"role","label":{"zh":"Android 开发","en":"Android"},"href":"https://roadmap.sh/android"},{"slug":"backend","category":"role","label":{"zh":"后端开发","en":"Backend"},"href":"https://roadmap.sh/backend"},{"slug":"bi-analyst","category":"role","label":{"zh":"商业智能分析","en":"BI Analyst"},"href":"https://roadmap.sh/bi-analyst"},{"slug":"blockchain","category":"role","label":{"zh":"区块链","en":"Blockchain"},"href":"https://roadmap.sh/blockchain"},{"slug":"cyber-security","category":"role","label":{"zh":"网络安全基础","en":"Cyber Security"},"href":"https://roadmap.sh/cyber-security"},{"slug":"data-analyst","category":"role","label":{"zh":"数据分析","en":"Data Analyst"},"href":"https://roadmap.sh/data-analyst"},{"slug":"data-engineer","category":"role","label":{"zh":"数据工程","en":"Data Engineer"},"href":"https://roadmap.sh/data-engineer"},{"slug":"devrel","category":"role","label":{"zh":"开发者关系","en":"Developer Relations"},"href":"https://roadmap.sh/devrel"},{"slug":"devops","category":"role","label":{"zh":"开发与运维","en":"DevOps"},"href":"https://roadmap.sh/devops"},{"slug":"devsecops","category":"role","label":{"zh":"开发安全运维","en":"DevSecOps"},"href":"https://roadmap.sh/devsecops"},{"slug":"engineering-manager","category":"role","label":{"zh":"工程管理","en":"Engineering Manager"},"href":"https://roadmap.sh/engineering-manager"},{"slug":"forward-deployed-engineer","category":"role","label":{"zh":"前线部署工程师","en":"Forward Deployed Engineer"},"href":"https://roadmap.sh/forward-deployed-engineer"},{"slug":"frontend","category":"role","label":{"zh":"前端开发","en":"Frontend"},"href":"https://roadmap.sh/frontend"},{"slug":"full-stack","category":"role","label":{"zh":"全栈开发","en":"Full Stack"},"href":"https://roadmap.sh/full-stack"},{"slug":"game-developer","category":"role","label":{"zh":"游戏开发","en":"Game Developer"},"href":"https://roadmap.sh/game-developer"},{"slug":"inference-engineering","category":"role","label":{"zh":"模型推理工程","en":"Inference Engineering"},"href":"https://roadmap.sh/inference-engineering"},{"slug":"ios","category":"role","label":{"zh":"iOS 开发","en":"iOS"},"href":"https://roadmap.sh/ios"},{"slug":"machine-learning","category":"role","label":{"zh":"机器学习","en":"Machine Learning"},"href":"https://roadmap.sh/machine-learning"},{"slug":"mlops","category":"role","label":{"zh":"机器学习运维","en":"MLOps"},"href":"https://roadmap.sh/mlops"},{"slug":"network-engineer","category":"role","label":{"zh":"网络工程","en":"Network Engineer"},"href":"https://roadmap.sh/network-engineer"},{"slug":"postgresql-dba","category":"role","label":{"zh":"PostgreSQL 数据库管理","en":"PostgreSQL"},"href":"https://roadmap.sh/postgresql-dba"},{"slug":"product-design","category":"role","label":{"zh":"产品设计","en":"Product Design"},"href":"https://roadmap.sh/product-design"},{"slug":"product-manager","category":"role","label":{"zh":"产品经理","en":"Product Manager"},"href":"https://roadmap.sh/product-manager"},{"slug":"qa","category":"role","label":{"zh":"质量保证工程师","en":"QA"},"href":"https://roadmap.sh/qa"},{"slug":"seo","category":"role","label":{"zh":"搜索引擎优化","en":"SEO"},"href":"https://roadmap.sh/seo"},{"slug":"server-side-game-developer","category":"role","label":{"zh":"游戏服务端开发","en":"Server Side Game Developer"},"href":"https://roadmap.sh/server-side-game-developer"},{"slug":"software-architect","category":"role","label":{"zh":"软件架构师实践","en":"Software Architect"},"href":"https://roadmap.sh/software-architect"},{"slug":"technical-writer","category":"role","label":{"zh":"技术写作","en":"Technical Writer"},"href":"https://roadmap.sh/technical-writer"},{"slug":"ux-design","category":"role","label":{"zh":"用户体验设计","en":"UX Design"},"href":"https://roadmap.sh/ux-design"},{"slug":"ai-agents","category":"skill","label":{"zh":"AI 智能体","en":"AI Agents"},"href":"https://roadmap.sh/ai-agents"},{"slug":"ai-product-builder","category":"skill","label":{"zh":"AI 产品构建","en":"AI Product Builders"},"href":"https://roadmap.sh/ai-product-builder"},{"slug":"ai-red-teaming","category":"skill","label":{"zh":"AI 红队评估","en":"AI Red Teaming"},"href":"https://roadmap.sh/ai-red-teaming"},{"slug":"angular","category":"skill","label":{"zh":"Angular 应用开发","en":"Angular"},"href":"https://roadmap.sh/angular"},{"slug":"api-design","category":"skill","label":{"zh":"API 设计","en":"API Design"},"href":"https://roadmap.sh/api-design"},{"slug":"aspnet-core","category":"skill","label":{"zh":"ASP.NET Core","en":"ASP.NET Core"},"href":"https://roadmap.sh/aspnet-core"},{"slug":"aws","category":"skill","label":{"zh":"AWS 云服务","en":"AWS"},"href":"https://roadmap.sh/aws"},{"slug":"c","category":"skill","label":{"zh":"C 语言","en":"C Programming"},"href":"https://roadmap.sh/c"},{"slug":"cpp","category":"skill","label":{"zh":"C++ 开发","en":"C++"},"href":"https://roadmap.sh/cpp"},{"slug":"claude-code","category":"skill","label":{"zh":"Claude Code 编程实践","en":"Claude Code"},"href":"https://roadmap.sh/claude-code"},{"slug":"cloud-computing","category":"skill","label":{"zh":"云计算","en":"Cloud Computing"},"href":"https://roadmap.sh/cloud-computing"},{"slug":"cloudflare","category":"skill","label":{"zh":"Cloudflare 边缘服务","en":"Cloudflare"},"href":"https://roadmap.sh/cloudflare"},{"slug":"code-review","category":"skill","label":{"zh":"代码审查流程","en":"Code Review"},"href":"https://roadmap.sh/code-review"},{"slug":"codex","category":"skill","label":{"zh":"Codex 编程实践","en":"Codex"},"href":"https://roadmap.sh/codex"},{"slug":"computer-science","category":"skill","label":{"zh":"计算机科学","en":"Computer Science"},"href":"https://roadmap.sh/computer-science"},{"slug":"css","category":"skill","label":{"zh":"CSS 页面布局","en":"CSS"},"href":"https://roadmap.sh/css"},{"slug":"datastructures-and-algorithms","category":"skill","label":{"zh":"数据结构与算法","en":"Data Structures & Algorithms"},"href":"https://roadmap.sh/datastructures-and-algorithms"},{"slug":"software-design-architecture","category":"skill","label":{"zh":"软件设计与架构","en":"Design Architecture"},"href":"https://roadmap.sh/software-design-architecture"},{"slug":"design-system","category":"skill","label":{"zh":"设计系统","en":"Design System"},"href":"https://roadmap.sh/design-system"},{"slug":"django","category":"skill","label":{"zh":"Django 开发","en":"Django"},"href":"https://roadmap.sh/django"},{"slug":"docker","category":"skill","label":{"zh":"Docker 容器","en":"Docker"},"href":"https://roadmap.sh/docker"},{"slug":"elasticsearch","category":"skill","label":{"zh":"Elasticsearch 检索","en":"Elasticsearch"},"href":"https://roadmap.sh/elasticsearch"},{"slug":"flutter","category":"skill","label":{"zh":"Flutter 应用开发","en":"Flutter"},"href":"https://roadmap.sh/flutter"},{"slug":"git-github","category":"skill","label":{"zh":"Git 与 GitHub","en":"Git and GitHub"},"href":"https://roadmap.sh/git-github"},{"slug":"golang","category":"skill","label":{"zh":"Go 语言","en":"Go"},"href":"https://roadmap.sh/golang"},{"slug":"graphql","category":"skill","label":{"zh":"GraphQL 接口设计","en":"GraphQL"},"href":"https://roadmap.sh/graphql"},{"slug":"grok-build","category":"skill","label":{"zh":"Grok Build 编程协作","en":"Grok Build"},"href":"https://roadmap.sh/grok-build"},{"slug":"html","category":"skill","label":{"zh":"HTML 文档结构","en":"HTML"},"href":"https://roadmap.sh/html"},{"slug":"java","category":"skill","label":{"zh":"Java 编程","en":"Java"},"href":"https://roadmap.sh/java"},{"slug":"javascript","category":"skill","label":{"zh":"JavaScript 编程","en":"JavaScript"},"href":"https://roadmap.sh/javascript"},{"slug":"kotlin","category":"skill","label":{"zh":"Kotlin","en":"Kotlin"},"href":"https://roadmap.sh/kotlin"},{"slug":"kubernetes","category":"skill","label":{"zh":"Kubernetes 集群","en":"Kubernetes"},"href":"https://roadmap.sh/kubernetes"},{"slug":"laravel","category":"skill","label":{"zh":"Laravel","en":"Laravel"},"href":"https://roadmap.sh/laravel"},{"slug":"leetcode","category":"skill","label":{"zh":"算法解题练习","en":"LeetCode"},"href":"https://roadmap.sh/leetcode"},{"slug":"linux","category":"skill","label":{"zh":"Linux 系统","en":"Linux"},"href":"https://roadmap.sh/linux"},{"slug":"mongodb","category":"skill","label":{"zh":"MongoDB 文档数据库","en":"MongoDB"},"href":"https://roadmap.sh/mongodb"},{"slug":"nextjs","category":"skill","label":{"zh":"Next.js 应用开发","en":"Next.js"},"href":"https://roadmap.sh/nextjs"},{"slug":"nodejs","category":"skill","label":{"zh":"Node.js 应用开发","en":"Node.js"},"href":"https://roadmap.sh/nodejs"},{"slug":"openclaw","category":"skill","label":{"zh":"OpenClaw 智能体工作流","en":"OpenClaw"},"href":"https://roadmap.sh/openclaw"},{"slug":"php","category":"skill","label":{"zh":"PHP 服务端开发","en":"PHP"},"href":"https://roadmap.sh/php"},{"slug":"power-bi","category":"skill","label":{"zh":"Power BI","en":"Power BI"},"href":"https://roadmap.sh/power-bi"},{"slug":"prompt-engineering","category":"skill","label":{"zh":"提示工程与上下文工程","en":"Prompt & Context Engineering"},"href":"https://roadmap.sh/prompt-engineering"},{"slug":"python","category":"skill","label":{"zh":"Python 编程","en":"Python"},"href":"https://roadmap.sh/python"},{"slug":"python-data-analysis","category":"skill","label":{"zh":"使用 Python 进行数据分析","en":"Python for Data Analysis"},"href":"https://roadmap.sh/python-data-analysis"},{"slug":"r-programming","category":"skill","label":{"zh":"R 语言","en":"R Programming"},"href":"https://roadmap.sh/r-programming"},{"slug":"react","category":"skill","label":{"zh":"React 界面开发","en":"React"},"href":"https://roadmap.sh/react"},{"slug":"react-native","category":"skill","label":{"zh":"React Native 移动开发","en":"React Native"},"href":"https://roadmap.sh/react-native"},{"slug":"redis","category":"skill","label":{"zh":"Redis 数据建模","en":"Redis"},"href":"https://roadmap.sh/redis"},{"slug":"ruby","category":"skill","label":{"zh":"Ruby 编程","en":"Ruby"},"href":"https://roadmap.sh/ruby"},{"slug":"ruby-on-rails","category":"skill","label":{"zh":"Ruby on Rails","en":"Ruby on Rails"},"href":"https://roadmap.sh/ruby-on-rails"},{"slug":"rust","category":"skill","label":{"zh":"Rust 编程","en":"Rust"},"href":"https://roadmap.sh/rust"},{"slug":"scala","category":"skill","label":{"zh":"Scala 编程","en":"Scala"},"href":"https://roadmap.sh/scala"},{"slug":"shell-bash","category":"skill","label":{"zh":"Shell 与 Bash 脚本","en":"Shell / Bash"},"href":"https://roadmap.sh/shell-bash"},{"slug":"spring-boot","category":"skill","label":{"zh":"Spring Boot 服务开发","en":"Spring Boot"},"href":"https://roadmap.sh/spring-boot"},{"slug":"sql","category":"skill","label":{"zh":"SQL 数据查询","en":"SQL"},"href":"https://roadmap.sh/sql"},{"slug":"swift-ui","category":"skill","label":{"zh":"SwiftUI","en":"Swift & Swift UI"},"href":"https://roadmap.sh/swift-ui"},{"slug":"system-design","category":"skill","label":{"zh":"系统设计","en":"System Design"},"href":"https://roadmap.sh/system-design"},{"slug":"terraform","category":"skill","label":{"zh":"Terraform 基础设施管理","en":"Terraform"},"href":"https://roadmap.sh/terraform"},{"slug":"typescript","category":"skill","label":{"zh":"TypeScript 类型设计","en":"TypeScript"},"href":"https://roadmap.sh/typescript"},{"slug":"vibe-coding","category":"skill","label":{"zh":"AI 辅助编程实践","en":"Vibe Coding"},"href":"https://roadmap.sh/vibe-coding"},{"slug":"vue","category":"skill","label":{"zh":"Vue 界面开发","en":"Vue"},"href":"https://roadmap.sh/vue"},{"slug":"wordpress","category":"skill","label":{"zh":"WordPress","en":"WordPress"},"href":"https://roadmap.sh/wordpress"},{"slug":"backend-beginner","category":"beginner","label":{"zh":"后端入门","en":"Backend Beginner"},"href":"https://roadmap.sh/backend?r=backend-beginner"},{"slug":"devops-beginner","category":"beginner","label":{"zh":"DevOps 入门","en":"DevOps Beginner"},"href":"https://roadmap.sh/devops?r=devops-beginner"},{"slug":"frontend-beginner","category":"beginner","label":{"zh":"前端入门","en":"Frontend Beginner"},"href":"https://roadmap.sh/frontend?r=frontend-beginner"},{"slug":"git-github-beginner","category":"beginner","label":{"zh":"Git 与 GitHub 入门","en":"Git and GitHub Beginner"},"href":"https://roadmap.sh/git-github?r=git-github-beginner"},{"slug":"api-security-best-practices","category":"practice","label":{"zh":"API 安全最佳实践","en":"API Security best practices"},"href":"https://roadmap.sh/best-practices/api-security"},{"slug":"aws-best-practices","category":"practice","label":{"zh":"AWS 最佳实践","en":"AWS best practices"},"href":"https://roadmap.sh/best-practices/aws"},{"slug":"backend-performance","category":"practice","label":{"zh":"后端性能最佳实践","en":"Backend Performance best practices"},"href":"https://roadmap.sh/best-practices/backend-performance"},{"slug":"code-review-best-practices","category":"practice","label":{"zh":"代码审查最佳实践","en":"Code Review best practices"},"href":"https://roadmap.sh/best-practices/code-review"},{"slug":"frontend-performance-best-practices","category":"practice","label":{"zh":"前端性能最佳实践","en":"Frontend Performance best practices"},"href":"https://roadmap.sh/best-practices/frontend-performance"}];
 </script>
   <script>
 'use strict';
@@ -3048,12 +3103,13 @@ const labels = {
   opensource: { zh: '开源项目', en: 'Open Source' },
   route: { zh: '路线图', en: 'Roadmap' },
   storageError: {
-    zh: '浏览器无法写入本地记录，本次更改仅在当前页面有效。',
-    en: 'Local storage is unavailable. Changes will last for this session only.',
+    zh: '本次更改暂时只在此页保留。关闭前请先导出备份。',
+    en: 'Changes are only in this tab. Export a backup before closing.',
   },
 };
 
-let language = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const defaultLanguage = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+let language = defaultLanguage;
 function local(pair) {
   return language === 'en' ? pair.en : pair.zh;
 }
@@ -3157,29 +3213,55 @@ let storagePrefix = basePrefix;
 const statusById = new Map();
 let topicIDs = Object.keys(contentEN);
 const preferenceKey = basePrefix + 'language';
+// Pending writes override stale disk values until the browser can save again.
 const memorySettings = new Map();
+let storageFault = false;
 
 function reportStorageError() {
+  storageFault = true;
   for (const warning of document.querySelectorAll('.storage-notice')) warning.hidden = false;
 }
 
 function readSetting(key) {
+  if (memorySettings.has(key)) return memorySettings.get(key);
   try {
-    return window.localStorage.getItem(key);
+    return localStorage.getItem(key);
   } catch {
     reportStorageError();
-    return memorySettings.get(key) ?? null;
+    return null;
   }
 }
 
 function writeSetting(key, value) {
-  memorySettings.set(key, value);
+  const next = value == null ? null : String(value);
   try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
+    if (next === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, next);
+    memorySettings.delete(key);
   } catch {
+    memorySettings.set(key, next);
     reportStorageError();
   }
+}
+
+function retryPendingSettings() {
+  if (!storageFault) return;
+  const changes = [...memorySettings];
+  changes.sort((a, b) => Number(a[1] !== null) - Number(b[1] !== null));
+  for (const [key, value] of changes) writeSetting(key, value);
+  if (memorySettings.size) return;
+  try {
+    localStorage.getItem(preferenceKey);
+  } catch {
+    return;
+  }
+  storageFault = false;
+  for (const warning of document.querySelectorAll('.storage-notice')) warning.hidden = true;
+}
+
+function preferredLanguage() {
+  const lang = readSetting(preferenceKey);
+  return Object.hasOwn(locales, lang) ? lang : defaultLanguage;
 }
 
 function setStatus(id, value) {
@@ -3188,12 +3270,11 @@ function setStatus(id, value) {
   else statusById.delete(id);
 }
 
-function restoreProgress() {
+function restoreProgress(restoreLanguage = true) {
   statusById.clear();
   storagePrefix = basePrefix + (currentMap === rootMap ? '' : currentMap + '.');
   topicIDs = Object.keys(contentEN);
-  const savedLanguage = readSetting(preferenceKey);
-  if (Object.hasOwn(locales, savedLanguage)) language = savedLanguage;
+  if (restoreLanguage) language = preferredLanguage();
   for (const id of topicIDs) setStatus(id, readSetting(storagePrefix + id));
 }
 
@@ -4381,6 +4462,16 @@ const overviewUI = (() => {
         ),
       ),
     );
+    row.classList.add('atlas-path-header');
+    const directory = button(
+      'text',
+      tx('官网路线索引', 'Roadmap index') + ' · ' + references.length,
+      () => openSearch({ kind: 'directory' }),
+      'list',
+    );
+    directory.classList.add('atlas-directory');
+    directory.setAttribute('aria-haspopup', 'dialog');
+    row.append(directory);
     if (!recent) main.append(atlasWelcome());
     main.append(row, topology(), atlasFooter());
     wrap.replaceChildren(header(), main);
@@ -4504,8 +4595,8 @@ function resumeVisit(v) {
     map: v.slug,
     article: v.id,
     locate: x.branch == null || x.width !== viewportWidth(),
-    lang: x.lang || language,
   };
+  delete s.lang;
   navigate(s);
 }
 function locateVisit(v) {
@@ -4543,7 +4634,7 @@ function flushVisit(force = false) {
     width: viewportWidth(),
     branch: view.branch,
     y: view.y,
-    lang: language,
+    lang: preferredLanguage(),
     position: view.position,
     origin: view.origin || '',
   };
@@ -4723,6 +4814,13 @@ const findKinds = {
   any: ['全部', 'All content'],
   maps: ['路线图', 'Roadmaps'],
   nodes: ['知识点与正文', 'Topics and text'],
+  directory: ['官网路线索引', 'Roadmap index'],
+};
+const referenceGroups = {
+  role: ['职业', 'Role'],
+  skill: ['技能', 'Skill'],
+  beginner: ['零基础入门', 'Beginner'],
+  practice: ['最佳实践', 'Best practices'],
 };
 let findLimit = 40,
   findSet,
@@ -4756,7 +4854,12 @@ function getFindSet() {
       });
     }
   }
-  findSet = { nodes, maps };
+  const directory = references.map((entry) => ({
+    ...entry,
+    kind: 'directory',
+    terms: [entry.label.zh, entry.label.en, entry.slug],
+  }));
+  findSet = { nodes, maps, directory };
   return findSet;
 }
 function searchState() {
@@ -4784,6 +4887,11 @@ function openSearch(previous = {}) {
     sel.value = findConfig[key];
     sel.onchange = () => {
       findConfig[key] = sel.value;
+      if (key === 'kind') {
+        findConfig.scope = '*';
+        findConfig.active = false;
+        refreshScope();
+      }
       findLimit = 40;
       showResults();
     };
@@ -4804,15 +4912,31 @@ function openSearch(previous = {}) {
     findLimit = 40;
     showResults();
   };
-  refine.replaceChildren(
-    makeSelect(
-      'kind',
-      tr('内容类型', 'Content type'),
-      Object.entries(findKinds).map(([k, v]) => [k, tr(...v)]),
-    ),
-    makeSelect('scope', tr('搜索范围', 'Scope'), opts),
-    cb,
+  const kind = makeSelect(
+    'kind',
+    tr('内容类型', 'Content type'),
+    Object.entries(findKinds).map(([k, v]) => [k, tr(...v)]),
   );
+  function refreshScope() {
+    const index = findConfig.kind === 'directory';
+    const choices = index
+      ? [
+          ['*', tr('全部类别', 'All categories')],
+          ...Object.entries(referenceGroups).map(([k, v]) => [k, tr(...v)]),
+        ]
+      : opts;
+    if (!choices.some(([id]) => id === findConfig.scope)) findConfig.scope = '*';
+    const scope = makeSelect('scope', tr('搜索范围', 'Scope'), choices);
+    check.checked = findConfig.active;
+    cb.hidden = index;
+    refine.replaceChildren(kind, scope, cb);
+    $('#catalog-title').textContent = index ? tr('官网路线索引', 'Roadmap index') : local(labels.browse);
+    query.placeholder = index
+      ? tr('搜索路线，例如 Python、数据分析、DevOps', 'Find a roadmap by name, skill or role')
+      : local(labels.query);
+    query.setAttribute('aria-label', query.placeholder);
+  }
+  refreshScope();
   catalog.showModal();
   query.focus();
   query.select();
@@ -4838,7 +4962,7 @@ function showResults(scroll = 0) {
   const term = query.value.trim(),
     q = term.toLowerCase(),
     cfg = findConfig,
-    { maps, nodes } = getFindSet();
+    { maps, nodes, directory } = getFindSet();
   const group = /^g\d+$/.test(cfg.scope) ? directions[Number(cfg.scope.slice(1))] : null;
   const eligible = (x) =>
     (cfg.scope === '*' ||
@@ -4871,6 +4995,11 @@ function showResults(scroll = 0) {
   if (cfg.kind === 'maps' || cfg.kind === 'any') for (const x of maps) if (eligible(x)) rank(x);
   if (cfg.kind === 'nodes' || (cfg.kind === 'any' && (q || cfg.active || cfg.scope !== '*')))
     for (const x of nodes) if (eligible(x)) rank(x);
+  if (cfg.kind === 'directory') {
+    for (const x of directory) if (cfg.scope === '*' || x.category === cfg.scope) rank(x);
+  } else if (cfg.kind === 'any' && q && cfg.scope === '*' && !cfg.active) {
+    for (const x of directory) if (!Object.hasOwn(atlas, x.slug)) rank(x);
+  }
   hits.sort((a, b) => a.score - b.score);
   function visit(x, hit) {
     const state = { map: x.slug, article: x.id, locate: !!x.id, term, kind: hit.kind };
@@ -4883,7 +5012,8 @@ function showResults(scroll = 0) {
     return navigate(state);
   }
   const frag = document.createDocumentFragment();
-  for (const hit of hits.slice(0, findLimit)) {
+  const limit = cfg.kind === 'directory' ? directory.length : findLimit;
+  for (const hit of hits.slice(0, limit)) {
     const { slug, id, line, kind, tag, label } = hit;
     const block = element('div', 'hit-group'),
       head = element('span', 'result-name'),
@@ -4897,6 +5027,34 @@ function showResults(scroll = 0) {
       const en = element('span', 'alternate');
       addMatch(en, label.en, q);
       head.append(en);
+    }
+    if (kind === 'directory') {
+      block.classList.add('reference-row');
+      if (language !== 'both' && label.en !== label.zh) {
+        const other = element('span', 'alternate');
+        addMatch(other, language === 'zh' ? label.en : label.zh, q);
+        head.append(other);
+      }
+      const text = tr(...referenceGroups[hit.category]);
+      const group = element('small', 'hit-route', text);
+      head.append(group);
+      const jump = external(hit.href, 'roadmap.sh');
+      jump.setAttribute('aria-label', tr('在新标签中打开 ', 'Open in a new tab · ') + local(label));
+      jump.className = 'result official-link';
+      jump.dataset.reference = slug;
+      cap.textContent = 'roadmap.sh ↗';
+      jump.replaceChildren(head, cap);
+      block.append(jump);
+      if (Object.hasOwn(atlas, slug)) {
+        const localPath = element('button', 'reference-local', tr('站内课程', 'Local path'));
+        localPath.title = local(atlas[slug].map.name);
+        localPath.setAttribute('aria-label', localPath.textContent + ' · ' + localPath.title);
+        localPath.dataset.local = slug;
+        localPath.onclick = () => navigate({ map: slug });
+        block.append(localPath);
+      }
+      frag.append(block);
+      continue;
     }
     const area = directions.find((g) =>
       slug === rootMap ? g.ids.includes(id) : g.maps.includes(slug),
@@ -4927,7 +5085,7 @@ function showResults(scroll = 0) {
     row.append(head, cap);
     frag.append(block);
   }
-  if (hits.length > findLimit) {
+  if (hits.length > limit) {
     const next = element('button', 'strong-action', tr('显示更多', 'Show more'));
     next.onclick = () => {
       findLimit += 50;
@@ -4941,6 +5099,12 @@ function showResults(scroll = 0) {
     hits.length.toLocaleString('en-US') + ' results',
   );
 
+  if (cfg.kind === 'directory') {
+    hitCount.textContent += tr(
+      '  ·  站内课程可离线阅读，官网路线需联网',
+      '  ·  Local paths work offline. Official links need internet.',
+    );
+  }
   results.replaceChildren(frag);
   results.scrollTop = scroll;
 }
@@ -5167,10 +5331,12 @@ function appendStudyTools(id) {
   );
   const key = noteKey(slug, id);
   field.value = readSetting(key) || '';
-  const info = element('span', '', tr('仅此浏览器可见', 'Stored in this browser'));
+  const pending = tr('暂存于此页，请导出备份', 'In this tab only · export a backup');
+  const info = element('span', '', memorySettings.has(key) ? pending : tr('仅此浏览器可见', 'Stored in this browser'));
+  info.setAttribute('role', 'status');
   field.addEventListener('input', () => {
     writeSetting(key, field.value || null);
-    info.textContent = tr('已记录在本机', 'Saved locally');
+    info.textContent = memorySettings.has(key) ? pending : tr('已记录在本机', 'Saved locally');
   });
   const top = element('div');
   top.append(heading, info);
@@ -5209,10 +5375,16 @@ let busy = false,
   currentRoute = {},
   routeEpoch = 0;
 function switchLanguage(value, save = true) {
-  if (!Object.hasOwn(locales, value) || value === language) return;
+  if (!Object.hasOwn(locales, value)) return;
+  const temporary = Object.hasOwn(currentRoute, 'lang');
+  if (save) writeSetting(preferenceKey, value);
+  if (temporary) delete currentRoute.lang;
+  if (value === language) {
+    if (temporary) rememberView();
+    return;
+  }
   const p = readingPosition();
   language = value;
-  if (save) writeSetting(preferenceKey, value);
   updateInterface();
   if (!landing.hidden) {
     document.title = local(labels.title);
@@ -5224,6 +5396,7 @@ function switchLanguage(value, save = true) {
     renderReader(p);
     saveVisit();
   }
+  if (temporary) rememberView();
 }
 function snapshot() {
   if (!landing.hidden) return { home: true, scroll: landing.scrollTop, ...overviewUI.homeState() };
@@ -5286,7 +5459,6 @@ function showMap(slug, state = {}) {
   restoreProgress();
   if (state.lang && Object.hasOwn(locales, state.lang)) {
     language = state.lang;
-    writeSetting(preferenceKey, language);
   }
   updateInterface();
   initMap(state);
@@ -5401,7 +5573,9 @@ function persistView() {
   storeMapView();
   flushVisit(true);
   rememberView();
+  retryPendingSettings();
 }
+window.addEventListener('focus', retryPendingSettings);
 window.addEventListener('pagehide', persistView);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') persistView();
@@ -5413,8 +5587,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('storage', (event) => {
-  if (event.key) memorySettings.delete(event.key);
-  else memorySettings.clear();
+  if (storageFault) retryPendingSettings();
   if (event.key === preferenceKey || event.key === null)
     switchLanguage(readSetting(preferenceKey) || 'zh', false);
   if (!landing.hidden) {
@@ -5427,7 +5600,7 @@ window.addEventListener('storage', (event) => {
     return;
   }
   if (!event.key || event.key.startsWith(storagePrefix)) {
-    restoreProgress();
+    restoreProgress(false);
     for (const id of topicIDs) refreshNodeStatus(id);
     updateProgress();
     refreshChecklist();
@@ -5439,13 +5612,17 @@ buildLanguageSelectors(switchLanguage);
 initReader();
 const initialView = history.state?.home || history.state?.map ? history.state : mapFromURL();
 history.replaceState({ ...initialView, depth: initialView.depth || 0 }, '');
-const localeParam = new URLSearchParams(location.search).get('lang');
+const entryURL = new URL(location.href);
+const localeParam = entryURL.searchParams.get('lang');
 if (Object.hasOwn(locales, localeParam)) {
   writeSetting(preferenceKey, localeParam);
-  const address = new URL(location.href);
-  address.searchParams.delete('lang');
-  history.replaceState(history.state, '', address);
+  entryURL.searchParams.delete('lang');
 }
+if (entryURL.searchParams.get('view') === 'roadmaps') {
+  initialView.find = { kind: 'directory' };
+  entryURL.searchParams.delete('view');
+}
+if (location.href !== entryURL.href) history.replaceState(history.state, '', entryURL);
 applyRoute(initialView);
 </script>
 </body>

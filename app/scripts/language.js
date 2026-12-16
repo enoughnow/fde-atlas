@@ -46,12 +46,13 @@ const labels = {
   opensource: { zh: '开源项目', en: 'Open Source' },
   route: { zh: '路线图', en: 'Roadmap' },
   storageError: {
-    zh: '浏览器无法写入本地记录，本次更改仅在当前页面有效。',
-    en: 'Local storage is unavailable. Changes will last for this session only.',
+    zh: '本次更改暂时只在此页保留。关闭前请先导出备份。',
+    en: 'Changes are only in this tab. Export a backup before closing.',
   },
 };
 
-let language = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const defaultLanguage = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+let language = defaultLanguage;
 function local(pair) {
   return language === 'en' ? pair.en : pair.zh;
 }

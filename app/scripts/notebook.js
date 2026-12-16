@@ -200,10 +200,12 @@ function appendStudyTools(id) {
   );
   const key = noteKey(slug, id);
   field.value = readSetting(key) || '';
-  const info = element('span', '', tr('仅此浏览器可见', 'Stored in this browser'));
+  const pending = tr('暂存于此页，请导出备份', 'In this tab only · export a backup');
+  const info = element('span', '', memorySettings.has(key) ? pending : tr('仅此浏览器可见', 'Stored in this browser'));
+  info.setAttribute('role', 'status');
   field.addEventListener('input', () => {
     writeSetting(key, field.value || null);
-    info.textContent = tr('已记录在本机', 'Saved locally');
+    info.textContent = memorySettings.has(key) ? pending : tr('已记录在本机', 'Saved locally');
   });
   const top = element('div');
   top.append(heading, info);

@@ -17,6 +17,12 @@ A support team suspects ticket loss. You have a CSV of attempts, application IDs
 
 All **473 bilingual lessons** ship in one HTML file. The field guide has 23 case lessons, with 450 more across **74 connected technical paths**. Switch between English, Chinese and side-by-side text. Search both languages with **Ctrl / ⌘ + K**.
 
+## Find the next subject
+
+Open the [bilingual roadmap index](https://enoughnow.github.io/fde-atlas/?view=roadmaps). Filter **102 references** by role, skill, beginner track or best practice. Select **Local path** for an included lesson, or **roadmap.sh** to open the original website in a new tab. The directory and the 473 lessons work without a connection. External sites require internet access.
+
+The [index](references.json) contains names and links. This independent guide has no affiliation with roadmap.sh. The linked works belong to their respective authors.
+
 ## Pick a path
 
 | If you want to… | Open |
@@ -52,6 +58,8 @@ python -m unittest discover -s tests
 ```
 
 [`field-guide.json`](field-guide.json) defines the case. [`content/`](content/) contains one bilingual file per path. [`connections.json`](connections.json) connects related topics. The [browser application](app/) is bundled into [`docs/index.html`](docs/index.html) by `python build.py`.
+
+If your browser runs out of storage, the guide keeps unsaved changes in the current tab and retries when possible. Export a backup before closing that tab.
 
 ## Feedback and reuse
 

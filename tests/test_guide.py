@@ -1,9 +1,10 @@
 """Check the learning graph and offline package without network access."""
+from collections import Counter
 import re
 import unittest
 from html.parser import HTMLParser
 
-from build import HOME, compile_atlas, read, render
+from build import HOME, compile_atlas, read, reference_links, render
 
 
 class Assets(HTMLParser):
@@ -63,6 +64,28 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(assets.sources, [])
         self.assertNotRegex(html, r'(?i)@import\s|\bfetch\s*\(|\bXMLHttpRequest\b')
         self.assertIn('Permission for Unmodified Reuse', html)
+
+    def test_reference_links(self):
+        index = reference_links()
+        by_slug = {row["slug"]: row for row in index}
+        self.assertEqual(len(index), len(by_slug))
+        self.assertEqual(Counter(row["category"] for row in index),
+                         {"role": 31, "skill": 62, "beginner": 4, "practice": 5})
+        self.assertTrue(set(self.atlas).issubset(by_slug))
+        self.assertEqual(len({row["href"] for row in index}), len(index))
+        for row in index:
+            self.assertTrue(row["href"].startswith("https://roadmap.sh/"))
+            self.assertTrue(all(row["label"][lang].strip() for lang in ("zh", "en")))
+            self.assertEqual(set(row), {"slug", "category", "href", "label"})
+        self.assertEqual(by_slug["python-data-analysis"]["href"],
+                         "https://roadmap.sh/python-data-analysis")
+        self.assertTrue(by_slug["git-github-beginner"]["href"].endswith("?r=git-github-beginner"))
+
+    def test_offline_privacy(self):
+        html = render().decode("utf-8")
+        for marker in ("receiveText(", "receiveIndex(", "学习资料/", "file://", "C:\\Users\\"):
+            self.assertNotIn(marker, html)
+        self.assertNotRegex(html, r"(?i)navigator\.sendBeacon|new WebSocket|document\.cookie")
 
     def test_readme_paths(self):
         for name in ['README.md', 'README.zh-CN.md']:

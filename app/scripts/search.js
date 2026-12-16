@@ -8,6 +8,13 @@ const findKinds = {
   any: ['全部', 'All content'],
   maps: ['路线图', 'Roadmaps'],
   nodes: ['知识点与正文', 'Topics and text'],
+  directory: ['官网路线索引', 'Roadmap index'],
+};
+const referenceGroups = {
+  role: ['职业', 'Role'],
+  skill: ['技能', 'Skill'],
+  beginner: ['零基础入门', 'Beginner'],
+  practice: ['最佳实践', 'Best practices'],
 };
 let findLimit = 40,
   findSet,
@@ -41,7 +48,12 @@ function getFindSet() {
       });
     }
   }
-  findSet = { nodes, maps };
+  const directory = references.map((entry) => ({
+    ...entry,
+    kind: 'directory',
+    terms: [entry.label.zh, entry.label.en, entry.slug],
+  }));
+  findSet = { nodes, maps, directory };
   return findSet;
 }
 function searchState() {
@@ -69,6 +81,11 @@ function openSearch(previous = {}) {
     sel.value = findConfig[key];
     sel.onchange = () => {
       findConfig[key] = sel.value;
+      if (key === 'kind') {
+        findConfig.scope = '*';
+        findConfig.active = false;
+        refreshScope();
+      }
       findLimit = 40;
       showResults();
     };
@@ -89,15 +106,31 @@ function openSearch(previous = {}) {
     findLimit = 40;
     showResults();
   };
-  refine.replaceChildren(
-    makeSelect(
-      'kind',
-      tr('内容类型', 'Content type'),
-      Object.entries(findKinds).map(([k, v]) => [k, tr(...v)]),
-    ),
-    makeSelect('scope', tr('搜索范围', 'Scope'), opts),
-    cb,
+  const kind = makeSelect(
+    'kind',
+    tr('内容类型', 'Content type'),
+    Object.entries(findKinds).map(([k, v]) => [k, tr(...v)]),
   );
+  function refreshScope() {
+    const index = findConfig.kind === 'directory';
+    const choices = index
+      ? [
+          ['*', tr('全部类别', 'All categories')],
+          ...Object.entries(referenceGroups).map(([k, v]) => [k, tr(...v)]),
+        ]
+      : opts;
+    if (!choices.some(([id]) => id === findConfig.scope)) findConfig.scope = '*';
+    const scope = makeSelect('scope', tr('搜索范围', 'Scope'), choices);
+    check.checked = findConfig.active;
+    cb.hidden = index;
+    refine.replaceChildren(kind, scope, cb);
+    $('#catalog-title').textContent = index ? tr('官网路线索引', 'Roadmap index') : local(labels.browse);
+    query.placeholder = index
+      ? tr('搜索路线，例如 Python、数据分析、DevOps', 'Find a roadmap by name, skill or role')
+      : local(labels.query);
+    query.setAttribute('aria-label', query.placeholder);
+  }
+  refreshScope();
   catalog.showModal();
   query.focus();
   query.select();
@@ -123,7 +156,7 @@ function showResults(scroll = 0) {
   const term = query.value.trim(),
     q = term.toLowerCase(),
     cfg = findConfig,
-    { maps, nodes } = getFindSet();
+    { maps, nodes, directory } = getFindSet();
   const group = /^g\d+$/.test(cfg.scope) ? directions[Number(cfg.scope.slice(1))] : null;
   const eligible = (x) =>
     (cfg.scope === '*' ||
@@ -156,6 +189,11 @@ function showResults(scroll = 0) {
   if (cfg.kind === 'maps' || cfg.kind === 'any') for (const x of maps) if (eligible(x)) rank(x);
   if (cfg.kind === 'nodes' || (cfg.kind === 'any' && (q || cfg.active || cfg.scope !== '*')))
     for (const x of nodes) if (eligible(x)) rank(x);
+  if (cfg.kind === 'directory') {
+    for (const x of directory) if (cfg.scope === '*' || x.category === cfg.scope) rank(x);
+  } else if (cfg.kind === 'any' && q && cfg.scope === '*' && !cfg.active) {
+    for (const x of directory) if (!Object.hasOwn(atlas, x.slug)) rank(x);
+  }
   hits.sort((a, b) => a.score - b.score);
   function visit(x, hit) {
     const state = { map: x.slug, article: x.id, locate: !!x.id, term, kind: hit.kind };
@@ -168,7 +206,8 @@ function showResults(scroll = 0) {
     return navigate(state);
   }
   const frag = document.createDocumentFragment();
-  for (const hit of hits.slice(0, findLimit)) {
+  const limit = cfg.kind === 'directory' ? directory.length : findLimit;
+  for (const hit of hits.slice(0, limit)) {
     const { slug, id, line, kind, tag, label } = hit;
     const block = element('div', 'hit-group'),
       head = element('span', 'result-name'),
@@ -182,6 +221,34 @@ function showResults(scroll = 0) {
       const en = element('span', 'alternate');
       addMatch(en, label.en, q);
       head.append(en);
+    }
+    if (kind === 'directory') {
+      block.classList.add('reference-row');
+      if (language !== 'both' && label.en !== label.zh) {
+        const other = element('span', 'alternate');
+        addMatch(other, language === 'zh' ? label.en : label.zh, q);
+        head.append(other);
+      }
+      const text = tr(...referenceGroups[hit.category]);
+      const group = element('small', 'hit-route', text);
+      head.append(group);
+      const jump = external(hit.href, 'roadmap.sh');
+      jump.setAttribute('aria-label', tr('在新标签中打开 ', 'Open in a new tab · ') + local(label));
+      jump.className = 'result official-link';
+      jump.dataset.reference = slug;
+      cap.textContent = 'roadmap.sh ↗';
+      jump.replaceChildren(head, cap);
+      block.append(jump);
+      if (Object.hasOwn(atlas, slug)) {
+        const localPath = element('button', 'reference-local', tr('站内课程', 'Local path'));
+        localPath.title = local(atlas[slug].map.name);
+        localPath.setAttribute('aria-label', localPath.textContent + ' · ' + localPath.title);
+        localPath.dataset.local = slug;
+        localPath.onclick = () => navigate({ map: slug });
+        block.append(localPath);
+      }
+      frag.append(block);
+      continue;
     }
     const area = directions.find((g) =>
       slug === rootMap ? g.ids.includes(id) : g.maps.includes(slug),
@@ -212,7 +279,7 @@ function showResults(scroll = 0) {
     row.append(head, cap);
     frag.append(block);
   }
-  if (hits.length > findLimit) {
+  if (hits.length > limit) {
     const next = element('button', 'strong-action', tr('显示更多', 'Show more'));
     next.onclick = () => {
       findLimit += 50;
@@ -226,6 +293,12 @@ function showResults(scroll = 0) {
     hits.length.toLocaleString('en-US') + ' results',
   );
 
+  if (cfg.kind === 'directory') {
+    hitCount.textContent += tr(
+      '  ·  站内课程可离线阅读，官网路线需联网',
+      '  ·  Local paths work offline. Official links need internet.',
+    );
+  }
   results.replaceChildren(frag);
   results.scrollTop = scroll;
 }

@@ -95,11 +95,27 @@ def compile_atlas():
     return catalog, branches, sections
 
 
+def reference_links():
+    """Read the independent, bilingual directory of official roadmap links."""
+    result, seen = [], set()
+    for group, slug, zh, en, path in json.loads(read("references.json")):
+        if group not in {"role", "skill", "beginner", "practice"}:
+            raise ValueError(f"Invalid reference category {group}")
+        if slug in seen or not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError(f"Duplicate or invalid reference {slug}")
+        if not re.fullmatch(r"(?:best-practices/)?[a-z0-9-]+(?:\?r=[a-z0-9-]+)?", path):
+            raise ValueError(f"Invalid reference address {path}")
+        seen.add(slug)
+        result.append({"slug": slug, "category": group, "label": pair([zh, en]),
+                       "href": "https://roadmap.sh/" + path})
+    return result
+
+
 def render():
     atlas, branches, sections = compile_atlas()
     counts = {"paths": len(branches), "lessons": sum(len(p["en"]) for p in atlas.values())}
     payload = {"atlas": atlas, "subjectBranches": branches,
-               "fieldSections": sections, "stats": counts}
+               "fieldSections": sections, "stats": counts, "references": reference_links()}
     data = "\n".join(f"const {name} = {dump(value)};" for name, value in payload.items())
 
     def embed(match):

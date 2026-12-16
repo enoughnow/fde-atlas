@@ -4,10 +4,16 @@ let busy = false,
   currentRoute = {},
   routeEpoch = 0;
 function switchLanguage(value, save = true) {
-  if (!Object.hasOwn(locales, value) || value === language) return;
+  if (!Object.hasOwn(locales, value)) return;
+  const temporary = Object.hasOwn(currentRoute, 'lang');
+  if (save) writeSetting(preferenceKey, value);
+  if (temporary) delete currentRoute.lang;
+  if (value === language) {
+    if (temporary) rememberView();
+    return;
+  }
   const p = readingPosition();
   language = value;
-  if (save) writeSetting(preferenceKey, value);
   updateInterface();
   if (!landing.hidden) {
     document.title = local(labels.title);
@@ -19,6 +25,7 @@ function switchLanguage(value, save = true) {
     renderReader(p);
     saveVisit();
   }
+  if (temporary) rememberView();
 }
 function snapshot() {
   if (!landing.hidden) return { home: true, scroll: landing.scrollTop, ...overviewUI.homeState() };
@@ -81,7 +88,6 @@ function showMap(slug, state = {}) {
   restoreProgress();
   if (state.lang && Object.hasOwn(locales, state.lang)) {
     language = state.lang;
-    writeSetting(preferenceKey, language);
   }
   updateInterface();
   initMap(state);
@@ -196,7 +202,9 @@ function persistView() {
   storeMapView();
   flushVisit(true);
   rememberView();
+  retryPendingSettings();
 }
+window.addEventListener('focus', retryPendingSettings);
 window.addEventListener('pagehide', persistView);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') persistView();
@@ -208,8 +216,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('storage', (event) => {
-  if (event.key) memorySettings.delete(event.key);
-  else memorySettings.clear();
+  if (storageFault) retryPendingSettings();
   if (event.key === preferenceKey || event.key === null)
     switchLanguage(readSetting(preferenceKey) || 'zh', false);
   if (!landing.hidden) {
@@ -222,7 +229,7 @@ window.addEventListener('storage', (event) => {
     return;
   }
   if (!event.key || event.key.startsWith(storagePrefix)) {
-    restoreProgress();
+    restoreProgress(false);
     for (const id of topicIDs) refreshNodeStatus(id);
     updateProgress();
     refreshChecklist();
@@ -234,11 +241,15 @@ buildLanguageSelectors(switchLanguage);
 initReader();
 const initialView = history.state?.home || history.state?.map ? history.state : mapFromURL();
 history.replaceState({ ...initialView, depth: initialView.depth || 0 }, '');
-const localeParam = new URLSearchParams(location.search).get('lang');
+const entryURL = new URL(location.href);
+const localeParam = entryURL.searchParams.get('lang');
 if (Object.hasOwn(locales, localeParam)) {
   writeSetting(preferenceKey, localeParam);
-  const address = new URL(location.href);
-  address.searchParams.delete('lang');
-  history.replaceState(history.state, '', address);
+  entryURL.searchParams.delete('lang');
 }
+if (entryURL.searchParams.get('view') === 'roadmaps') {
+  initialView.find = { kind: 'directory' };
+  entryURL.searchParams.delete('view');
+}
+if (location.href !== entryURL.href) history.replaceState(history.state, '', entryURL);
 applyRoute(initialView);
